@@ -1,0 +1,63 @@
+# Ask Innovation website
+
+A bilingual Ask Innovation website built with Next.js and Payload CMS. The public site is available at `/fr` and `/en`; the content admin is at `/admin`.
+
+## Run locally
+
+1. Install Node.js 20.9+ and run `npm install --legacy-peer-deps`.
+2. Copy `.env.example` to `.env.local`. Set a long, random `PAYLOAD_SECRET`. The default `DATABASE_URL` points to a local SQLite file.
+3. Run `npm run dev` and visit `http://localhost:3000/fr`.
+4. Open `http://localhost:3000/admin` and create the first editor account.
+
+The public site has built-in French and English copy, so it works before any CMS records are created. Create a matching record in **Site pages** to override a page's hero copy. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
+
+## Publishing by API
+
+Payload provides CRUD endpoints at `/api/posts`. Your first account at `/admin/create-first-user` is a human admin account: enter your email and password; no API key is needed there. For automated publishing, create a dedicated account under **API clients** in the admin, generate its API key, then send `Authorization: api-clients API-Key YOUR_KEY` to `/api/posts`. API clients can publish posts and manage media, but cannot edit site pages or accounts. A post can also be edited in the admin afterward. The `slug` is shared by all languages; `title`, `excerpt`, `body`, category and SEO fields are localized.
+
+The public site only shows published posts. Add a title for each language or configure automatic translation. The first version of the site does not copy old WordPress articles automatically; use the admin or API to import them.
+
+## AI translations
+
+Translation is **not enabled until a provider is configured**. Keep API keys in server-side environment variables (`.env.local` locally, or your host's secret settings), not in the browser or a public CMS field.
+
+**Option A: Azure Translator.** Create a Translator resource in the Azure portal. The F0 tier currently includes up to 2 million characters of standard text translation per month. Set:
+
+```
+AZURE_TRANSLATOR_KEY=...
+AZURE_TRANSLATOR_REGION=... # only required for regional or multi-service resources
+```
+
+The global endpoint is used by default; use `AZURE_TRANSLATOR_ENDPOINT` if Azure supplies a custom endpoint. This translates article text, titles, summaries and SEO fields while preserving rich-text formatting and links. Check the translated copy before relying on it for public marketing claims.
+
+**Option B: an OpenAI-compatible model (including an Azure OpenAI v1 deployment).** Set:
+
+```
+AI_TRANSLATION_BASE_URL=https://your-openai-compatible-provider.example/v1
+AI_TRANSLATION_API_KEY=...
+AI_TRANSLATION_MODEL=...
+```
+
+For Azure OpenAI v1, the base URL is `https://YOUR-RESOURCE.openai.azure.com/openai/v1` and the model is your deployment name. If the endpoint requires the `api-key` header, also set `AI_TRANSLATION_AUTH_HEADER=api-key`. The provider must support `/chat/completions` with JSON output (`response_format: {type: 'json_object'}`). If both providers are configured, Azure Translator takes priority.
+
+Once configured, saving a **published French** post in the admin translates its missing English fields. This also works for posts that were published before the provider was set up: open the French version and save it again. Existing English editorial changes are not overwritten. Translation failures are logged and do not block the source publication. A production editorial workflow should add a review/translation status and background jobs if translation volume or provider latency increases.
+
+## Adding a language
+
+Add the language to `src/lib/i18n.ts`, translate its UI dictionary, page defaults in `src/lib/content.ts`, and the editorial section copy in the page components, then restart/deploy. Payload's locale list and SEO language links are derived from the same registry. Page heroes and articles can then be managed in that locale in the admin. Right-to-left direction is supported by the layout and logical CSS properties; a new right-to-left language still needs visual QA and an appropriate font. Adding a locale is not zero-code yet: body copy beyond the editable page heroes is currently authored in the page components.
+
+## Deployment notes
+
+The default SQLite file and local `public/media` storage are for development or a persistent single-server deployment. **Do not deploy this configuration to an ephemeral/serverless filesystem.** Before production on Vercel or similar, connect a persistent database (for example a managed libSQL/Turso database using `DATABASE_URL` and its auth token), use persistent object storage for uploads, add migrations, and configure your site URL and secrets. Set up SMTP or a notification integration if contact inquiries should trigger email; submissions are currently stored securely in the admin.
+
+The existing site's demo booking, privacy, terms, LinkedIn and contact destinations are preserved. Several dead/placeholder destinations from the original site have intentionally been replaced with working internal routes.
+
+## Personalized specialty pages
+
+The homepage and Solutions page include a specialty finder. A visitor enters their trade or industry, and the site checks a normalized key (case, accents, and extra spacing are ignored). If a ready page already exists, the saved French or English page opens **without another AI call**. Otherwise, a generative model supplies sector-specific context and conversation topics in both languages in one request; the site combines those with copy grounded in verified Ask Innovation capabilities. The result is saved under **Specialty pages**, and future visitors see that same page. Editors can adjust or remove generated pages in the admin. Concurrent requests for a specialty reuse the same in-progress reservation.
+
+This feature needs a **generative model**, not Azure Translator alone. Add `AI_GENERATION_BASE_URL`, `AI_GENERATION_API_KEY`, and `AI_GENERATION_MODEL` to the server-side environment. Azure OpenAI v1 works with `https://YOUR-RESOURCE.openai.azure.com/openai/v1`; use the deployment name as the model and set `AI_GENERATION_AUTH_HEADER=api-key` if needed. If these settings are blank, the site reuses an already configured `AI_TRANSLATION_*` model. Without a model, the form shows a setup message instead of saving fake AI content.
+
+For example, a DeepSeek-V4-Flash deployment on Azure Foundry can be used for **both** translation and page generation. Configure only `AI_TRANSLATION_BASE_URL` (the resource's `/openai/v1` base URL), `AI_TRANSLATION_API_KEY`, `AI_TRANSLATION_MODEL` (your exact deployment name), and `AI_TRANSLATION_AUTH_HEADER=api-key` if your endpoint uses Azure key authentication. Leave the four `AI_GENERATION_*` settings blank. Azure Translator and Azure Foundry model keys are different services; if `AZURE_TRANSLATOR_KEY` is also configured, it takes precedence for blog translation, while the DeepSeek model still handles specialty pages.
+
+The prompt disallows invented statistics, customer references and guarantees, but review public AI-generated copy for brand accuracy. The endpoint has basic input validation and local rate limits; add a shared limiter and bot protection before a high-traffic launch to control API spend across servers.

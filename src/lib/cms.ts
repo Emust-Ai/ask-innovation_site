@@ -1,0 +1,85 @@
+import 'server-only'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { content, type PageKey } from './content'
+import type { Locale } from './i18n'
+import type { SpecialtyContent } from './specialties'
+
+export type BlogPost = {
+  id: number | string
+  slug: string
+  title: string
+  excerpt?: string
+  body?: { root?: { children?: unknown[] } }
+  cover?: { url?: string; alt?: string } | number | string
+  category?: string
+  publishedAt?: string
+  createdAt?: string
+  seoTitle?: string
+  seoDescription?: string
+}
+
+let payloadPromise: ReturnType<typeof getPayload> | undefined
+function cms() {
+  if (!payloadPromise) payloadPromise = getPayload({ config }).catch((error) => { payloadPromise = undefined; throw error })
+  return payloadPromise
+}
+
+export async function getPageCopy(locale: Locale, key: PageKey) {
+  const fallback = content[locale][key]
+  try {
+    const payload = await cms()
+    const result = await payload.find({ collection: 'site-pages', locale, fallbackLocale: false, where: { key: { equals: key } }, limit: 1, depth: 0 })
+    const page = result.docs[0]
+    return { eyebrow: page?.eyebrow || fallback.eyebrow, title: page?.title || fallback.title, description: page?.description || fallback.description }
+  } catch {
+    return fallback
+  }
+}
+
+export async function getPosts(locale: Locale, limit = 50): Promise<BlogPost[]> {
+  try {
+    const payload = await cms()
+    const result = await payload.find({ collection: 'posts', locale, fallbackLocale: false, where: { _status: { equals: 'published' } }, sort: '-publishedAt', limit, depth: 1 })
+    return result.docs.filter((post) => post.title).map((post) => post as unknown as BlogPost)
+  } catch {
+    return []
+  }
+}
+
+export async function getPost(locale: Locale, slug: string): Promise<BlogPost | null> {
+  try {
+    const payload = await cms()
+    const result = await payload.find({ collection: 'posts', locale, fallbackLocale: false, where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] }, limit: 1, depth: 1 })
+    return result.docs[0]?.title ? result.docs[0] as unknown as BlogPost : null
+  } catch (error) {
+    console.error('Could not load blog post', { locale, slug, error })
+    throw error
+  }
+}
+
+export async function getCollection<T>(collection: 'team' | 'faqs' | 'testimonials', locale: Locale): Promise<T[]> {
+  try {
+    const payload = await cms()
+    const result = await payload.find({ collection, locale, fallbackLocale: false, sort: 'order', limit: 100, depth: 1 })
+    return result.docs as unknown as T[]
+  } catch {
+    return []
+  }
+}
+
+export async function getSpecialtyPage(locale: Locale, slug: string): Promise<{ specialty: string; content: SpecialtyContent } | null> {
+  const payload = await cms()
+  const result = await payload.find({ collection: 'specialty-pages', locale, fallbackLocale: false, where: { and: [{ slug: { equals: slug } }, { status: { equals: 'ready' } }] }, limit: 1, depth: 0 })
+  const page = result.docs[0]
+  if (!page || !page.content || typeof page.content !== 'object') return null
+  const content = page.content as SpecialtyContent
+  if (!content.headline || !Array.isArray(content.useCases) || content.useCases.length !== 3) return null
+  return { specialty: page.specialty, content }
+}
+
+export async function getSpecialtySlugs() {
+  const payload = await cms()
+  const result = await payload.find({ collection: 'specialty-pages', where: { status: { equals: 'ready' } }, limit: 500, depth: 0 })
+  return result.docs.map((page) => page.slug)
+}

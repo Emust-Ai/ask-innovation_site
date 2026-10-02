@@ -1,0 +1,36 @@
+export const languages = {
+  fr: { label: 'Français', short: 'FR', direction: 'ltr', htmlLang: 'fr' },
+  en: { label: 'English', short: 'EN', direction: 'ltr', htmlLang: 'en' },
+  // Add a language here and in Payload's localization config to enable it everywhere.
+  // ar: { label: 'العربية', short: 'AR', direction: 'rtl', htmlLang: 'ar' },
+} as const
+
+export type Locale = keyof typeof languages
+export const locales = Object.keys(languages) as Locale[]
+export const defaultLocale: Locale = 'fr'
+export const isLocale = (value: string): value is Locale => value in languages
+export const localizedPath = (locale: Locale, path = '') => `/${locale}${path ? `/${path.replace(/^\//, '')}` : ''}`
+export const languageAlternates = (path = '') => Object.fromEntries(locales.map((locale) => [locale, localizedPath(locale, path)]))
+
+export const ui = {
+  fr: {
+    nav: { services: 'Solutions', about: 'À propos', pricing: 'Tarifs', team: 'Équipe', blog: 'Journal', contact: 'Contact' },
+    demo: 'Réserver une démo', explore: 'Explorer nos solutions', discover: 'Découvrir', read: 'Lire l’article', allArticles: 'Voir tous les articles',
+    back: 'Retour au journal', contactUs: 'Parlons de votre projet', available: 'L’IA au service de la relation client',
+    footer: 'Des conversations qui font avancer les choses.', footerSub: 'Une meilleure expérience, à chaque interaction.',
+    solutions: 'Solutions', company: 'Entreprise', legal: 'Informations', privacy: 'Confidentialité', terms: 'Conditions d’utilisation',
+    rights: 'Tous droits réservés.', emptyBlog: 'De nouvelles idées arrivent bientôt.', language: 'Langue', menu: 'Ouvrir le menu',
+    form: { name: 'Votre nom', email: 'Votre e-mail', company: 'Votre entreprise', message: 'Parlez-nous de votre projet', send: 'Envoyer le message', note: 'Ou écrivez-nous directement à', required: 'Tous les champs sont requis.', success: 'Votre message est prêt dans votre messagerie. À très vite !' },
+  },
+  en: {
+    nav: { services: 'Solutions', about: 'About', pricing: 'Pricing', team: 'Team', blog: 'Journal', contact: 'Contact' },
+    demo: 'Book a demo', explore: 'Explore our solutions', discover: 'Explore', read: 'Read article', allArticles: 'All articles',
+    back: 'Back to journal', contactUs: 'Let’s talk about your project', available: 'AI for better customer connections',
+    footer: 'Conversations that move things forward.', footerSub: 'A better experience, with every interaction.',
+    solutions: 'Solutions', company: 'Company', legal: 'Information', privacy: 'Privacy', terms: 'Terms of use',
+    rights: 'All rights reserved.', emptyBlog: 'New ideas are coming soon.', language: 'Language', menu: 'Open menu',
+    form: { name: 'Your name', email: 'Your email', company: 'Your company', message: 'Tell us about your project', send: 'Send message', note: 'Or email us directly at', required: 'All fields are required.', success: 'Your message is ready in your email app. Talk soon!' },
+  },
+} as const
+
+export const demoUrl = 'https://outlook.office.com/bookwithme/user/96e8b95ee23149b39a34fee3471af197@ask-innovation.com/meetingtype/hNdwOB-oXkCJPztiTskekA2?anonymous&ismsaljsauthenabled&ep=mlink'

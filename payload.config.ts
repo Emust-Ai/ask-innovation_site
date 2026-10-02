@@ -1,0 +1,154 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { buildConfig, type CollectionConfig } from 'payload'
+import sharp from 'sharp'
+import { locales } from './src/lib/i18n'
+import { autoTranslate } from './src/lib/translate'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+const adminOnly = ({ req }: { req: { user?: unknown } }) => Boolean(req.user && (req.user as { role?: string }).role === 'admin')
+const canPublish = ({ req }: { req: { user?: unknown } }) => Boolean(req.user && ['admin', 'publisher'].includes((req.user as { role?: string }).role || ''))
+const publishedOrEditor = ({ req }: { req: { user?: unknown } }) => req.user ? true : { _status: { equals: 'published' } }
+
+const Users: CollectionConfig = {
+  slug: 'users',
+  admin: { useAsTitle: 'email' },
+  auth: true,
+  access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'name', type: 'text' },
+    { name: 'role', type: 'select', required: true, defaultValue: 'admin', options: [{ label: 'Admin', value: 'admin' }, { label: 'Blog publisher', value: 'publisher' }] },
+  ],
+}
+
+const APIClients: CollectionConfig = {
+  slug: 'api-clients',
+  labels: { singular: 'API client', plural: 'API clients' },
+  admin: { useAsTitle: 'name', description: 'Dedicated API identities for automated blog publishing. Generate a key here after creating your admin account.' },
+  auth: { useAPIKey: true, disableLocalStrategy: true },
+  access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    { name: 'role', type: 'select', required: true, defaultValue: 'publisher', options: [{ label: 'Blog publisher', value: 'publisher' }] },
+    { name: 'hasAPIKey', type: 'checkbox', label: 'Enable API key', admin: { description: 'Turn this on to generate a key for automated blog publishing.' } },
+  ],
+}
+
+const Media: CollectionConfig = {
+  slug: 'media',
+  access: { read: () => true, create: canPublish, update: canPublish, delete: adminOnly },
+  upload: { staticDir: path.resolve(dirname, 'public/media'), imageSizes: [{ name: 'card', width: 960, height: 640 }] },
+  fields: [{ name: 'alt', type: 'text', required: true, localized: true }],
+}
+
+const Posts: CollectionConfig = {
+  slug: 'posts',
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', '_status', 'updatedAt'], description: 'French is the source language. With a translation provider configured on the server, saving a published French post fills missing English fields without overwriting edits.' },
+  access: { read: publishedOrEditor, create: canPublish, update: canPublish, delete: adminOnly },
+  versions: { drafts: true },
+  hooks: { afterChange: [autoTranslate('posts', ['title', 'excerpt', 'body', 'seoTitle', 'seoDescription'])] },
+  fields: [
+    { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { description: 'Shared URL slug across all languages. Spaces are converted to hyphens when creating or changing it.' }, hooks: { beforeValidate: [({ value, operation, originalDoc }) => {
+      if (typeof value !== 'string' || (operation === 'update' && value === originalDoc?.slug)) return value
+      return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    }] } },
+    { name: 'title', type: 'text', required: true, localized: true },
+    { name: 'excerpt', type: 'textarea', localized: true },
+    { name: 'body', type: 'richText', localized: true },
+    { name: 'cover', type: 'upload', relationTo: 'media' },
+    { name: 'category', type: 'text', localized: true },
+    { name: 'seoTitle', type: 'text', localized: true, admin: { position: 'sidebar' } },
+    { name: 'seoDescription', type: 'textarea', localized: true, admin: { position: 'sidebar' } },
+    { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },
+  ],
+}
+
+const SitePages: CollectionConfig = {
+  slug: 'site-pages',
+  labels: { singular: 'Site page', plural: 'Site pages' },
+  admin: { useAsTitle: 'key', description: 'Edit the public page copy in each language. Blank fields use the built-in copy.' },
+  access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
+  hooks: { afterChange: [autoTranslate('site-pages', ['eyebrow', 'title', 'description'])] },
+  fields: [
+    { name: 'key', type: 'select', required: true, unique: true, options: ['home', 'services', 'ask-mee', 'ask-24', 'ev-24', 'about', 'pricing', 'team', 'contact', 'blog'] },
+    { name: 'eyebrow', type: 'text', localized: true },
+    { name: 'title', type: 'text', localized: true },
+    { name: 'description', type: 'textarea', localized: true },
+  ],
+}
+
+const Team: CollectionConfig = {
+  slug: 'team',
+  admin: { useAsTitle: 'name' },
+  access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    { name: 'role', type: 'text', localized: true, required: true },
+    { name: 'photo', type: 'upload', relationTo: 'media' },
+    { name: 'linkedin', type: 'text' },
+    { name: 'order', type: 'number', defaultValue: 0 },
+  ],
+}
+
+const Testimonials: CollectionConfig = {
+  slug: 'testimonials',
+  admin: { useAsTitle: 'name' },
+  access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    { name: 'company', type: 'text' },
+    { name: 'quote', type: 'textarea', localized: true, required: true },
+    { name: 'order', type: 'number', defaultValue: 0 },
+  ],
+}
+
+const Faqs: CollectionConfig = {
+  slug: 'faqs',
+  admin: { useAsTitle: 'question' },
+  access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'question', type: 'text', localized: true, required: true },
+    { name: 'answer', type: 'textarea', localized: true, required: true },
+    { name: 'order', type: 'number', defaultValue: 0 },
+  ],
+}
+
+const Inquiries: CollectionConfig = {
+  slug: 'inquiries',
+  admin: { useAsTitle: 'email', defaultColumns: ['name', 'email', 'company', 'createdAt'] },
+  access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    { name: 'email', type: 'email', required: true },
+    { name: 'company', type: 'text' },
+    { name: 'message', type: 'textarea', required: true },
+    { name: 'language', type: 'text' },
+  ],
+}
+
+const SpecialtyPages: CollectionConfig = {
+  slug: 'specialty-pages',
+  labels: { singular: 'Specialty page', plural: 'Specialty pages' },
+  admin: { useAsTitle: 'specialty', defaultColumns: ['specialty', 'status', 'updatedAt'], description: 'Generated once for each normalized specialty and reused on future visits. Content is editable per language.' },
+  access: { read: ({ req }) => req.user ? true : { status: { equals: 'ready' } }, create: adminOnly, update: adminOnly, delete: adminOnly },
+  fields: [
+    { name: 'specialty', type: 'text', required: true },
+    { name: 'key', type: 'text', required: true, unique: true, index: true, admin: { readOnly: true } },
+    { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { readOnly: true } },
+    { name: 'status', type: 'select', required: true, defaultValue: 'generating', options: ['generating', 'ready'], admin: { readOnly: true } },
+    { name: 'content', type: 'json', localized: true, admin: { description: 'Structured landing-page copy for the selected language. Edit with care: keep specialtyLabel, headline, intro, challenge, approach, outcome and three useCases.' } },
+  ],
+}
+
+export default buildConfig({
+  admin: { user: Users.slug, importMap: { baseDir: path.resolve(dirname, 'src') }, meta: { titleSuffix: ' | Ask Innovation' } },
+  collections: [Users, APIClients, Media, Posts, SitePages, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
+  localization: { locales: locales.map((code) => ({ label: code.toUpperCase(), code })), defaultLocale: 'fr', fallback: false },
+  editor: lexicalEditor(),
+  db: sqliteAdapter({ client: { url: process.env.DATABASE_URL || 'file:./ask-innovation.db' } }),
+  secret: process.env.PAYLOAD_SECRET || 'development-only-secret-change-before-deploying',
+  sharp,
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+})
