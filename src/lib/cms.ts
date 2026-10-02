@@ -3,7 +3,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { content, type PageKey } from './content'
 import type { Locale } from './i18n'
-import type { SpecialtyContent } from './specialties'
+import { validateSpecialtyPages, type SpecialtyContent } from './specialties'
 
 export type BlogPost = {
   id: number | string
@@ -11,7 +11,7 @@ export type BlogPost = {
   title: string
   excerpt?: string
   body?: { root?: { children?: unknown[] } }
-  cover?: { url?: string; alt?: string } | number | string
+  cover?: { url?: string; alt?: string; rightsConfirmed?: boolean } | number | string
   category?: string
   publishedAt?: string
   createdAt?: string
@@ -73,9 +73,14 @@ export async function getSpecialtyPage(locale: Locale, slug: string): Promise<{ 
   const result = await payload.find({ collection: 'specialty-pages', locale, fallbackLocale: false, where: { and: [{ slug: { equals: slug } }, { status: { equals: 'ready' } }] }, limit: 1, depth: 0 })
   const page = result.docs[0]
   if (!page || !page.content || typeof page.content !== 'object') return null
-  const content = page.content as SpecialtyContent
-  if (!content.headline || !Array.isArray(content.useCases) || content.useCases.length !== 3) return null
-  return { specialty: page.specialty, content }
+  // Older generated pages may predate the grounded copy rules. Render their
+  // sector-specific context with the same verified capability text as new pages.
+  try {
+    const content = validateSpecialtyPages({ fr: page.content, en: page.content })[locale]
+    return { specialty: page.specialty, content }
+  } catch {
+    return null
+  }
 }
 
 export async function getSpecialtySlugs() {

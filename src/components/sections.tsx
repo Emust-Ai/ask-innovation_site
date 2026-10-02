@@ -11,8 +11,9 @@ export function PageHero({ eyebrow, title, description, index }: { eyebrow: stri
   return <section className="page-hero"><div className="wrap"><div className="eyebrow"><span className="asterisk">✳</span> {eyebrow}</div><h1>{title}</h1><div className="page-hero-bottom"><p>{description}</p><span>{index || 'ASK / INNOVATION'} <span className="hero-line" /> ↗</span></div></div></section>
 }
 
-export function ArticleCard({ post, locale }: { post: BlogPost; locale: Locale }) {
+export function ArticleCard({ post, locale, headingLevel = 'h3' }: { post: BlogPost; locale: Locale; headingLevel?: 'h2' | 'h3' }) {
   const cover = typeof post.cover === 'object' && post.cover !== null ? post.cover : null
   const date = post.publishedAt || post.createdAt
-  return <Link href={localizedPath(locale, `blog/${encodeURIComponent(post.slug)}`)} className="article-card"><div className="article-image">{cover?.url ? <img src={cover.url} alt={cover.alt || post.title} /> : <div className="article-art"><span>✳</span><span>ASK / IDEAS</span></div>}<span className="article-arrow"><ArrowUpRight size={21} /></span></div><div className="article-meta"><span>{post.category || 'INSIGHTS'}</span><span>{date ? new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)) : ''}</span></div><h3>{post.title}</h3><p>{post.excerpt}</p><span className="article-read">{ui[locale].read} <ArrowUpRight size={16} /></span></Link>
+  const Heading = headingLevel
+  return <Link href={localizedPath(locale, `blog/${encodeURIComponent(post.slug)}`)} className="article-card"><div className="article-image">{cover?.url && cover.rightsConfirmed && cover.alt ? <img src={cover.url} alt={cover.alt} /> : <div className="article-art" aria-hidden="true"><span>✳</span><span>ASK / IDEAS</span></div>}<span className="article-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span></div><div className="article-meta"><span>{post.category || 'INSIGHTS'}</span><span>{date ? new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)) : ''}</span></div><Heading>{post.title}</Heading><p>{post.excerpt}</p><span className="article-read">{ui[locale].read} <ArrowUpRight size={16} /></span></Link>
 }

@@ -1,12 +1,14 @@
 import type { MetadataRoute } from 'next'
-import { getPosts, getSpecialtySlugs } from '@/lib/cms'
+import { getPosts } from '@/lib/cms'
 import { locales } from '@/lib/i18n'
+import { legalIncomplete } from '@/lib/legal'
 
 const paths = ['', 'nos-services', 'services/ask-mee', 'services/ask-24', 'services/ev-24', 'a-propos', 'tarifs', 'equipe', 'blog', 'contact']
+const legalPaths = ['legal/notice', 'legal/privacy', 'legal/terms', 'legal/cookies', 'legal/refunds']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ask-innovation.com'
-  const staticPages = paths.flatMap((path) => locales.map((locale) => ({
+  const staticPages = [...paths, ...(legalIncomplete ? [] : legalPaths)].flatMap((path) => locales.map((locale) => ({
     url: `${base}/${locale}${path ? `/${path}` : ''}`,
     changeFrequency: 'monthly' as const,
     priority: path === '' ? 1 : path === 'blog' ? 0.7 : 0.8,
@@ -18,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))))
-  const specialties = (await getSpecialtySlugs().catch(() => [])).flatMap((slug) => locales.map((locale) => ({ url: `${base}/${locale}/specialites/${encodeURIComponent(slug)}`, changeFrequency: 'monthly' as const, priority: 0.5 })))
-  return [...staticPages, ...posts.flat(), ...specialties]
+  // Generated pages remain public for visitors but are not indexed before an
+  // editor reviews them for factual accuracy and copyright.
+  return [...staticPages, ...posts.flat()]
 }

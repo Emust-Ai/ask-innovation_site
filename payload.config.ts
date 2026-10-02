@@ -38,9 +38,13 @@ const APIClients: CollectionConfig = {
 
 const Media: CollectionConfig = {
   slug: 'media',
-  access: { read: () => true, create: canPublish, update: canPublish, delete: adminOnly },
-  upload: { staticDir: path.resolve(dirname, 'public/media'), imageSizes: [{ name: 'card', width: 960, height: 640 }] },
-  fields: [{ name: 'alt', type: 'text', required: true, localized: true }],
+  access: { read: ({ req }) => req.user ? true : { rightsConfirmed: { equals: true } }, create: canPublish, update: canPublish, delete: adminOnly },
+  upload: { staticDir: path.resolve(dirname, 'media-storage'), imageSizes: [{ name: 'card', width: 960, height: 640 }] },
+  fields: [
+    { name: 'alt', type: 'text', required: true, localized: true, admin: { description: 'Describe what the image shows in this language. Do not use a filename or “image”.' } },
+    { name: 'rightsConfirmed', type: 'checkbox', defaultValue: false, label: 'I verified the right to publish this image', admin: { description: 'Public pages hide unverified images. Confirm ownership, a valid licence, or permission before enabling.' } },
+    { name: 'rightsSource', type: 'text', admin: { description: 'Internal record: photographer, licence, permission, or source URL. Check attribution requirements.' } },
+  ],
 }
 
 const Posts: CollectionConfig = {
@@ -122,7 +126,7 @@ const Inquiries: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'email', type: 'email', required: true },
-    { name: 'company', type: 'text' },
+    { name: 'company', type: 'text', admin: { readOnly: true, description: 'Legacy field: no longer collected by the public form.' } },
     { name: 'message', type: 'textarea', required: true },
     { name: 'language', type: 'text' },
   ],
@@ -147,7 +151,9 @@ export default buildConfig({
   collections: [Users, APIClients, Media, Posts, SitePages, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
   localization: { locales: locales.map((code) => ({ label: code.toUpperCase(), code })), defaultLocale: 'fr', fallback: false },
   editor: lexicalEditor(),
-  db: sqliteAdapter({ client: { url: process.env.DATABASE_URL || 'file:./ask-innovation.db' } }),
+  // Run the one-time db:init command on a new database. Automatic push in every
+  // Next dev worker can race and fail when two requests arrive at startup.
+  db: sqliteAdapter({ client: { url: process.env.DATABASE_URL || 'file:./ask-innovation.db' }, push: process.env.PAYLOAD_DB_PUSH === 'true' }),
   secret: process.env.PAYLOAD_SECRET || 'development-only-secret-change-before-deploying',
   sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

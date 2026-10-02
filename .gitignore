@@ -8,4 +8,6 @@ node_modules
 payload-types.ts
 public/media/*
 !public/media/.gitkeep
+media-storage/*
+!media-storage/.gitkeep
 next-env.d.ts

@@ -6,8 +6,9 @@ A bilingual Ask Innovation website built with Next.js and Payload CMS. The publi
 
 1. Install Node.js 20.9+ and run `npm install --legacy-peer-deps`.
 2. Copy `.env.example` to `.env.local`. Set a long, random `PAYLOAD_SECRET`. The default `DATABASE_URL` points to a local SQLite file.
-3. Run `npm run dev` and visit `http://localhost:3000/fr`.
-4. Open `http://localhost:3000/admin` and create the first editor account.
+3. On a **new, empty database only**, run `npm run db:init` once to create the schema. Existing local databases do not need this step.
+4. Run `npm run dev` and visit `http://localhost:3000/fr`.
+5. Open `http://localhost:3000/admin` and create the first editor account.
 
 The public site has built-in French and English copy, so it works before any CMS records are created. Create a matching record in **Site pages** to override a page's hero copy. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
 
@@ -48,13 +49,21 @@ Add the language to `src/lib/i18n.ts`, translate its UI dictionary, page default
 
 ## Deployment notes
 
-The default SQLite file and local `public/media` storage are for development or a persistent single-server deployment. **Do not deploy this configuration to an ephemeral/serverless filesystem.** Before production on Vercel or similar, connect a persistent database (for example a managed libSQL/Turso database using `DATABASE_URL` and its auth token), use persistent object storage for uploads, add migrations, and configure your site URL and secrets. Set up SMTP or a notification integration if contact inquiries should trigger email; submissions are currently stored securely in the admin.
+The default SQLite file and local `media-storage` directory are for development or a persistent single-server deployment. Uploaded files are kept **outside `public/`** so unverified media cannot bypass CMS access rules through direct static URLs. **Do not deploy this configuration to an ephemeral/serverless filesystem.** Before production on Vercel or similar, connect a persistent database (for example a managed libSQL/Turso database using `DATABASE_URL` and its auth token), use persistent object storage for uploads with equivalent access controls, add migrations, and configure your site URL and secrets. Set up SMTP or a notification integration if contact inquiries should trigger email; submissions are currently stored in the admin and their retention period must be decided.
 
-The existing site's demo booking, privacy, terms, LinkedIn and contact destinations are preserved. Several dead/placeholder destinations from the original site have intentionally been replaced with working internal routes.
+The existing site's demo booking and LinkedIn destinations are preserved. The old external legal links and several dead/placeholder destinations have been replaced with local routes; the legal documents are drafts pending review.
+
+## Legal and privacy pre-launch checklist
+
+Read `docs/COMPLIANCE_REVIEW.md` before deploying. The bilingual legal notice, privacy policy, website terms, cookie policy and withdrawal/refunds page are **drafts**. They are visible for review but not indexed while verified French company/host details, the contact retention period, consumer mediator and legal sign-off remain outstanding. Fill the `LEGAL_*` variables in `.env.example` with verified information and seek qualified French legal review before setting `LEGAL_PAGES_APPROVED=true`.
+
+The current public code has no analytics, ad pixels or third-party embeds, so it does not show a misleading cookie-consent banner. Admin login cookies are essential. Fonts are self-hosted under the SIL OFL licences in `public/licenses/`; booking and social links load only when clicked. If any optional tracker or embed is added later, reassess and block it until appropriate consent. New contact submissions request only name, email and message and require a privacy-notice acknowledgement; this is **not** a marketing opt-in. Uploaded images need verified publication rights and descriptive alt text before they appear publicly. Existing unverified images have not been deleted.
 
 ## Personalized specialty pages
 
 The homepage and Solutions page include a specialty finder. A visitor enters their trade or industry, and the site checks a normalized key (case, accents, and extra spacing are ignored). If a ready page already exists, the saved French or English page opens **without another AI call**. Otherwise, a generative model supplies sector-specific context and conversation topics in both languages in one request; the site combines those with copy grounded in verified Ask Innovation capabilities. The result is saved under **Specialty pages**, and future visitors see that same page. Editors can adjust or remove generated pages in the admin. Concurrent requests for a specialty reuse the same in-progress reservation.
+
+Before creating a page, the finder also checks for close existing specialties. Known cross-language industry terms (such as doctor, medical practice and healthcare) resolve to the oldest saved page in that sector. Newly generated pages can include search aliases in both languages, and conservative typo/token matching catches other near-equivalents. When a match is uncertain, the site does not merge unrelated businesses. Previously generated duplicate pages are kept intact; new searches favor the original page.
 
 This feature needs a **generative model**, not Azure Translator alone. Add `AI_GENERATION_BASE_URL`, `AI_GENERATION_API_KEY`, and `AI_GENERATION_MODEL` to the server-side environment. Azure OpenAI v1 works with `https://YOUR-RESOURCE.openai.azure.com/openai/v1`; use the deployment name as the model and set `AI_GENERATION_AUTH_HEADER=api-key` if needed. If these settings are blank, the site reuses an already configured `AI_TRANSLATION_*` model. Without a model, the form shows a setup message instead of saving fake AI content.
 

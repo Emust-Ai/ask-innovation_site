@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { generateSpecialtyPages, hasGenerationModel, normalizeSpecialty, validateSpecialtyPages } from '../src/lib/specialties'
+import { findClosestSpecialty, generateSpecialtyPages, hasGenerationModel, normalizeSpecialty, validateSpecialtyPages } from '../src/lib/specialties'
 
 const page = (language: string) => ({
   specialtyLabel: language === 'fr' ? 'Immobilier' : 'Real estate',
@@ -9,6 +9,7 @@ const page = (language: string) => ({
   challenge: 'Les équipes répondent souvent aux mêmes questions à toute heure.',
   approach: 'Un assistant vocal et des messages peuvent guider les premiers échanges.',
   outcome: 'Votre équipe peut consacrer plus de temps aux conversations importantes.',
+  searchAliases: language === 'fr' ? ['cabinet immobilier', 'agence immobilière'] : ['property agency', 'real estate office'],
   useCases: [
     { title: 'Premiers contacts', description: 'Répondre aux questions courantes des nouveaux clients.', channel: 'Messagerie' },
     { title: 'Suivi des demandes', description: 'Garder le contexte de chaque échange avec votre équipe.', channel: 'Voix' },
@@ -23,10 +24,39 @@ test('specialty cache key ignores case, accents and extra spaces', () => {
   assert.equal(normalizeSpecialty('Real estate')?.slug, normalizeSpecialty('Immobilier')?.slug)
   assert.equal(normalizeSpecialty('https://example.com'), null)
   assert.equal(normalizeSpecialty('customer@example.com'), null)
+  assert.equal(normalizeSpecialty('I am a'), null)
+})
+
+test('doctor, medical practice and healthcare reuse the oldest health page', () => {
+  const candidates = [
+    { id: 2, key: 'im a doctor', specialty: "I'm a doctor", slug: 'doctor-page', createdAt: '2026-01-01' },
+    { id: 3, key: 'cabine medicale', specialty: 'Cabiné medicale', slug: 'clinic-page', createdAt: '2026-01-02' },
+    { id: 4, key: 'sante', specialty: 'Santé', slug: 'health-page', createdAt: '2026-01-03' },
+  ]
+  for (const phrase of ["I'm a doctor", 'I have a doctor cabinet', 'cabiné medicale', 'healthcare', 'Santé', 'medical practice']) {
+    const query = normalizeSpecialty(phrase)
+    assert.ok(query, phrase)
+    assert.equal(findClosestSpecialty(query, candidates)?.slug, 'doctor-page', phrase)
+  }
+  const other = normalizeSpecialty('medical software')
+  assert.ok(other)
+  assert.equal(findClosestSpecialty(other, candidates), undefined)
+})
+
+test('saved aliases and small typos reuse a page without merging unrelated niches', () => {
+  const candidates = [
+    { id: 1, key: 'fleuriste', specialty: 'Fleuriste', slug: 'florist-page', labels: ['Florist'], aliases: ['flower shop', 'boutique de fleurs'] },
+    { id: 2, key: 'restaurant chappati', specialty: 'Restaurant chappati', slug: 'restaurant-page', aliases: ['restaurant'] },
+    { id: 3, key: 'immobilier', specialty: 'Immobilier', slug: 'real-estate-page' },
+  ]
+  assert.equal(findClosestSpecialty(normalizeSpecialty('Flower shop')!, candidates)?.slug, 'florist-page')
+  assert.equal(findClosestSpecialty(normalizeSpecialty('immobiler')!, candidates)?.slug, 'real-estate-page')
+  assert.equal(findClosestSpecialty(normalizeSpecialty('restaurant')!, candidates), undefined)
 })
 
 test('generated page validation requires complete bilingual content', () => {
   assert.equal(validateSpecialtyPages({ fr: page('fr'), en: page('en') }).fr.useCases.length, 3)
+  assert.ok(validateSpecialtyPages({ fr: page('fr'), en: page('en') }).en.searchAliases?.includes('property agency'))
   assert.throws(() => validateSpecialtyPages({ fr: page('fr') }))
 })
 
