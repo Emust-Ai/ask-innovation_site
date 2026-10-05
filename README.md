@@ -6,7 +6,7 @@ A bilingual Ask Innovation website built with Next.js and Payload CMS. The publi
 
 1. Install Node.js 20.9+ and run `npm install --legacy-peer-deps`.
 2. Copy `.env.example` to `.env.local`. Set a long, random `PAYLOAD_SECRET`. The default `DATABASE_URL` points to a local SQLite file.
-3. On a **new, empty database only**, run `npm run db:init` once to create the schema. Existing local databases do not need this step.
+3. On a **new, empty database only**, run `npm run db:init` once to create the schema. This also creates the five bilingual legal drafts in the CMS. Existing local databases do not need this step.
 4. Run `npm run dev` and visit `http://localhost:3000/fr`.
 5. Open `http://localhost:3000/admin` and create the first editor account.
 
@@ -57,9 +57,9 @@ The brand mark is available as a transparent vector at `public/ask-innovation-ma
 
 ## Legal pages in the CMS
 
-Admins can edit **Legal documents** at `/admin/collections/legal-documents`: privacy policy, website terms, legal notice, cookies, and withdrawal/refunds. Select FR or EN in the admin's language selector, edit the title, introduction and formatted body, then save as a draft or publish. The five existing bilingual drafts are prefilled in the local database; no legal text was silently changed. Published content for a locale appears on its public page; a missing/unpublished translation falls back to the built-in draft for that locale. The legal draft warning and noindex remain controlled by verified `LEGAL_*` settings and `LEGAL_PAGES_APPROVED`—CMS publishing alone is **not** legal sign-off.
+Admins can edit **Legal documents** at `/admin/collections/legal-documents`: privacy policy, website terms, legal notice, cookies, and withdrawal/refunds. The five bilingual drafts appear automatically when Payload starts **after the database schema exists**. Select FR or EN in the admin's language selector, edit the title, introduction and formatted body, then save as a draft or publish. Existing edits and published documents are never replaced by the defaults. Published content for a locale appears on its public page; a missing/unpublished translation falls back to the built-in draft for that locale. The legal draft warning and noindex remain controlled by verified `LEGAL_*` settings and `LEGAL_PAGES_APPROVED`—CMS publishing alone is **not** legal sign-off.
 
-For another persistent database, back it up first, apply the new Payload schema in a controlled migration, then run `npx tsx scripts/seed-legal-documents.ts` to create only missing drafts. The local SQLite database was backed up before its schema was updated; the seed script skips existing legal documents and does not overwrite edits. Legal copy is **not** automatically machine-translated; a qualified reviewer should approve each language.
+For an existing persistent database without the `legal-documents` tables, back it up and apply the Payload schema in a controlled migration **before** starting the new site version. Starting the CMS then seeds only missing drafts; `npx tsx scripts/seed-legal-documents.ts` can be run manually if you need to retry. This does not create missing database tables by itself. Legal copy is **not** automatically machine-translated; a qualified reviewer should approve each language.
 
 ## Métiers / Sectors directory
 

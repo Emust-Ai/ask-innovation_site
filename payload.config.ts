@@ -6,6 +6,7 @@ import { buildConfig, type CollectionConfig } from 'payload'
 import sharp from 'sharp'
 import { locales } from './src/lib/i18n'
 import { autoTranslate } from './src/lib/translate'
+import { seedLegalDocuments } from './src/lib/seed-legal-documents'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const adminOnly = ({ req }: { req: { user?: unknown } }) => Boolean(req.user && (req.user as { role?: string }).role === 'admin')
@@ -182,6 +183,15 @@ const SpecialtyPages: CollectionConfig = {
 }
 
 export default buildConfig({
+  onInit: async (payload) => {
+    try {
+      await seedLegalDocuments(payload)
+    } catch (error) {
+      // A fresh DB without the schema still needs db:init / a migration.
+      // Do not block unrelated public pages or overwrite any content.
+      payload.logger.warn({ err: error, msg: 'Could not seed default legal drafts; verify the database schema and retry.' })
+    }
+  },
   admin: { user: Users.slug, importMap: { baseDir: path.resolve(dirname, 'src') }, meta: { titleSuffix: ' | Ask Innovation' } },
   collections: [Users, APIClients, Media, Posts, SitePages, LegalDocuments, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
   localization: { locales: locales.map((code) => ({ label: code.toUpperCase(), code })), defaultLocale: 'fr', fallback: false },
