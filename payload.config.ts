@@ -76,10 +76,45 @@ const SitePages: CollectionConfig = {
   access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
   hooks: { afterChange: [autoTranslate('site-pages', ['eyebrow', 'title', 'description'])] },
   fields: [
-    { name: 'key', type: 'select', required: true, unique: true, options: ['home', 'services', 'ask-mee', 'ask-24', 'ev-24', 'about', 'pricing', 'team', 'contact', 'blog'] },
+    { name: 'key', type: 'select', required: true, unique: true, options: [
+      { label: 'Home / Accueil', value: 'home' },
+      { label: 'Métiers / Sectors', value: 'services' },
+      { label: 'About / À propos', value: 'about' },
+      { label: 'Pricing / Tarifs', value: 'pricing' },
+      { label: 'Team / Équipe', value: 'team' },
+      { label: 'Contact', value: 'contact' },
+      { label: 'Blog / Journal', value: 'blog' },
+    ] },
     { name: 'eyebrow', type: 'text', localized: true },
     { name: 'title', type: 'text', localized: true },
     { name: 'description', type: 'textarea', localized: true },
+  ],
+}
+
+const LegalDocuments: CollectionConfig = {
+  slug: 'legal-documents',
+  labels: { singular: 'Legal document', plural: 'Legal documents' },
+  admin: {
+    useAsTitle: 'key',
+    defaultColumns: ['key', '_status', 'updatedAt'],
+    description: 'Privacy, website terms, legal notice, cookies and withdrawal/refunds. Edit FR and EN separately. Saving a draft does not change the live page; publishing a complete language does. Legal review and verified company details are still required before launch.',
+  },
+  access: {
+    read: ({ req }) => adminOnly({ req }) ? true : { _status: { equals: 'published' } },
+    create: adminOnly, update: adminOnly, delete: adminOnly,
+  },
+  versions: { drafts: true },
+  fields: [
+    { name: 'key', type: 'select', required: true, unique: true, options: [
+      { label: 'Privacy policy / Politique de confidentialité', value: 'privacy' },
+      { label: 'Website terms / Conditions d’utilisation', value: 'terms' },
+      { label: 'Legal notice / Mentions légales', value: 'notice' },
+      { label: 'Cookie policy / Politique cookies', value: 'cookies' },
+      { label: 'Withdrawal & refunds / Rétractation et remboursements', value: 'refunds' },
+    ] },
+    { name: 'title', type: 'text', localized: true, required: true },
+    { name: 'introduction', type: 'textarea', localized: true, required: true },
+    { name: 'body', type: 'richText', localized: true, required: true, admin: { description: 'Write and review this language separately. Confirm legal facts, consumer terms, provider details and data-retention periods before publishing.' } },
   ],
 }
 
@@ -148,7 +183,7 @@ const SpecialtyPages: CollectionConfig = {
 
 export default buildConfig({
   admin: { user: Users.slug, importMap: { baseDir: path.resolve(dirname, 'src') }, meta: { titleSuffix: ' | Ask Innovation' } },
-  collections: [Users, APIClients, Media, Posts, SitePages, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
+  collections: [Users, APIClients, Media, Posts, SitePages, LegalDocuments, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
   localization: { locales: locales.map((code) => ({ label: code.toUpperCase(), code })), defaultLocale: 'fr', fallback: false },
   editor: lexicalEditor(),
   // Run the one-time db:init command on a new database. Automatic push in every

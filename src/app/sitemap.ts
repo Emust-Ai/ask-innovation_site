@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { getPosts } from '@/lib/cms'
-import { locales } from '@/lib/i18n'
+import { industryPath, locales } from '@/lib/i18n'
+import { industries } from '@/lib/industries'
 import { legalIncomplete } from '@/lib/legal'
 
-const paths = ['', 'nos-services', 'services/ask-mee', 'services/ask-24', 'services/ev-24', 'a-propos', 'tarifs', 'equipe', 'blog', 'contact']
+const paths = ['', 'a-propos', 'tarifs', 'equipe', 'blog', 'contact']
 const legalPaths = ['legal/notice', 'legal/privacy', 'legal/terms', 'legal/cookies', 'legal/refunds']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -20,7 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))))
+  const sectorPages = ['', ...industries.map((industry) => industry.slug)].flatMap((slug) => locales.map((locale) => ({
+    url: `${base}${industryPath(locale, slug)}`,
+    changeFrequency: 'monthly' as const,
+    priority: slug ? 0.7 : 0.85,
+    alternates: { languages: Object.fromEntries(locales.map((language) => [language, `${base}${industryPath(language, slug)}`])) },
+  })))
   // Generated pages remain public for visitors but are not indexed before an
   // editor reviews them for factual accuracy and copyright.
-  return [...staticPages, ...posts.flat()]
+  return [...staticPages, ...sectorPages, ...posts.flat()]
 }

@@ -4,6 +4,7 @@ import config from '@payload-config'
 import { content, type PageKey } from './content'
 import type { Locale } from './i18n'
 import { validateSpecialtyPages, type SpecialtyContent } from './specialties'
+import { documentFor, type Document, type Slug } from './legal-content'
 
 export type BlogPost = {
   id: number | string
@@ -33,6 +34,24 @@ export async function getPageCopy(locale: Locale, key: PageKey) {
     const page = result.docs[0]
     return { eyebrow: page?.eyebrow || fallback.eyebrow, title: page?.title || fallback.title, description: page?.description || fallback.description }
   } catch {
+    return fallback
+  }
+}
+
+export type LegalPageContent = Document | { title: string; introduction: string; body: { root: { children: unknown[] } } }
+
+export async function getLegalPageCopy(locale: Locale, key: Slug): Promise<LegalPageContent> {
+  const fallback = documentFor(locale, key)
+  try {
+    const payload = await cms()
+    // Local API access may be bypassed by default; always filter unpublished
+    // documents explicitly and never fall back to another language.
+    const result = await payload.find({ collection: 'legal-documents', locale, fallbackLocale: false, where: { and: [{ key: { equals: key } }, { _status: { equals: 'published' } }] }, limit: 1, depth: 0 })
+    const page = result.docs[0]
+    if (typeof page?.title !== 'string' || !page.title.trim() || typeof page.introduction !== 'string' || !page.introduction.trim() || !page.body?.root?.children?.length) return fallback
+    return { title: page.title, introduction: page.introduction, body: page.body as { root: { children: unknown[] } } }
+  } catch (error) {
+    console.error('Could not load legal document; using built-in draft', { locale, key, error })
     return fallback
   }
 }

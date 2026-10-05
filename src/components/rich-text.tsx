@@ -1,6 +1,8 @@
 import React from 'react'
 
-type Node = { type?: string; text?: string; format?: number; tag?: string; url?: string; children?: Node[]; listType?: string }
+type Node = { type?: string; text?: string; format?: number; tag?: string; url?: string; fields?: { url?: string }; children?: Node[]; listType?: string }
+
+const safeUrl = (url: string | undefined) => url && (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(url)) ? url : null
 
 function nodes(items: Node[] | undefined): React.ReactNode {
   return items?.map((node, index) => {
@@ -18,7 +20,10 @@ function nodes(items: Node[] | undefined): React.ReactNode {
       case 'list': return node.listType === 'number' ? <ol key={index}>{children}</ol> : <ul key={index}>{children}</ul>
       case 'listitem': return <li key={index}>{children}</li>
       case 'link':
-      case 'autolink': return <a key={index} href={node.url || '#'} rel={node.url?.startsWith('http') ? 'noopener noreferrer' : undefined}>{children}</a>
+      case 'autolink': {
+        const href = safeUrl(node.fields?.url || node.url)
+        return href ? <a key={index} href={href} rel={/^https?:\/\//i.test(href) ? 'noopener noreferrer' : undefined}>{children}</a> : <React.Fragment key={index}>{children}</React.Fragment>
+      }
       case 'linebreak': return <br key={index} />
       default: return <React.Fragment key={index}>{children}</React.Fragment>
     }

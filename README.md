@@ -53,6 +53,23 @@ The default SQLite file and local `media-storage` directory are for development 
 
 The existing site's demo booking and LinkedIn destinations are preserved. The old external legal links and several dead/placeholder destinations have been replaced with local routes; the legal documents are drafts pending review.
 
+The brand mark is available as a transparent vector at `public/ask-innovation-mark.svg`. Header and footer use the same paths with theme-aware colors; the browser icon uses the mark on a dark tile.
+
+## Legal pages in the CMS
+
+Admins can edit **Legal documents** at `/admin/collections/legal-documents`: privacy policy, website terms, legal notice, cookies, and withdrawal/refunds. Select FR or EN in the admin's language selector, edit the title, introduction and formatted body, then save as a draft or publish. The five existing bilingual drafts are prefilled in the local database; no legal text was silently changed. Published content for a locale appears on its public page; a missing/unpublished translation falls back to the built-in draft for that locale. The legal draft warning and noindex remain controlled by verified `LEGAL_*` settings and `LEGAL_PAGES_APPROVED`—CMS publishing alone is **not** legal sign-off.
+
+For another persistent database, back it up first, apply the new Payload schema in a controlled migration, then run `npx tsx scripts/seed-legal-documents.ts` to create only missing drafts. The local SQLite database was backed up before its schema was updated; the seed script skips existing legal documents and does not overwrite edits. Legal copy is **not** automatically machine-translated; a qualified reviewer should approve each language.
+
+## Métiers / Sectors directory
+
+The public navigation now leads to `/fr/metiers` and `/en/sectors`, with original Ask Innovation content for 19 industry categories and three illustrative customer questions on each page. The categories are common industry names; descriptions, examples and artwork are original to this site. Legacy solution and product URLs redirect to the sector directory instead of breaking. AI specialty generation code and saved pages are preserved for later use.
+
+The public specialty finder is currently hidden via `specialtyExplorerEnabled` in `src/lib/features.ts`. Turn it on there to restore the homepage, sector-directory, and saved-specialty-page form sections; its existing API and saved pages have not been removed.
+
+Each curated sector has a distinct, AI-generated editorial illustration stored in `public/industries/`, used on both its directory card and detail page. The healthcare scene depicts general front-desk guidance, not medical advice. Card art is decorative alongside the card title; detail illustrations have localized alt text and a disclosure caption. These are served locally, with no third-party image requests at runtime. `scripts/generate-industry-images.ps1` contains the prompts for the 16 additional sectors; it uses `AI_IMAGE_API_KEY` and `AI_IMAGE_URL` from the ignored `.env` and skips existing files (generation incurs Azure usage charges). The three originally approved concepts remain in `public/industry-concepts/`.
+The reviewed contact sheet is `docs/INDUSTRY_ART_REVIEW.jpg`; regenerate it locally with `node scripts/preview-industry-images.mjs`.
+
 ## Legal and privacy pre-launch checklist
 
 Read `docs/COMPLIANCE_REVIEW.md` before deploying. The bilingual legal notice, privacy policy, website terms, cookie policy and withdrawal/refunds page are **drafts**. They are visible for review but not indexed while verified French company/host details, the contact retention period, consumer mediator and legal sign-off remain outstanding. Fill the `LEGAL_*` variables in `.env.example` with verified information and seek qualified French legal review before setting `LEGAL_PAGES_APPROVED=true`.

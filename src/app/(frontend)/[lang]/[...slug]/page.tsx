@@ -1,25 +1,39 @@
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { ArrowUpRight, Globe2, Headphones, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { PageHero, ArticleCard, SectionHeading } from '@/components/sections'
-import { ConversationVisual } from '@/components/visuals'
 import { ContactForm } from '@/components/contact-form'
 import { RichText } from '@/components/rich-text'
 import { getCollection, getPageCopy, getPost, getPosts } from '@/lib/cms'
 import { getSpecialtyPage } from '@/lib/cms'
 import { SpecialtyExplorer } from '@/components/specialty-explorer'
+import { PricingPlans } from '@/components/pricing-plans'
+import { IndustryDirectory, IndustryDetail } from '@/components/industry-sections'
 import { specialtyPath } from '@/lib/specialties'
-import { productCopy, type PageKey } from '@/lib/content'
-import { demoUrl, languageAlternates, localizedPath, locales, ui, type Locale } from '@/lib/i18n'
+import { type PageKey } from '@/lib/content'
+import { getIndustry } from '@/lib/industries'
+import { specialtyExplorerEnabled } from '@/lib/features'
+import { demoUrl, industryPath, languageAlternates, localizedPath, locales, ui, type Locale } from '@/lib/i18n'
 
 type Props = { params: Promise<{ lang: Locale; slug: string[] }> }
-const routes: Record<string, PageKey> = { 'nos-services': 'services', 'services/ask-mee': 'ask-mee', 'services/ask-24': 'ask-24', 'services/ev-24': 'ev-24', 'a-propos': 'about', tarifs: 'pricing', equipe: 'team', contact: 'contact', blog: 'blog' }
+const routes: Record<string, PageKey> = { 'a-propos': 'about', tarifs: 'pricing', equipe: 'team', contact: 'contact', blog: 'blog' }
 const decodedSlug = (value: string) => { try { return decodeURIComponent(value) } catch { return value } }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params
   const route = slug.join('/')
+  if (slug[0] === (lang === 'fr' ? 'metiers' : 'sectors')) {
+    if (slug.length === 1) {
+      const copy = await getPageCopy(lang, 'services')
+      return { title: copy.title, description: copy.description, alternates: { canonical: industryPath(lang), languages: Object.fromEntries(locales.map((locale) => [locale, industryPath(locale)])) } }
+    }
+    if (slug.length === 2) {
+      const industry = getIndustry(decodedSlug(slug[1]))
+      if (!industry) return {}
+      return { title: industry[lang].name, description: industry[lang].intro, alternates: { canonical: industryPath(lang, industry.slug), languages: Object.fromEntries(locales.map((locale) => [locale, industryPath(locale, industry.slug)])) } }
+    }
+  }
   if (slug[0] === 'specialites' && slug.length === 2) {
     const page = await getSpecialtyPage(lang, decodedSlug(slug[1]))
     if (!page) return {}
@@ -41,17 +55,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InnerPage({ params }: Props) {
   const { lang, slug } = await params
   const route = slug.join('/')
+  if (route === 'nos-services' || ['services/ask-mee', 'services/ask-24', 'services/ev-24'].includes(route)) redirect(industryPath(lang))
+  if (slug[0] === (lang === 'fr' ? 'metiers' : 'sectors')) {
+    if (slug.length === 1) {
+      const copy = await getPageCopy(lang, 'services')
+      return <><PageHero {...copy} index="ASK / SECTORS" /><IndustryDirectory locale={lang} />{specialtyExplorerEnabled && <SpecialtyExplorer locale={lang} />}</>
+    }
+    if (slug.length === 2) {
+      const industry = getIndustry(decodedSlug(slug[1]))
+      if (!industry) notFound()
+      return <IndustryDetail locale={lang} industry={industry} />
+    }
+    notFound()
+  }
   if (slug[0] === 'specialites' && slug.length === 2) {
     const page = await getSpecialtyPage(lang, decodedSlug(slug[1]))
     if (!page) notFound()
     const copy = page.content
     const fr = lang === 'fr'
     return <>
-      <section className="specialty-page-hero"><div className="wrap"><Link className="specialty-back" href={localizedPath(lang, '#specialite')}>← {fr ? 'Explorer une autre spécialité' : 'Explore another specialty'}</Link><span className="eyebrow eyebrow-light"><span className="asterisk">✳</span> ASK / {fr ? 'VOTRE MÉTIER' : 'YOUR WORLD'}</span><div className="specialty-hero-grid"><div><span className="specialty-page-tag">{copy.specialtyLabel}</span><h1>{copy.headline}</h1><p>{copy.intro}</p><p className="specialty-ai-note">{fr ? 'Exemples illustratifs générés avec l’aide de l’IA. Les capacités réelles sont à confirmer lors d’un échange avec notre équipe.' : 'Illustrative examples prepared with AI assistance. Confirm actual capabilities with our team before relying on them.'}</p><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{ui[lang].demo}<ArrowUpRight size={18} /></a></div><div className="specialty-hero-art" aria-hidden="true"><div className="specialty-art-ring" /><span>✳</span><small>ASK <b>×</b> {copy.specialtyLabel.toUpperCase()}</small></div></div></div></section>
+      <section className="specialty-page-hero"><div className="wrap"><Link className="specialty-back" href={specialtyExplorerEnabled ? localizedPath(lang, '#specialite') : industryPath(lang)}>← {specialtyExplorerEnabled ? (fr ? 'Explorer une autre spécialité' : 'Explore another specialty') : (fr ? 'Voir tous les métiers' : 'See all sectors')}</Link><span className="eyebrow eyebrow-light"><span className="asterisk">✳</span> ASK / {fr ? 'VOTRE MÉTIER' : 'YOUR WORLD'}</span><div className="specialty-hero-grid"><div><span className="specialty-page-tag">{copy.specialtyLabel}</span><h1>{copy.headline}</h1><p>{copy.intro}</p><p className="specialty-ai-note">{fr ? 'Exemples illustratifs générés avec l’aide de l’IA. Les capacités réelles sont à confirmer lors d’un échange avec notre équipe.' : 'Illustrative examples prepared with AI assistance. Confirm actual capabilities with our team before relying on them.'}</p><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{ui[lang].demo}<ArrowUpRight size={18} /></a></div><div className="specialty-hero-art" aria-hidden="true"><div className="specialty-art-ring" /><span>✳</span><small>ASK <b>×</b> {copy.specialtyLabel.toUpperCase()}</small></div></div></div></section>
       <section className="section wrap specialty-understanding"><SectionHeading number="01 / YOUR REALITY" eyebrow={fr ? 'Nous partons de votre réalité' : 'Starting with your reality'} title={fr ? 'Des défis bien à vous. Une réponse pensée pour eux.' : 'Your challenges. A response designed around them.'} /><div className="specialty-understanding-grid"><div><span className="specialty-mini-label">01 — {fr ? 'AU QUOTIDIEN' : 'THE EVERYDAY'}</span><h3>{fr ? 'Ce que vos équipes rencontrent' : 'What your team deals with'}</h3><p>{copy.challenge}</p></div><div><span className="specialty-mini-label">02 — ASK / INNOVATION</span><h3>{fr ? 'Ce que nous pouvons apporter' : 'Where we can help'}</h3><p>{copy.approach}</p></div></div></section>
       <section className="section specialty-scenarios"><div className="wrap"><SectionHeading number="02 / IN PRACTICE" eyebrow={fr ? 'Du concret, pas du jargon' : 'Real examples, not buzzwords'} title={fr ? 'Imaginez les conversations autrement.' : 'Imagine a better way to connect.'} /><div className="specialty-scenario-grid">{copy.useCases.map((example, index) => <div className="specialty-scenario" key={`${index}-${example.title}`}><div className="specialty-scenario-top"><span>0{index + 1} / 03</span><span>↗</span></div><span className="specialty-scenario-icon">{index === 0 ? '✳' : index === 1 ? '◌' : '↗'}</span><span className="specialty-scenario-channel">{example.channel}</span><h3>{example.title}</h3><p>{example.description}</p></div>)}</div></div></section>
       <section className="specialty-outcome"><div className="wrap specialty-outcome-inner"><span className="eyebrow eyebrow-light"><span className="asterisk">✳</span> {fr ? 'ET APRÈS ?' : 'WHAT’S NEXT?'}</span><h2>{copy.outcome}</h2><p>{fr ? 'Une approche à affiner ensemble, selon vos clients, vos données et vos équipes.' : 'An approach we can shape together around your customers, knowledge and team.'}</p><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{ui[lang].demo}<ArrowUpRight size={18} /></a></div></section>
-      <SpecialtyExplorer locale={lang} />
+      {specialtyExplorerEnabled && <SpecialtyExplorer locale={lang} />}
     </>
   }
   if (slug[0] === 'blog' && slug.length === 2) {
@@ -76,29 +103,22 @@ export default async function InnerPage({ params }: Props) {
     return <><PageHero {...copy} index="ASK / JOURNAL" /><section className="section wrap blog-list"><div className="section-kicker"><span>{fr ? 'TOUTES LES HISTOIRES' : 'ALL STORIES'}</span><span className="kicker-rule" /></div>{posts.length ? <div className="article-grid">{posts.map((post) => <ArticleCard key={post.id} post={post} locale={lang} headingLevel="h2" />)}</div> : <div className="journal-empty"><span>✳</span><p>{t.emptyBlog}</p></div>}</section></>
   }
 
-  if (key === 'services') return <><PageHero {...copy} index="ASK / SOLUTIONS" /><section className="section wrap services-list"><SectionHeading number="01 / OUR SOLUTIONS" eyebrow={fr ? 'Un écosystème pensé pour vous' : 'An ecosystem built around you'} title={fr ? 'Une solution pour chaque besoin.' : 'A solution for every need.'} />{(['ask-mee', 'ask-24', 'ev-24'] as const).map((product, index) => <Link className="service-row" href={localizedPath(lang, `services/${product}`)} key={product}><span className="service-index">0{index + 1}</span><div><span className="eyebrow eyebrow-small">{productCopy[lang][product].label}</span><h3>{product === 'ev-24' ? 'EV 24' : product === 'ask-24' ? 'Ask 24' : 'Ask Mee'}</h3><p>{productCopy[lang][product].detail}</p></div><span className="service-row-arrow"><ArrowUpRight size={25} /></span></Link>)}</section><SpecialtyExplorer locale={lang} /><CtaBlock locale={lang} /></>
-
-  if (key === 'ask-mee' || key === 'ask-24' || key === 'ev-24') {
-    const product = productCopy[lang][key]
-    return <><PageHero {...copy} index={key.toUpperCase()} /><section className="section product-intro wrap"><div className="product-intro-copy"><span className="section-kicker"><span>01 / THE SOLUTION</span><span className="kicker-rule" /></span><span className="eyebrow eyebrow-small">{product.label}</span><h2>{product.quote}</h2><p>{product.detail}</p><a className="button button-dark" href={demoUrl} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a></div><div className={`product-visual product-visual-${key}`}><ConversationVisual locale={lang} mode={key === 'ask-mee' ? 'chat' : key === 'ev-24' ? 'ev' : 'voice'} /></div></section><section className="section product-features"><div className="wrap"><SectionHeading number="02 / MADE FOR YOU" eyebrow={fr ? 'Ce qui change la donne' : 'What makes the difference'} title={fr ? 'L’intelligence qui travaille avec vous.' : 'Intelligence that works with you.'} /><div className="feature-grid">{product.bullets.map((bullet, i) => <div className="feature-item" key={bullet}><span>0{i + 1} / 03</span><span className="feature-icon">{i === 0 ? <Sparkles size={27} /> : i === 1 ? <Globe2 size={27} /> : <Headphones size={27} />}</span><h3>{bullet}</h3><p>{fr ? ['Une intelligence ancrée dans vos informations pour répondre avec justesse.', 'Une expérience fluide là où vos clients ont déjà leurs habitudes.', 'Une collaboration naturelle entre l’automatisation et votre équipe.'][i] : ['Intelligence grounded in your knowledge for answers that make sense.', 'A seamless experience on the channels your customers already use.', 'A natural collaboration between automation and your team.'][i]}</p></div>)}</div></div></section><CtaBlock locale={lang} /></>
-  }
-
   if (key === 'about') return <><PageHero {...copy} index="ASK / ABOUT" /><section className="section wrap about-grid"><div><span className="section-kicker"><span>01 / OUR POINT OF VIEW</span><span className="kicker-rule" /></span><h2>{fr ? <>Une technologie qui <em>comprend</em> avant de répondre.</> : <>Technology that <em>understands</em> before it responds.</>}</h2></div><div className="about-body"><p>{fr ? 'Chez Ask Innovation, nous pensons que le futur de la relation client ne se résume pas à automatiser davantage. Il s’agit de mieux comprendre les personnes, d’utiliser le savoir de votre entreprise et de donner à vos équipes plus de place pour ce qui compte vraiment.' : 'At Ask Innovation, we believe the future of customer experience is about more than more automation. It is about understanding people better, using what your business knows and giving your team more room for what really matters.'}</p><p>{fr ? 'Nous créons des assistants vocaux et conversationnels qui associent l’intelligence de la machine à l’attention humaine. Parce qu’une bonne conversation ne devrait jamais ressembler à un formulaire.' : 'We build voice and conversational assistants that bring machine intelligence and human care together. Because a good conversation should never feel like a form.'}</p><Link href={localizedPath(lang, 'equipe')} className="text-link">{fr ? 'Rencontrer l’équipe' : 'Meet the team'} <ArrowUpRight size={18} /></Link></div></section><section className="section about-values"><div className="wrap"><SectionHeading number="02 / OUR BELIEFS" eyebrow={fr ? 'Ce qui nous guide' : 'What guides us'} title={fr ? 'L’humain. Toujours.' : 'People. Always.'} /><div className="values-grid"><div><span>✳</span><h3>{fr ? 'Utile, d’abord.' : 'Useful, first.'}</h3><p>{fr ? 'Une IA qui résout de vrais problèmes et facilite vraiment la vie.' : 'AI that solves real problems and genuinely makes life easier.'}</p></div><div><span>↗</span><h3>{fr ? 'Fait pour évoluer.' : 'Built to evolve.'}</h3><p>{fr ? 'Des solutions qui grandissent avec vos équipes, vos besoins et vos idées.' : 'Solutions that grow alongside your team, your needs and your ideas.'}</p></div><div><span>∞</span><h3>{fr ? 'Mieux, ensemble.' : 'Better together.'}</h3><p>{fr ? 'La technologie est plus forte quand elle amplifie l’expertise humaine.' : 'Technology is stronger when it amplifies human expertise.'}</p></div></div></div></section><CtaBlock locale={lang} /></>
 
   if (key === 'pricing') {
     const faqs = await getCollection<{ id: string | number; question: string; answer: string }>('faqs', lang)
     const defaultFaqs = fr ? [
-      ['Comment sont définis les tarifs ?', 'Nos offres sont adaptées à votre volume de conversations, aux canaux choisis et au niveau de personnalisation. Échangeons pour construire une proposition claire.'],
-      ['Peut-on commencer avec un seul canal ?', 'Oui. Vous pouvez démarrer avec le canal le plus important pour vous, puis en ajouter au fil de votre croissance.'],
-      ['L’IA remplace-t-elle notre équipe ?', 'Non. Elle prend en charge les demandes courantes et passe le relais à vos collaborateurs pour les situations qui nécessitent leur expertise.'],
-      ['Comment se passe la mise en place ?', 'Nous commençons par comprendre vos besoins, configurons votre assistant et vous accompagnons lors du lancement et de l’optimisation.'],
+      ['Les prix sont-ils par utilisateur ?', 'Non. Les montants affichés pour Essentials et Premium sont par compte et hors taxes, avec trois utilisateurs minimum. Le montant TTC vous sera communiqué avant tout engagement.'],
+      ['Comment sont facturées les conversations supplémentaires ?', 'Au-delà du volume inclus, le plan Essai gratuit indique 0,25 € par conversation ; Essentials et Premium indiquent 0,18 € par conversation. Le détail du décompte figure dans votre proposition.'],
+      ['Y a-t-il un engagement ?', 'L’Essai gratuit est sans engagement. Essentials et Premium prévoient un engagement annuel ; les modalités complètes sont précisées avant souscription.'],
+      ['Puis-je payer directement sur ce site ?', 'Non. Le bouton « Commencer » ouvre une demande de contact. Un devis et les conditions applicables, dont le montant TTC pour un consommateur, vous seront remis avant tout contrat.'],
     ] : [
-      ['How is pricing determined?', 'Plans are shaped around your conversation volume, chosen channels and level of customization. Let’s talk and build a clear proposal together.'],
-      ['Can we start with just one channel?', 'Yes. Start with the channel that matters most, then add more as your business grows.'],
-      ['Will AI replace our team?', 'No. It handles routine requests and hands off to your people when their expertise is needed.'],
-      ['What does onboarding look like?', 'We start by understanding your needs, configure your assistant, and support you through launch and optimization.'],
+      ['Are prices per user?', 'No. The displayed Essentials and Premium prices are per account, excluding VAT, with a three-user minimum. You will receive the total including tax before committing.'],
+      ['How are additional conversations billed?', 'Beyond the included allowance, the Free trial lists €0.25 per conversation; Essentials and Premium list €0.18 per conversation. The counting details are included in your proposal.'],
+      ['Is there a commitment?', 'The Free trial has no commitment. Essentials and Premium have an annual commitment; full terms are provided before subscription.'],
+      ['Can I pay on this website?', 'No. “Get started” opens a contact request. A quote and applicable terms, including the tax-inclusive total for consumers, will be provided before any contract.'],
     ]
-    return <><PageHero {...copy} index="ASK / PRICING" /><section className="section wrap pricing-section"><div className="pricing-card"><div><span className="eyebrow eyebrow-light">{fr ? 'UNE OFFRE PENSÉE POUR VOUS' : 'AN OFFER MADE FOR YOU'}</span><h2>{fr ? 'Commençons par une conversation.' : 'Let’s start with a conversation.'}</h2><p>{fr ? 'Pas de tarif impersonnel ou de fonctionnalités inutiles. Nous évaluons ensemble vos besoins pour vous proposer la solution la plus juste.' : 'No one-size-fits-all pricing or features you won’t use. We get to know your needs and shape the right solution together.'}</p><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a></div><div className="pricing-card-art"><span>ASK</span><span>↗</span><span>YOU</span></div></div></section><section className="section wrap faq-section"><SectionHeading number="02 / FAQ" eyebrow={fr ? 'Quelques réponses pour commencer' : 'A few answers to get started'} title={fr ? 'Vous vous posez la question ?' : 'Wondering about something?'} /><div className="faq-list">{(faqs.length ? faqs.map((f) => [f.question, f.answer]) : defaultFaqs).map(([q, a], i) => <details key={i}><summary><span>0{i + 1}</span>{q}<span className="faq-plus">+</span></summary><p>{a}</p></details>)}</div></section><CtaBlock locale={lang} /></>
+    return <><PageHero {...copy} index="ASK / PRICING" /><PricingPlans locale={lang} /><section className="section wrap faq-section"><SectionHeading number="02 / FAQ" eyebrow={fr ? 'Quelques réponses pour commencer' : 'A few answers to get started'} title={fr ? 'Vous vous posez la question ?' : 'Wondering about something?'} /><div className="faq-list">{(faqs.length ? faqs.map((f) => [f.question, f.answer]) : defaultFaqs).map(([q, a], i) => <details key={i}><summary><span>0{i + 1}</span>{q}<span className="faq-plus">+</span></summary><p>{a}</p></details>)}</div></section><CtaBlock locale={lang} /></>
   }
 
   if (key === 'team') {

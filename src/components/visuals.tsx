@@ -1,5 +1,6 @@
 import { AudioLines, Check, CheckCheck, Mic2, MoreHorizontal, PhoneCall, Send, Sparkles, Zap } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
+import { AskMark } from './ask-mark'
 
 export function ConversationVisual({ mode = 'home', locale }: { mode?: 'home' | 'voice' | 'chat' | 'ev'; locale: Locale }) {
   const fr = locale === 'fr'
@@ -7,8 +8,8 @@ export function ConversationVisual({ mode = 'home', locale }: { mode?: 'home' | 
     <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
     <div className="visual-floating-tag"><span className="mini-spark">✳</span> ASK / INTELLIGENCE <span className="live-indicator" /></div>
     <div className="visual-main-card">
-      <div className="mock-topbar"><div className="mock-brand"><span className="mock-brand-mark">✳</span> ask.<span>innovation</span></div><MoreHorizontal size={20} /></div>
-      <div className="mock-inbox-label"><span className="tiny-green-dot" /> {mode === 'ev' ? 'EV 24' : mode === 'chat' ? 'ASK MEE' : 'ASK 24'} <span className="mock-line" /> 001 / 024</div>
+      <div className="mock-topbar"><div className="mock-brand"><AskMark className="mock-brand-icon" /> ask.<span>innovation</span></div><MoreHorizontal size={20} /></div>
+      <div className="mock-inbox-label"><span className="tiny-green-dot" /> {mode === 'ev' ? 'ASK / EV' : mode === 'chat' ? 'ASK / CHAT' : 'ASK / VOICE'} <span className="mock-line" /> 001 / 024</div>
       <div className="mock-conversation"><div className="message received">{mode === 'ev' ? (fr ? 'Bonjour, ma borne ne démarre pas la recharge.' : 'Hi, my charger won’t start charging.') : mode === 'chat' ? (fr ? 'Bonjour ! Est-ce que vous pouvez m’aider ?' : 'Hi! Could you help me?') : (fr ? 'Bonjour, j’aurais besoin d’un renseignement.' : 'Hi, I have a quick question.')}<span>09:41</span></div><div className="message sent"><span className="message-ai">✳ ASK AI</span>{mode === 'ev' ? (fr ? 'Bien sûr. Regardons ensemble ce qui se passe avec votre borne.' : 'Of course. Let’s take a look at your charger together.') : mode === 'chat' ? (fr ? 'Bien sûr. Dites-moi ce dont vous avez besoin.' : 'Of course. Tell me what you need.') : (fr ? 'Bien sûr. Je suis là pour vous aider. ✨' : 'Of course. I’m here to help. ✨')}<span>09:41 <CheckCheck size={13} /></span></div></div>
       <div className="mock-input"><span>{fr ? 'Votre message...' : 'Your message...'}</span><span><Sparkles size={16} /><Send size={15} /></span></div>
     </div>

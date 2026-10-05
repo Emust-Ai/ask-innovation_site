@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ScrollMotion } from '@/components/scroll-motion'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { isLocale, languages, type Locale } from '@/lib/i18n'
 import '@fontsource-variable/dm-sans/wght.css'
 import '@fontsource-variable/space-grotesk/wght.css'
@@ -18,5 +20,5 @@ export default async function FrontendLayout({ children, params }: Props) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const locale = lang as Locale
-  return <html lang={languages[locale].htmlLang} dir={languages[locale].direction} suppressHydrationWarning><body><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><SiteFooter locale={locale} /></body></html>
+  return <html lang={languages[locale].htmlLang} dir={languages[locale].direction} suppressHydrationWarning><body><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ScrollProgress /><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><SiteFooter locale={locale} /><ScrollMotion /></body></html>
 }
