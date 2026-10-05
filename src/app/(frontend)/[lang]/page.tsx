@@ -8,6 +8,7 @@ import { ArticleCard, SectionHeading } from '@/components/sections'
 import { SpecialtyExplorer } from '@/components/specialty-explorer'
 import { MultichannelSection } from '@/components/multichannel-section'
 import { IndustryPreview } from '@/components/industry-sections'
+import { TrustStrip } from '@/components/trust-strip'
 import { specialtyExplorerEnabled } from '@/lib/features'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
@@ -30,7 +31,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
     <section className="intro-band"><div className="wrap intro-band-inner"><p>{fr ? 'La conversation est votre plus grande opportunité.' : 'Conversation is your greatest opportunity.'}</p><span>{fr ? 'NOUS VOUS AIDONS À EN FAIRE PLUS.' : 'LET’S MAKE MORE OF IT.'} <ArrowUpRight size={17} /></span></div></section>
 
-    <div className="motion-ticker" aria-hidden="true"><div className="motion-ticker-track">{[0, 1].map((copy) => <div className="motion-ticker-group" key={copy}>{(fr ? ['LA VOIX', 'LES MESSAGES', 'L’HUMAIN', 'VOTRE EXPERTISE'] : ['VOICE', 'MESSAGING', 'PEOPLE', 'YOUR EXPERTISE']).map((item) => <span key={item}><i>✳</i>{item}</span>)}</div>)}</div></div>
+    <TrustStrip locale={lang} />
 
     <IndustryPreview locale={lang} />
 

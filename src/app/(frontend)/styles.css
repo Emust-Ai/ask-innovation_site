@@ -82,11 +82,17 @@
 /* Kinetic accents: slow rotations, a continuous ribbon, and a reading marker. */
 .scroll-progress{position:fixed;top:0;inset-inline-start:0;width:100%;height:3px;z-index:90;background:#83ad4d;transform:scaleX(0);transform-origin:left center;pointer-events:none}
 [dir=rtl] .scroll-progress{transform-origin:right center}
-.motion-ticker{overflow:hidden;background:#edf2e7;border-bottom:1px solid #d7e1d3;height:48px;display:flex;align-items:center;white-space:nowrap}
-.motion-ticker-track{display:flex;width:max-content;align-items:center}
-.motion-ticker-group{display:flex;flex:none;align-items:center}
-.motion-ticker-group span{display:inline-flex;align-items:center;gap:18px;padding-inline:29px;font:700 11px var(--font-display);letter-spacing:.12em;color:#3d5a42}
-.motion-ticker-group i{display:inline-block;font:400 23px/1 var(--font-display);font-style:normal;color:#7aa44e}
+.trust-strip{position:relative;isolation:isolate;overflow:hidden;background:#21152e;color:#f3f0f8;padding:42px 0 48px}
+.trust-strip::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 72% -40%,#62467565,transparent 58%),repeating-linear-gradient(95deg,transparent 0 34px,#ffffff06 36px 40px,transparent 44px 82px);opacity:.8}
+.trust-strip-heading{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.trust-strip-heading .eyebrow{font-size:10px;letter-spacing:.12em}
+.trust-strip h2{font:600 clamp(24px,2.9vw,38px)/1.15 var(--font-display);letter-spacing:-.055em;margin:0}
+.trust-strip-window{margin-top:32px;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.trust-strip-track{display:flex;width:max-content;align-items:center}
+.trust-strip-group{display:flex;flex:none;align-items:center;gap:clamp(55px,6vw,105px);padding-inline:clamp(28px,4vw,64px);list-style:none;margin:0}
+.trust-logo{flex:none;display:flex;align-items:center;justify-content:center;width:230px;height:78px}
+.trust-logo-borneco{width:235px}.trust-logo-wattzhub{width:235px}.trust-logo-continuousnet{width:262px}
+.trust-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .visual-orbit::after,.voice-rings::after,.art-orbit::after{content:'';position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#8caf58;box-shadow:0 0 0 6px #d5ff6947}
 .orbit-two::after{width:9px;height:9px;top:-4px;left:calc(50% - 4px);background:#d2a987;box-shadow:0 0 0 5px #efc6ad55}
 .voice-rings::after{background:#274b3c;box-shadow:0 0 0 6px #fcfff96b}
@@ -108,8 +114,7 @@
 @keyframes core-glow{50%{box-shadow:0 20px 55px #284a3999,0 0 0 16px #d5ff6935}}
 @keyframes specialty-turn{from{transform:rotate(-18deg)}to{transform:rotate(342deg)}}
 @media (prefers-reduced-motion:no-preference){
-  .motion-ticker-track{animation:ribbon-run 34s linear infinite}
-  .motion-ticker-group i{animation:orbit-turn 15s linear infinite}
+  .trust-strip-track{animation:ribbon-run 34s linear infinite}
   .visual-orbit.orbit-one{animation:orbit-turn 34s linear infinite}
   .visual-orbit.orbit-two{animation:orbit-turn-back 27s linear infinite}
   .voice-rings.ring-a{animation:orbit-turn 23s linear infinite}
@@ -126,9 +131,16 @@
   .page-hero-bottom,.specialty-page-hero .specialty-hero-grid p{animation-delay:.19s}
 }
 @media (prefers-reduced-motion:reduce){
-  .motion-ticker-track,.motion-ticker-group i,.visual-orbit,.voice-rings,.voice-core,.difference-mark,.specialty-decoration,.art-ev-circle::after,.specialty-art-ring,.specialty-hero-art>span{animation:none!important}
+  .trust-strip-track,.visual-orbit,.voice-rings,.voice-core,.difference-mark,.specialty-decoration,.art-ev-circle::after,.specialty-art-ring,.specialty-hero-art>span{animation:none!important}
   .art-chat-bubble,.art-orbit,.art-ev-circle,.brand-symbol{transition:none!important}
+  .trust-strip-window{mask-image:none;overflow:visible}
+  .trust-strip-track{width:100%;display:block}
+  .trust-strip-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;padding-inline:20px}
+  .trust-strip-group[aria-hidden=true]{display:none}
+  .trust-logo,.trust-logo-borneco,.trust-logo-wattzhub,.trust-logo-continuousnet{width:100%}
 }
+@media(max-width:700px){.trust-strip{padding:38px 0 44px}.trust-strip-heading{align-items:start;flex-direction:column;gap:12px}.trust-strip h2{font-size:29px}.trust-strip-window{margin-top:30px}.trust-logo{height:65px;width:195px}.trust-logo-borneco{width:205px}.trust-logo-wattzhub{width:195px}.trust-logo-continuousnet{width:225px}}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.trust-strip-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-inline:18px}}
 
 /* Connected channels: a shared hub with staggered, moving signals. */
 .multichannel-section{background:#e8efe8;overflow:hidden;padding:105px 0 115px}
