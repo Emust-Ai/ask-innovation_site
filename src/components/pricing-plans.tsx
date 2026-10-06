@@ -7,7 +7,7 @@ import { SectionHeading } from './sections'
 export function PricingPlans({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
   return <section className="section wrap pricing-section" id="plans">
-    <SectionHeading number="01 / PLANS" eyebrow={fr ? 'Choisissez votre point de départ' : 'Choose where to begin'} title={fr ? 'Le bon plan pour chaque étape.' : 'A plan for every stage.'} />
+    <SectionHeading number={fr ? '01 / OFFRES' : '01 / PLANS'} eyebrow={fr ? 'Choisissez votre point de départ' : 'Choose where to begin'} title={fr ? 'Le bon plan pour chaque étape.' : 'A plan for every stage.'} />
     <div className="pricing-plans-grid">
       {plans[locale].map((plan, index) => <article className={`plan-card${plan.featured ? ' plan-card-featured' : ''}${plan.custom ? ' plan-card-custom' : ''}`} key={plan.id}>
         <div className="plan-card-head"><span>0{index + 1} / 04</span>{plan.featured && <span className="plan-badge">{fr ? 'POUR GRANDIR' : 'FOR GROWTH'}</span>}</div>

@@ -19,7 +19,7 @@ export function IndustryCard({ industry, locale, index, heading = 'h3' }: { indu
 export function IndustryPreview({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
   return <section className="section section-solutions wrap" id="metiers">
-    <SectionHeading number="01 / SECTORS" eyebrow={fr ? 'Une IA à l’écoute de votre quotidien' : 'AI shaped around your day-to-day'} title={fr ? 'Votre métier, vos conversations.' : 'Your sector. Your conversations.'} description={fr ? 'Des exemples concrets pour imaginer comment la voix, la messagerie et vos équipes peuvent travailler ensemble dans votre secteur.' : 'Explore how voice, messaging and your people could work together in the world you know best.'} />
+    <SectionHeading number={fr ? '04 / EXEMPLES DE MÉTIERS' : '04 / SECTOR EXAMPLES'} eyebrow={fr ? 'Des exemples par secteur' : 'Examples by sector'} title={fr ? 'À quoi cela ressemble dans votre métier ?' : 'How could this work in your sector?'} description={fr ? 'Deux exemples de demandes courantes. Les réponses réelles dépendent de vos informations et des canaux activés.' : 'Two examples of common enquiries. Actual answers depend on your information and enabled channels.'} />
     <div className="industry-preview-grid">{featuredIndustries.map((slug) => {
       const industry = industries.find((item) => item.slug === slug)!
       return <IndustryCard key={slug} industry={industry} locale={locale} index={industries.indexOf(industry)} />
@@ -31,7 +31,7 @@ export function IndustryPreview({ locale }: { locale: Locale }) {
 export function IndustryDirectory({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
   return <section className="section wrap industry-directory" id="industrie-list">
-    <SectionHeading number="01 / EXPLORE" eyebrow={fr ? '19 façons de mieux se comprendre' : '19 ways to connect better'} title={fr ? 'Trouvez votre univers.' : 'Find your world.'} description={fr ? 'Chaque métier a ses propres questions. Découvrez des pistes adaptées, puis parlons de votre réalité.' : 'Every sector has different questions. Explore relevant ideas, then tell us about your reality.'} />
+    <SectionHeading number={fr ? '01 / LES MÉTIERS' : '01 / SECTORS'} eyebrow={fr ? '19 secteurs à parcourir' : 'Browse 19 sectors'} title={fr ? 'Trouvez votre secteur.' : 'Find your sector.'} description={fr ? 'Chaque page propose des exemples de questions et de relais humain. Le fonctionnement réel se définit avec votre équipe.' : 'Each page shows sample questions and human handoff. The actual setup is defined with your team.'} />
     <div className="industry-directory-grid">{industries.map((industry, index) => <IndustryCard key={industry.slug} industry={industry} locale={locale} index={index} heading="h2" />)}</div>
   </section>
 }
@@ -40,13 +40,13 @@ export function IndustryDetail({ locale, industry }: { locale: Locale; industry:
   const fr = locale === 'fr'
   const copy = industry[locale]
   return <>
-    <PageHero eyebrow={`${fr ? 'Métiers' : 'Sectors'} / Ask Innovation`} title={copy.name} description={copy.intro} index="ASK / YOUR WORLD" />
+    <PageHero eyebrow={`${fr ? 'Métiers' : 'Sectors'} / Ask Innovation`} title={copy.name} description={copy.intro} index={fr ? 'ASK / VOTRE MÉTIER' : 'ASK / YOUR SECTOR'} />
     <section className="section wrap industry-story">
-      <SectionHeading number="01 / YOUR REALITY" eyebrow={fr ? 'Nous partons de vos questions' : 'It starts with your questions'} title={fr ? 'Une expérience qui tient compte de votre quotidien.' : 'A better experience starts with your day-to-day.'} />
+      <SectionHeading number={fr ? '01 / VOTRE QUOTIDIEN' : '01 / YOUR DAY-TO-DAY'} eyebrow={fr ? 'Nous partons de vos questions' : 'It starts with your questions'} title={fr ? 'Une expérience qui tient compte de votre quotidien.' : 'A better experience starts with your day-to-day.'} />
       <div className="industry-story-grid"><div className="industry-story-copy"><span>✳ / {copy.name.toUpperCase()}</span><h3>{fr ? 'Ce que vos équipes rencontrent' : 'What your team encounters'}</h3><p>{copy.dayToDay}</p></div><figure className="industry-story-art"><IndustryImage industry={industry} locale={locale} /><figcaption>{fr ? 'Illustration conceptuelle générée par IA' : 'AI-generated concept illustration'}</figcaption></figure></div>
     </section>
     <section className="section industry-questions"><div className="wrap">
-      <SectionHeading number="02 / IN PRACTICE" eyebrow={fr ? 'Des situations familières' : 'The familiar questions'} title={fr ? 'Et si chaque question trouvait son chemin ?' : 'What if every question found its way?' } />
+      <SectionHeading number={fr ? '02 / EN PRATIQUE' : '02 / IN PRACTICE'} eyebrow={fr ? 'Des situations familières' : 'The familiar questions'} title={fr ? 'Et si chaque question trouvait son chemin ?' : 'What if every question found its way?' } />
       <div className="industry-question-grid">{copy.questions.map((question, index) => <div className="industry-question-card" key={question}><span>0{index + 1} / 03</span><div className="industry-question-icon">{index === 0 ? <PhoneCall size={25} /> : index === 1 ? <MessageCircleMore size={25} /> : <HeartHandshake size={25} />}</div><h3>“{question}”</h3><p>{fr ? [
         'Un assistant vocal peut orienter vers les informations que vous avez validées. Un appel peut être enregistré et transcrit selon votre configuration.',
         'Par message, l’IA peut s’appuyer sur vos contenus pour proposer une première réponse, sur les canaux que vous avez activés.',

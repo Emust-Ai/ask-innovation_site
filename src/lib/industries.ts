@@ -66,4 +66,4 @@ export const industries: Industry[] = [
 ]
 
 export const getIndustry = (slug: string) => industries.find((industry) => industry.slug === slug)
-export const featuredIndustries = ['healthcare', 'ecommerce', 'real-estate'] as const
+export const featuredIndustries = ['healthcare', 'ecommerce'] as const

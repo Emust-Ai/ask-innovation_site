@@ -11,7 +11,7 @@ const logos = [
 export function TrustStrip({ locale }: { locale: Locale }) {
   return <section className="trust-strip" aria-labelledby="trust-strip-title">
     <div className="wrap trust-strip-heading">
-      <span className="eyebrow eyebrow-light"><span className="asterisk" aria-hidden="true">✳</span> ASK / CONNECTIONS</span>
+      <span className="eyebrow eyebrow-light"><span className="asterisk" aria-hidden="true">✳</span> {locale === 'fr' ? 'ASK / NOS CLIENTS' : 'ASK / CUSTOMERS'}</span>
       <h2 id="trust-strip-title">{locale === 'fr' ? 'Ils nous font confiance.' : 'Companies that trust us.'}</h2>
     </div>
     <div className="trust-strip-window">
