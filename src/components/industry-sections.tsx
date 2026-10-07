@@ -9,7 +9,7 @@ export function IndustryCard({ industry, locale, index, heading = 'h3' }: { indu
   const copy = industry[locale]
   const Heading = heading
   return <Link href={industryPath(locale, industry.slug)} className="industry-card">
-    <div className="industry-card-top"><span>{String(index + 1).padStart(2, '0')} / 19</span><ArrowUpRight size={22} aria-hidden="true" /></div>
+    <div className="industry-card-top"><span>{String(index + 1).padStart(2, '0')} / {industries.length}</span><ArrowUpRight size={22} aria-hidden="true" /></div>
     <div className="industry-card-art"><IndustryImage industry={industry} locale={locale} compact /></div>
     <Heading>{copy.name}</Heading><p>{copy.teaser}</p>
     <span className="industry-card-link">{locale === 'fr' ? 'Découvrir ce métier' : 'Explore this sector'} <ArrowRight size={16} aria-hidden="true" /></span>
@@ -24,14 +24,14 @@ export function IndustryPreview({ locale }: { locale: Locale }) {
       const industry = industries.find((item) => item.slug === slug)!
       return <IndustryCard key={slug} industry={industry} locale={locale} index={industries.indexOf(industry)} />
     })}</div>
-    <Link href={industryPath(locale)} className="industry-all-link">{fr ? 'Explorer les 19 métiers' : 'Explore all 19 sectors'} <ArrowUpRight size={19} /></Link>
+    <Link href={industryPath(locale)} className="industry-all-link">{fr ? `Explorer les ${industries.length} métiers` : `Explore all ${industries.length} sectors`} <ArrowUpRight size={19} /></Link>
   </section>
 }
 
 export function IndustryDirectory({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
   return <section className="section wrap industry-directory" id="industrie-list">
-    <SectionHeading number={fr ? '01 / LES MÉTIERS' : '01 / SECTORS'} eyebrow={fr ? '19 secteurs à parcourir' : 'Browse 19 sectors'} title={fr ? 'Trouvez votre secteur.' : 'Find your sector.'} description={fr ? 'Chaque page propose des exemples de questions et de relais humain. Le fonctionnement réel se définit avec votre équipe.' : 'Each page shows sample questions and human handoff. The actual setup is defined with your team.'} />
+    <SectionHeading number={fr ? '01 / LES MÉTIERS' : '01 / SECTORS'} eyebrow={fr ? `${industries.length} secteurs à parcourir` : `Browse ${industries.length} sectors`} title={fr ? 'Trouvez votre secteur.' : 'Find your sector.'} description={fr ? 'Chaque page propose des exemples de questions et de relais humain. Le fonctionnement réel se définit avec votre équipe.' : 'Each page shows sample questions and human handoff. The actual setup is defined with your team.'} />
     <div className="industry-directory-grid">{industries.map((industry, index) => <IndustryCard key={industry.slug} industry={industry} locale={locale} index={index} heading="h2" />)}</div>
   </section>
 }

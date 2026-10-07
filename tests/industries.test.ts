@@ -7,15 +7,23 @@ import { createHash } from 'node:crypto'
 import { industryImageAlt, industryImageSrc } from '../src/components/industry-image'
 import sharp from 'sharp'
 
-test('all 19 sectors have unique bilingual pages and three example questions', () => {
-  assert.equal(industries.length, 19)
-  assert.equal(new Set(industries.map((industry) => industry.slug)).size, 19)
+test('all 20 sectors have unique bilingual pages and three example questions', () => {
+  assert.equal(industries.length, 20)
+  assert.equal(new Set(industries.map((industry) => industry.slug)).size, 20)
   for (const industry of industries) {
     assert.ok(industry.fr.name && industry.en.name && industry.fr.intro && industry.en.intro)
     assert.equal(industry.fr.questions.length, 3)
     assert.equal(industry.en.questions.length, 3)
     assert.equal(getIndustry(industry.slug), industry)
   }
+})
+
+test('camping has its own bilingual page beside travel and hospitality', () => {
+  const campsite = getIndustry('camping')
+  assert.ok(campsite)
+  assert.match(campsite.fr.name, /Camping/i)
+  assert.match(campsite.en.name, /Camp/i)
+  assert.ok(industries.indexOf(campsite) > industries.findIndex((industry) => industry.slug === 'travel-hospitality'))
 })
 
 test('homepage features three existing sectors', () => {

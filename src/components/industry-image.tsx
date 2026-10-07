@@ -18,6 +18,7 @@ const descriptions: Record<string, { fr: string; en: string }> = {
   manufacturing: { fr: 'Un client contacte l’équipe d’assistance d’un site industriel.', en: 'A customer contacts a manufacturing support team.' },
   retail: { fr: 'Une personne contacte une vendeuse dans un magasin.', en: 'A shopper contacts a retail associate in a store.' },
   'travel-hospitality': { fr: 'Une voyageuse échange avec l’accueil d’un hôtel avant son séjour.', en: 'A traveler contacts a hotel reception desk before a stay.' },
+  camping: { fr: 'Un vacancier contacte l’accueil d’un camping, près des arbres et des emplacements.', en: 'A guest contacts a campsite reception desk beside trees and camping pitches.' },
   'food-restaurants': { fr: 'Une personne contacte l’accueil d’un restaurant.', en: 'A customer contacts a restaurant host.' },
   'real-estate': { fr: 'Un futur locataire pose une question à une agente immobilière.', en: 'A prospective renter asks a real estate agent a question.' },
   'logistics-delivery': { fr: 'Une personne appelle au sujet d’un colis et un coordinateur répond.', en: 'A person calls about a parcel and a delivery coordinator answers.' },

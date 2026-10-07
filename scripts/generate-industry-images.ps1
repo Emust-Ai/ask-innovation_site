@@ -24,6 +24,7 @@ $scenes = [ordered]@{
   'manufacturing' = 'On the left a purchasing manager calls about product documentation; on the right a friendly industrial support specialist at a desk with simple factory machinery silhouettes in the background. An abstract conversation line connects them.'
   'retail' = 'On the left a shopper messages a shop about a product; on the right a retail associate in a contemporary clothing and homewares store answers from behind a counter. A flowing conversation line connects them, no brand names.'
   'travel-hospitality' = 'On the left a traveler calls before a trip with a small suitcase beside them; on the right a welcoming hotel front desk worker ready to provide practical arrival information. A flowing conversation line connects them, no destination names.'
+  'camping' = 'On the left an adult holidaymaker with a backpack uses a phone to ask a practical arrival question; on the right a welcoming campsite receptionist stands at a simple wooden reception hut. Pine trees, a small tent and a camper van silhouette establish the outdoor holiday setting. A flowing conversation line connects them; no booking confirmations or visible writing.'
   'food-restaurants' = 'On the left a guest messages a restaurant about opening hours; on the right a restaurant host near a neatly set dining table responds. A flowing conversation line connects them, no menus with writing and no food safety claims.'
   'logistics-delivery' = 'On the left a recipient calls about a parcel; on the right a helpful delivery coordinator at a worktable with parcels and a small delivery truck silhouette through a window. A flowing conversation line connects them, no tracking numbers.'
   'telecom' = 'On the left a home internet customer phones to ask for support; on the right a telecom customer service worker at a desk with a simple router shape and Wi-Fi arcs. A flowing conversation line connects them, no technical diagnosis.'
@@ -31,6 +32,7 @@ $scenes = [ordered]@{
 }
 
 $style = 'A refined flat editorial illustration for a human-centered technology company. Landscape 4:3 composition with two balanced vignettes in one scene. Warm natural people with appealing expressions and believable proportions, a gentle flowing line and a small abstract sage-green speech shape connecting the two sides. Restrained forest green, sage and warm cream colors, muted coral accents, subtle paper texture, sophisticated 2D shapes, clear hierarchy and generous negative space. Show helpful communication, not a guaranteed outcome. No screens or UI cards, no words, lettering or numerals, no logos, no watermark, no photo, no glossy 3D.'
+$campingPrompt = 'Clean premium 2D editorial illustration in a contemporary paper-texture style, landscape 4:3. A cheerful adult camper with a backpack holds a mobile phone on the left; a welcoming campsite receptionist stands at a small timber cabin on the right. Between them a simple flowing green line suggests a helpful conversation. Pine trees, one canvas tent, a camper van in the distance. Forest green, sage, warm cream and muted coral. Calm spacious composition, believable human proportions, carefully drawn details. Absolutely no speech bubbles, no signs, no panels, no typography, no letters, no words, no numerals, no logos, no watermarks, no photorealism, no 3D.'
 $url = $settings.AI_IMAGE_URL + $(if ($settings.AI_IMAGE_URL.Contains('?')) { '&' } else { '?' }) + 'api-version=preview'
 New-Item -ItemType Directory -Path 'public/industries' -Force | Out-Null
 
@@ -40,7 +42,7 @@ foreach ($slug in $scenes.Keys) {
   if (Test-Path $path) { Write-Output "Already exists: $slug"; continue }
   $payload = @{
     model = 'FLUX.2-pro'
-    prompt = "$($scenes[$slug]) $style"
+    prompt = if ($slug -eq 'camping') { $campingPrompt } else { "$($scenes[$slug]) $style" }
     width = 1024
     height = 768
     output_format = 'jpeg'
