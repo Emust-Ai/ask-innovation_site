@@ -9,7 +9,7 @@ const revealSelector = [
   '.article-card', '.service-row', '.feature-item', '.plan-card', '.values-grid > div',
   '.team-card', '.pricing-card', '.faq-list details', '.contact-details',
   '.contact-form', '.specialty-intro', '.specialty-input-panel',
-  '.multichannel-copy', '.channel-map',
+  '.multichannel-copy', '.inbox-demo',
   '.industry-card', '.industry-story-copy', '.industry-story-art', '.industry-question-card',
   '.specialty-understanding-grid > div', '.specialty-scenario',
   '.legal-blocks section',

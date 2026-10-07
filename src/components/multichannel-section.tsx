@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { ArrowUpRight, Camera, MessageCircle, MessageSquareText, Monitor, PhoneCall, Send } from 'lucide-react'
+import { ArrowUpRight, Camera, Headset, MessageCircle, MessageSquareText, Monitor, MoreHorizontal, PhoneCall, Send } from 'lucide-react'
 import { industryPath, type Locale } from '@/lib/i18n'
+import { AskMark } from './ask-mark'
 
 export function MultichannelSection({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
@@ -23,20 +24,25 @@ export function MultichannelSection({ locale }: { locale: Locale }) {
         <Link className="text-link" href={industryPath(locale)}>{fr ? 'Explorer les métiers' : 'Explore sectors'} <ArrowUpRight size={18} /></Link>
         <span className="multichannel-note">{fr ? 'Canaux et fonctionnalités selon la configuration choisie.' : 'Channels and features depend on your configuration.'}</span>
       </div>
-      <div className="channel-map" aria-hidden="true">
-        <div className="channel-map-ring channel-map-ring-outer" />
-        <div className="channel-map-ring channel-map-ring-inner" />
-        <svg className="channel-connections" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
-          <path d="M50 50 L18 18" /><path d="M50 50 L50 10" /><path d="M50 50 L82 18" />
-          <path d="M50 50 L18 82" /><path d="M50 50 L50 90" /><path d="M50 50 L82 82" />
-        </svg>
-        <div className="channel-hub"><span className="channel-hub-symbol">✳</span><strong>ask<span>.</span></strong><small>{fr ? 'UNE SEULE EXPÉRIENCE' : 'ONE CONNECTED EXPERIENCE'}</small></div>
-        {channels.map(({ name, icon: Icon }, index) => <div className={`channel-node channel-node-${index + 1}`} key={name}>
-          <span className="channel-node-icon"><Icon size={19} strokeWidth={1.8} /></span>
-          <span className="channel-node-name">{name}</span>
-          <span className="channel-node-signal" />
-        </div>)}
-      </div>
+      <figure className="inbox-demo">
+        <div className="inbox-demo-window" role="img" aria-label={fr ? 'Illustration d’une boîte de réception : les canaux Voix, SMS, Instagram, WhatsApp, Telegram et widget web sont affichés à gauche ; un assistant IA répond à une conversation WhatsApp et transmet la demande à une personne.' : 'Illustration of an inbox: Voice, SMS, Instagram, WhatsApp, Telegram and web widget appear in the sidebar; an AI assistant replies to a WhatsApp conversation and hands the request to a person.'}>
+          <div className="inbox-demo-topbar"><span className="inbox-demo-brand"><AskMark /> ask<span>.</span></span><span>{fr ? 'Espace de travail' : 'Workspace'}</span><span className="inbox-demo-topbar-dots" aria-hidden="true"><i /><i /><i /></span></div>
+          <div className="inbox-demo-main">
+            <div className="inbox-demo-sidebar"><span className="inbox-demo-label">{fr ? 'CANAUX' : 'CHANNELS'}</span>{channels.map(({ name, icon: Icon }) => <div className={`inbox-demo-channel${name === 'WhatsApp' ? ' inbox-demo-channel-active' : ''}`} key={name}><Icon size={16} strokeWidth={1.8} aria-hidden="true" /><span>{name}</span></div>)}</div>
+            <div className="inbox-demo-list"><div className="inbox-demo-list-head"><strong>Conversations</strong><span>03</span></div>
+              <div className="inbox-demo-thread inbox-demo-thread-active"><span className="inbox-demo-avatar">C</span><div><strong>{fr ? 'Client · WhatsApp' : 'Customer · WhatsApp'}</strong><small>{fr ? 'Quels sont vos horaires ?' : 'What are your hours?'}</small></div><time>09:41</time></div>
+              <div className="inbox-demo-thread"><span className="inbox-demo-avatar inbox-demo-avatar-sms">S</span><div><strong>SMS</strong><small>{fr ? 'Question sur une commande' : 'Question about an order'}</small></div></div>
+              <div className="inbox-demo-thread"><span className="inbox-demo-avatar inbox-demo-avatar-call"><PhoneCall size={14} aria-hidden="true" /></span><div><strong>{fr ? 'Appel entrant' : 'Incoming call'}</strong><small>{fr ? 'Demande à suivre' : 'Needs follow-up'}</small></div></div>
+              <span className="inbox-demo-list-foot"><span className="tiny-green-dot" /> {fr ? '3 demandes à suivre' : '3 enquiries to review'}</span>
+            </div>
+            <div className="inbox-demo-conversation"><div className="inbox-demo-conversation-head"><span className="inbox-demo-avatar">C</span><div><strong>{fr ? 'Conversation client' : 'Customer conversation'}</strong><small>WhatsApp · {fr ? 'En cours' : 'Open'}</small></div><MoreHorizontal size={20} aria-hidden="true" /></div>
+              <div className="inbox-demo-messages"><span className="inbox-demo-date">{fr ? 'AUJOURD’HUI' : 'TODAY'}</span><p className="inbox-demo-message inbox-demo-message-customer">{fr ? 'Bonjour, quels sont vos horaires ?' : 'Hi, what are your opening hours?'}</p><p className="inbox-demo-message inbox-demo-message-ai"><small>✳ ASK AI</small>{fr ? 'Je peux vous indiquer les horaires partagés par l’équipe.' : 'I can share the opening hours provided by the team.'}</p><p className="inbox-demo-message inbox-demo-message-customer">{fr ? 'Et pour une demande particulière ?' : 'And if I have a specific request?'}</p><div className="inbox-demo-handoff"><Headset size={15} aria-hidden="true" /><span>{fr ? 'Votre équipe prend le relais avec le contexte.' : 'Your team takes over with the context.'}</span></div></div>
+              <div className="inbox-demo-composer"><span>{fr ? 'Répondre au client…' : 'Reply to customer…'}</span><Send size={16} aria-hidden="true" /></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>{fr ? 'Illustration du parcours — interface et canaux selon votre configuration.' : 'Illustrative workflow — interface and channels depend on your setup.'}</figcaption>
+      </figure>
     </div>
   </section>
 }
