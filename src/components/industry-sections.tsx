@@ -19,7 +19,7 @@ export function IndustryCard({ industry, locale, index, heading = 'h3' }: { indu
 export function IndustryPreview({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
   return <section className="section section-solutions wrap" id="metiers">
-    <SectionHeading number={fr ? '04 / EXEMPLES DE MÉTIERS' : '04 / SECTOR EXAMPLES'} eyebrow={fr ? 'Des exemples par secteur' : 'Examples by sector'} title={fr ? 'À quoi cela ressemble dans votre métier ?' : 'How could this work in your sector?'} description={fr ? 'Deux exemples de demandes courantes. Les réponses réelles dépendent de vos informations et des canaux activés.' : 'Two examples of common enquiries. Actual answers depend on your information and enabled channels.'} />
+    <SectionHeading number={fr ? '04 / EXEMPLES DE MÉTIERS' : '04 / SECTOR EXAMPLES'} eyebrow={fr ? 'Des exemples par secteur' : 'Examples by sector'} title={fr ? 'À quoi cela ressemble dans votre métier ?' : 'How could this work in your sector?'} description={fr ? 'Trois exemples de demandes courantes. Les réponses réelles dépendent de vos informations et des canaux activés.' : 'Three examples of common enquiries. Actual answers depend on your information and enabled channels.'} />
     <div className="industry-preview-grid">{featuredIndustries.map((slug) => {
       const industry = industries.find((item) => item.slug === slug)!
       return <IndustryCard key={slug} industry={industry} locale={locale} index={industries.indexOf(industry)} />

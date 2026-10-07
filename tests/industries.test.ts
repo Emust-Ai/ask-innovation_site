@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { getIndustry, industries } from '../src/lib/industries'
+import { featuredIndustries, getIndustry, industries } from '../src/lib/industries'
 import { industryPath } from '../src/lib/i18n'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -16,6 +16,11 @@ test('all 19 sectors have unique bilingual pages and three example questions', (
     assert.equal(industry.en.questions.length, 3)
     assert.equal(getIndustry(industry.slug), industry)
   }
+})
+
+test('homepage features three existing sectors', () => {
+  assert.equal(featuredIndustries.length, 3)
+  for (const slug of featuredIndustries) assert.ok(getIndustry(slug))
 })
 
 test('sector links use the correct locale-specific base path', () => {
