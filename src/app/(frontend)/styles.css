@@ -326,6 +326,10 @@
 @media(max-width:900px){.hero-grid{min-height:0}.difference-visual{height:390px}}
 @media(max-width:640px){.hero-copy{padding-top:48px}.hero h1{font-size:clamp(43px,11vw,65px)}.hero-description{font-size:15px}.hero-actions{gap:16px}.hero-call-note{margin-top:17px}.section-difference{padding-block:62px}.difference-copy .eyebrow{margin-top:18px}.difference-copy h2{font-size:38px}.difference-visual{height:340px}}
 
+/* Fill the first viewport below the header without clipping content on short screens. */
+.hero{display:flex;align-items:center;min-height:calc(100vh - 85px);min-height:calc(100svh - 85px)}
+@media(max-width:900px){.hero{min-height:calc(100vh - 73px);min-height:calc(100svh - 73px)}}
+
 /* A focused feature catalogue; no unverified enterprise feature claims. */
 .features-jump{position:sticky;top:0;z-index:35;background:#f8fbf5f2;border-block:1px solid #d5e2d1;backdrop-filter:blur(12px)}
 .features-jump .wrap{display:flex;align-items:center;gap:10px;overflow-x:auto;padding-block:13px;scrollbar-width:thin}
