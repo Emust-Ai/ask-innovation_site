@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, PhoneCall } from 'lucide-react'
 import { PageHero, ArticleCard, SectionHeading } from '@/components/sections'
 import { ContactForm } from '@/components/contact-form'
 import { RichText } from '@/components/rich-text'
@@ -9,12 +9,15 @@ import { getCollection, getPageCopy, getPost, getPosts } from '@/lib/cms'
 import { getSpecialtyPage } from '@/lib/cms'
 import { SpecialtyExplorer } from '@/components/specialty-explorer'
 import { PricingPlans } from '@/components/pricing-plans'
+import { AiCallNotice } from '@/components/ai-call-notice'
+import { FeaturesPage } from '@/components/features-page'
 import { IndustryDirectory, IndustryDetail } from '@/components/industry-sections'
 import { specialtyPath } from '@/lib/specialties'
 import { type PageKey } from '@/lib/content'
 import { getIndustry } from '@/lib/industries'
+import { featurePageCopy } from '@/lib/features-content'
 import { specialtyExplorerEnabled } from '@/lib/features'
-import { demoUrl, industryPath, languageAlternates, localizedPath, locales, ui, type Locale } from '@/lib/i18n'
+import { aiDemoPhone, demoUrl, featuresPath, industryPath, languageAlternates, localizedPath, locales, ui, type Locale } from '@/lib/i18n'
 
 type Props = { params: Promise<{ lang: Locale; slug: string[] }> }
 const routes: Record<string, PageKey> = { 'a-propos': 'about', tarifs: 'pricing', equipe: 'team', contact: 'contact', blog: 'blog' }
@@ -23,6 +26,10 @@ const decodedSlug = (value: string) => { try { return decodeURIComponent(value) 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params
   const route = slug.join('/')
+  if (slug.length === 1 && route === (lang === 'fr' ? 'fonctionnalites' : 'features')) {
+    const copy = featurePageCopy[lang]
+    return { title: copy.title, description: copy.description, alternates: { canonical: featuresPath(lang), languages: Object.fromEntries(locales.map((locale) => [locale, featuresPath(locale)])) } }
+  }
   if (slug[0] === (lang === 'fr' ? 'metiers' : 'sectors')) {
     if (slug.length === 1) {
       const copy = await getPageCopy(lang, 'services')
@@ -55,6 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InnerPage({ params }: Props) {
   const { lang, slug } = await params
   const route = slug.join('/')
+  if (slug.length === 1 && route === (lang === 'fr' ? 'fonctionnalites' : 'features')) return <FeaturesPage locale={lang} />
   if (route === 'nos-services' || ['services/ask-mee', 'services/ask-24', 'services/ev-24'].includes(route)) redirect(industryPath(lang))
   if (slug[0] === (lang === 'fr' ? 'metiers' : 'sectors')) {
     if (slug.length === 1) {
@@ -100,7 +108,7 @@ export default async function InnerPage({ params }: Props) {
 
   if (key === 'blog') {
     const posts = await getPosts(lang)
-    return <><PageHero {...copy} index="ASK / JOURNAL" /><section className="section wrap blog-list"><div className="section-kicker"><span>{fr ? 'TOUTES LES HISTOIRES' : 'ALL STORIES'}</span><span className="kicker-rule" /></div>{posts.length ? <div className="article-grid">{posts.map((post) => <ArticleCard key={post.id} post={post} locale={lang} headingLevel="h2" />)}</div> : <div className="journal-empty"><span>✳</span><p>{t.emptyBlog}</p></div>}</section></>
+    return <><PageHero {...copy} index="ASK / BLOG" /><section className="section wrap blog-list"><div className="section-kicker"><span>{fr ? 'TOUS LES ARTICLES' : 'ALL ARTICLES'}</span><span className="kicker-rule" /></div>{posts.length ? <div className="article-grid">{posts.map((post) => <ArticleCard key={post.id} post={post} locale={lang} headingLevel="h2" />)}</div> : <div className="journal-empty"><span>✳</span><p>{t.emptyBlog}</p></div>}</section></>
   }
 
   if (key === 'about') return <><PageHero {...copy} index={fr ? 'ASK / À PROPOS' : 'ASK / ABOUT'} /><section className="section wrap about-grid"><div><span className="section-kicker"><span>{fr ? '01 / NOTRE VISION' : '01 / OUR POINT OF VIEW'}</span><span className="kicker-rule" /></span><h2>{fr ? <>Une technologie qui <em>comprend</em> avant de répondre.</> : <>Technology that <em>understands</em> before it responds.</>}</h2></div><div className="about-body"><p>{fr ? 'Chez Ask Innovation, nous pensons que le futur de la relation client ne se résume pas à automatiser davantage. Il s’agit de mieux comprendre les personnes, d’utiliser le savoir de votre entreprise et de donner à vos équipes plus de place pour ce qui compte vraiment.' : 'At Ask Innovation, we believe the future of customer experience is about more than more automation. It is about understanding people better, using what your business knows and giving your team more room for what really matters.'}</p><p>{fr ? 'Nous créons des assistants vocaux et conversationnels qui associent l’intelligence de la machine à l’attention humaine. Parce qu’une bonne conversation ne devrait jamais ressembler à un formulaire.' : 'We build voice and conversational assistants that bring machine intelligence and human care together. Because a good conversation should never feel like a form.'}</p><Link href={localizedPath(lang, 'equipe')} className="text-link">{fr ? 'Rencontrer l’équipe' : 'Meet the team'} <ArrowUpRight size={18} /></Link></div></section><section className="section about-values"><div className="wrap"><SectionHeading number={fr ? '02 / NOS CONVICTIONS' : '02 / OUR BELIEFS'} eyebrow={fr ? 'Ce qui nous guide' : 'What guides us'} title={fr ? 'L’humain. Toujours.' : 'People. Always.'} /><div className="values-grid"><div><span>✳</span><h3>{fr ? 'Utile, d’abord.' : 'Useful, first.'}</h3><p>{fr ? 'Une IA qui résout de vrais problèmes et facilite vraiment la vie.' : 'AI that solves real problems and genuinely makes life easier.'}</p></div><div><span>↗</span><h3>{fr ? 'Fait pour évoluer.' : 'Built to evolve.'}</h3><p>{fr ? 'Des solutions qui grandissent avec vos équipes, vos besoins et vos idées.' : 'Solutions that grow alongside your team, your needs and your ideas.'}</p></div><div><span>∞</span><h3>{fr ? 'Mieux, ensemble.' : 'Better together.'}</h3><p>{fr ? 'La technologie est plus forte quand elle amplifie l’expertise humaine.' : 'Technology is stronger when it amplifies human expertise.'}</p></div></div></div></section><CtaBlock locale={lang} /></>
@@ -131,7 +139,20 @@ export default async function InnerPage({ params }: Props) {
     return <><PageHero {...copy} index={fr ? 'ASK / ÉQUIPE' : 'ASK / PEOPLE'} /><section className="section wrap team-section"><SectionHeading number={fr ? '01 / L’ÉQUIPE' : '01 / THE TEAM'} eyebrow={fr ? 'Rencontrez celles et ceux qui créent Ask' : 'Meet the people building Ask'} title={fr ? 'Des visages derrière les idées.' : 'The people behind the ideas.'} /><div className="team-grid">{people.map((person, i) => <div className="team-card" key={person.id}><div className={`team-portrait team-portrait-${i % 3}`}>{person.photo?.url && person.photo.rightsConfirmed && person.photo.alt ? <img src={person.photo.url} alt={person.photo.alt} /> : <span>{person.name.split(' ').map((n) => n[0]).join('')}</span>}<span className="team-portrait-mark" aria-hidden="true">✳</span></div><div className="team-card-bottom"><div><h3>{person.name}</h3><p>{person.role}</p></div>{person.linkedin && <a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} LinkedIn`}><ArrowUpRight size={21} /></a>}</div></div>)}</div></section><CtaBlock locale={lang} /></>
   }
 
-  if (key === 'contact') return <><PageHero {...copy} index="ASK / CONTACT" /><section className="section wrap contact-grid"><div className="contact-details"><span className="section-kicker"><span>{fr ? '01 / ÉCHANGEONS' : '01 / SAY HELLO'}</span><span className="kicker-rule" /></span><h2>{fr ? 'On en parle ?' : 'Let’s talk.'}</h2><p>{fr ? 'Chaque grand projet commence par un premier échange. Nous avons hâte d’entendre le vôtre.' : 'Every great project starts with a first conversation. We can’t wait to hear yours.'}</p><div className="contact-details-list"><a href="mailto:front@ask-innovation.com"><span><Mail size={20} /></span><div><small>EMAIL</small>front@ask-innovation.com</div><ArrowUpRight size={19} /></a><a href="tel:+33159134400"><span><Phone size={20} /></span><div><small>{fr ? 'TÉLÉPHONE' : 'PHONE'}</small>+33 1 59 13 44 00</div><ArrowUpRight size={19} /></a><div><span><MapPin size={20} /></span><div><small>{fr ? 'LOCALISATION' : 'LOCATION'}</small>Paris-Saclay, France</div></div></div></div><ContactForm locale={lang} /></section></>
+  if (key === 'contact') return <><PageHero {...copy} index="ASK / CONTACT" /><section className="section wrap contact-grid">
+    <div className="contact-details">
+      <span className="section-kicker"><span>{fr ? '01 / ÉCHANGEONS' : '01 / SAY HELLO'}</span><span className="kicker-rule" /></span>
+      <h2>{fr ? 'On en parle ?' : 'Let’s talk.'}</h2>
+      <p>{fr ? 'Chaque grand projet commence par un premier échange. Nous avons hâte d’entendre le vôtre.' : 'Every great project starts with a first conversation. We can’t wait to hear yours.'}</p>
+      <div className="contact-details-list">
+        <a href="mailto:front@ask-innovation.com"><span className="contact-icon"><Mail size={21} strokeWidth={1.9} aria-hidden="true" /></span><div><small>EMAIL</small>front@ask-innovation.com</div><ArrowUpRight size={19} aria-hidden="true" /></a>
+        <a href={aiDemoPhone.href}><span className="contact-icon"><PhoneCall size={21} strokeWidth={1.9} aria-hidden="true" /></span><div><small>{fr ? 'TESTER L’ASSISTANT IA' : 'TRY THE AI ASSISTANT'}</small>{aiDemoPhone.display}</div><ArrowUpRight size={19} aria-hidden="true" /></a>
+        <div><span className="contact-icon"><MapPin size={21} strokeWidth={1.9} aria-hidden="true" /></span><div><small>{fr ? 'LOCALISATION' : 'LOCATION'}</small>Paris-Saclay, France</div></div>
+      </div>
+      <AiCallNotice locale={lang} />
+    </div>
+    <ContactForm locale={lang} />
+  </section></>
 
   notFound()
 }

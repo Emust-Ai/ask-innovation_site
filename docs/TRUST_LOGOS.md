@@ -1,6 +1,6 @@
 # Trust-strip logo sources
 
-The four marks in `public/trust-logos/` were taken from the respective companies' public websites, then prepared as transparent assets for the dark homepage strip. They are **not** generated or redrawn brand identities.
+The four marks in `public/trust-logos/` were taken from the respective companies' public websites, then prepared as transparent assets for the dark homepage strip. Continuous Net is served as a monochrome SVG to keep its small lettering crisp without a raster download. They are **not** generated or redrawn brand identities.
 
 - Éoliberty: https://eoliberty.fr/wp-content/themes/eoliberty/assets/images/logos/logo.png
 - Borneco: https://borneco.fr/wp-content/uploads/2021/12/logo-web-transparent_Footer-1.png

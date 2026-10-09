@@ -6,7 +6,7 @@ A bilingual Ask Innovation website built with Next.js and Payload CMS. The publi
 
 1. Install Node.js 20.9+ and run `npm install --legacy-peer-deps`.
 2. Copy `.env.example` to `.env.local`. Set a long, random `PAYLOAD_SECRET`. The default `DATABASE_URL` points to a local SQLite file.
-3. On a **new, empty database only**, run `npm run db:init` once to create the schema. This also creates the five bilingual legal drafts in the CMS. Existing local databases do not need this step.
+3. On a **new, empty database only**, run `npm run db:init` once to create the schema. This also creates the five bilingual legal drafts and the curated bilingual blog articles in the CMS. Existing local databases do not need this step.
 4. Run `npm run dev` and visit `http://localhost:3000/fr`.
 5. Open `http://localhost:3000/admin` and create the first editor account.
 
@@ -16,7 +16,7 @@ The public site has built-in French and English copy, so it works before any CMS
 
 Payload provides CRUD endpoints at `/api/posts`. Your first account at `/admin/create-first-user` is a human admin account: enter your email and password; no API key is needed there. For automated publishing, create a dedicated account under **API clients** in the admin, generate its API key, then send `Authorization: api-clients API-Key YOUR_KEY` to `/api/posts`. API clients can publish posts and manage media, but cannot edit site pages or accounts. A post can also be edited in the admin afterward. The `slug` is shared by all languages; `title`, `excerpt`, `body`, category and SEO fields are localized.
 
-The public site only shows published posts. Add a title for each language or configure automatic translation. The first version of the site does not copy old WordPress articles automatically; use the admin or API to import them.
+The public site only shows published posts. Add a title for each language or configure automatic translation. Six bilingual posts are seeded on a database with the Posts schema: two carefully rewritten from themes on the earlier Ask Innovation blog, one original checklist and three factual company updates (ICNC26, Microsoft for Startups, SQY Cub). See `docs/BLOG_SOURCES.md` for source URLs and verification limits. Seeding skips existing slugs and never overwrites CMS edits; unpublish rather than delete a seeded post if you want it to stay off the site across restarts. `npx tsx scripts/seed-blog-posts.ts` can be run manually to retry after a database migration.
 
 ## AI translations
 
@@ -45,7 +45,7 @@ Once configured, saving a **published French** post in the admin translates its 
 
 ## Adding a language
 
-Add the language to `src/lib/i18n.ts`, translate its UI dictionary, page defaults in `src/lib/content.ts`, and the editorial section copy in the page components, then restart/deploy. Payload's locale list and SEO language links are derived from the same registry. Page heroes and articles can then be managed in that locale in the admin. Right-to-left direction is supported by the layout and logical CSS properties; a new right-to-left language still needs visual QA and an appropriate font. Adding a locale is not zero-code yet: body copy beyond the editable page heroes is currently authored in the page components.
+Add the language to `src/lib/i18n.ts`, translate its UI dictionary, page defaults in `src/lib/content.ts`, feature catalogue in `src/lib/features-content.ts`, and the editorial section copy in the page components, then restart/deploy. Payload's locale list and SEO language links are derived from the same registry. Page heroes and articles can then be managed in that locale in the admin. Right-to-left direction is supported by the layout and logical CSS properties; a new right-to-left language still needs visual QA and an appropriate font. Adding a locale is not zero-code yet: body copy beyond the editable page heroes is currently authored in the page components.
 
 ## Deployment notes
 
@@ -66,6 +66,10 @@ For an existing persistent database without the `legal-documents` tables, back i
 The public navigation now leads to `/fr/metiers` and `/en/sectors`, with original Ask Innovation content for 20 industry categories, including camping, and three illustrative customer questions on each page. The categories are common industry names; descriptions, examples and artwork are original to this site. Legacy solution and product URLs redirect to the sector directory instead of breaking. AI specialty generation code and saved pages are preserved for later use.
 
 The public specialty finder is currently hidden via `specialtyExplorerEnabled` in `src/lib/features.ts`. Turn it on there to restore the homepage, sector-directory, and saved-specialty-page form sections; its existing API and saved pages have not been removed.
+
+The multichannel inbox on the homepage is an interactive **local simulation**, not an authenticated product interface: switching channels and adding a sample message do not send data to a server or run an AI model. The live voice-assistant test number is a separate click-to-call link.
+
+The bilingual `/fr/fonctionnalites` and `/en/features` pages group the capabilities currently described for Ask Innovation: enabled communication channels, answers grounded in supplied information, human handoff, call follow-up, and the workspace. The interactive inbox there is also a simulation. These pages deliberately do not claim unverified automation, SLA, audit logging, SSO, granular roles, agent-capacity controls, additional channels or certifications. Listed prices count **chat** conversations; voice scope and pricing must be confirmed separately.
 
 Each curated sector has a distinct, AI-generated editorial illustration stored in `public/industries/`, used on both its directory card and detail page. The healthcare scene depicts general front-desk guidance, not medical advice. Card art is decorative alongside the card title; detail illustrations have localized alt text and a disclosure caption. These are served locally, with no third-party image requests at runtime. `scripts/generate-industry-images.ps1` contains the prompts for the additional sectors, including camping; it uses `AI_IMAGE_API_KEY` and `AI_IMAGE_URL` from the ignored `.env` and skips existing files (generation incurs Azure usage charges). The three originally approved concepts remain in `public/industry-concepts/`.
 The reviewed contact sheet is `docs/INDUSTRY_ART_REVIEW.jpg`; regenerate it locally with `node scripts/preview-industry-images.mjs`.

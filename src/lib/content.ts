@@ -12,7 +12,7 @@ export const content: Record<Locale, SiteCopy> = {
     pricing: { eyebrow: 'Tarifs des assistants IA', title: 'Choisissez une offre pour vos échanges clients.', description: 'Comparez les volumes de conversations, les canaux inclus et les options. Aucun paiement sur ce site : le montant TTC et les conditions applicables sont confirmés avant tout engagement.' },
     team: { eyebrow: 'Les personnes derrière Ask', title: 'Des idées audacieuses. Des gens passionnés.', description: 'Une équipe qui réunit produit, technologie et relation client autour d’une conviction : l’IA doit servir les personnes.' },
     contact: { eyebrow: 'Faisons connaissance', title: 'La prochaine conversation commence ici.', description: 'Une question, une idée, un défi à relever ? Racontez-nous ce que vous imaginez et construisons la suite ensemble.' },
-    blog: { eyebrow: 'Le journal Ask', title: 'Idées, perspectives & conversations.', description: 'Nos réflexions sur l’IA, la relation client, l’innovation et les nouvelles façons de travailler.' },
+    blog: { eyebrow: 'Le blog Ask Innovation', title: 'Des idées pour mieux répondre à vos clients.', description: 'Des articles pratiques sur l’IA, la voix, la messagerie et la place des équipes dans la relation client.' },
   },
   en: {
     home: { eyebrow: 'Customer support without losing the conversation', title: 'Your calls and messages, combining AI responsiveness with your team’s expertise.', description: 'ASK Innovation helps your team answer common questions by phone and on enabled messaging channels. The assistant uses your information and hands off to a person when needed.' },
@@ -21,6 +21,6 @@ export const content: Record<Locale, SiteCopy> = {
     pricing: { eyebrow: 'AI assistant pricing', title: 'Choose a plan for customer conversations.', description: 'Compare conversation volumes, included channels and options. There is no checkout on this site: the total including tax and applicable terms are confirmed before you commit.' },
     team: { eyebrow: 'The people behind Ask', title: 'Bold ideas. Passionate people.', description: 'A team bringing product, technology and customer experience together around one belief: AI should serve people.' },
     contact: { eyebrow: 'Let’s get to know each other', title: 'The next conversation starts here.', description: 'A question, an idea, a challenge? Tell us what you have in mind and let’s build what’s next together.' },
-    blog: { eyebrow: 'The Ask journal', title: 'Ideas, perspectives & conversations.', description: 'Our thinking on AI, customer experience, innovation and new ways of working.' },
+    blog: { eyebrow: 'The Ask Innovation blog', title: 'Ideas for better customer conversations.', description: 'Practical articles on AI, voice, messaging and the role of people in customer support.' },
   },
 }

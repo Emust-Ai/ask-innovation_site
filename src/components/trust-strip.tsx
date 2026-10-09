@@ -18,7 +18,7 @@ export function TrustStrip({ locale }: { locale: Locale }) {
       <div className="trust-strip-track">
         {[0, 1].map((copy) => <ul className="trust-strip-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
           {logos.map((logo) => <li key={logo.file} className={`trust-logo trust-logo-${logo.file}`}>
-            <Image src={`/trust-logos/${logo.file}.png`} width={logo.width} height={logo.height} alt={copy === 0 ? logo.name : ''} sizes="(max-width: 640px) 45vw, 240px" />
+            <Image src={`/trust-logos/${logo.file}.${logo.file === 'continuousnet' ? 'svg' : 'png'}`} width={logo.width} height={logo.height} alt={copy === 0 ? logo.name : ''} sizes="(max-width: 640px) 45vw, 240px" />
           </li>)}
         </ul>)}
       </div>

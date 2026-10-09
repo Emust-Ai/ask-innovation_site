@@ -8,10 +8,15 @@ export function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let frame = 0
     const update = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight
-      const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0
-      if (bar.current) bar.current.style.transform = `scaleX(${progress})`
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight
+        const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0
+        if (bar.current) bar.current.style.transform = `scaleX(${progress})`
+      })
     }
 
     update()
@@ -20,6 +25,7 @@ export function ScrollProgress() {
     return () => {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      if (frame) window.cancelAnimationFrame(frame)
     }
   }, [pathname])
 

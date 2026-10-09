@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import { demoUrl, industryPath, languages, locales, localizedPath, ui, type Locale } from '@/lib/i18n'
+import { demoUrl, featuresPath, industryPath, languages, locales, localizedPath, ui, type Locale } from '@/lib/i18n'
 import { AskMark } from './ask-mark'
 
 export function Brand({ locale, light = false }: { locale: Locale; light?: boolean }) {
@@ -20,11 +20,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false)
   const [solutions, setSolutions] = useState(false)
   const nav = [
+    { label: t.nav.features, href: featuresPath(locale) },
     { label: t.nav.about, href: localizedPath(locale, 'a-propos') },
     { label: t.nav.pricing, href: localizedPath(locale, 'tarifs') },
     { label: t.nav.blog, href: localizedPath(locale, 'blog') },
   ]
   const switchTo = (next: Locale) => {
+    if (pathname === featuresPath(locale)) return featuresPath(next)
     const currentBase = `/${locale}/${locale === 'fr' ? 'metiers' : 'sectors'}`
     if (pathname === currentBase || pathname.startsWith(`${currentBase}/`)) return industryPath(next, pathname.slice(currentBase.length).replace(/^\//, ''))
     return pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${next}`) || `/${next}`

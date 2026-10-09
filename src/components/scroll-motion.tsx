@@ -35,26 +35,38 @@ export function ScrollMotion() {
     }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' })
 
     const tracked = new Set<HTMLElement>()
+    let revealFrame = 0
     const revealInViewport = () => {
-      for (const element of tracked) {
-        if (!element.classList.contains('motion-reveal') || element.classList.contains('is-visible')) continue
-        const bounds = element.getBoundingClientRect()
-        if (bounds.top < window.innerHeight - 32 && bounds.bottom > 0) {
+      if (revealFrame) return
+      revealFrame = window.requestAnimationFrame(() => {
+        revealFrame = 0
+        // Read all positions before changing any classes. Mixing a read after
+        // each write forced repeated layouts in the original scroll handler.
+        const visible = [...tracked].filter((element) => {
+          if (!element.classList.contains('motion-reveal') || element.classList.contains('is-visible')) return false
+          const bounds = element.getBoundingClientRect()
+          return bounds.top < window.innerHeight - 32 && bounds.bottom > 0
+        })
+        for (const element of visible) {
           element.classList.add('is-visible')
           observer.unobserve(element)
         }
-      }
+      })
     }
     const prepare = () => {
-      for (const element of main.querySelectorAll<HTMLElement>(revealSelector)) {
-        if (tracked.has(element)) continue
+      const candidates = [...main.querySelectorAll<HTMLElement>(revealSelector)].filter((element) => !tracked.has(element))
+      const measured = candidates.map((element) => ({
+        element,
+        top: element.getBoundingClientRect().top,
+        focused: element.contains(document.activeElement),
+        delay: element.parentElement ? Math.min(Array.from(element.parentElement.children).indexOf(element), 3) * 75 : 0,
+      }))
+      for (const { element, top, focused, delay } of measured) {
         tracked.add(element)
-        const bounds = element.getBoundingClientRect()
         // Never hide content already in view, including content reached via a
         // direct anchor or a browser back/forward restoration.
-        if (bounds.top < window.innerHeight - 20 || element.contains(document.activeElement)) continue
-        const siblings = element.parentElement ? Array.from(element.parentElement.children) : []
-        element.style.setProperty('--motion-delay', `${Math.min(siblings.indexOf(element), 3) * 75}ms`)
+        if (top < window.innerHeight - 20 || focused) continue
+        element.style.setProperty('--motion-delay', `${delay}ms`)
         element.classList.add('motion-reveal')
         element.addEventListener('animationend', () => {
           element.classList.remove('motion-reveal', 'is-visible')
@@ -86,6 +98,7 @@ export function ScrollMotion() {
       window.removeEventListener('resize', revealInViewport)
       document.removeEventListener('visibilitychange', revealInViewport)
       main.removeEventListener('focusin', revealFocused)
+      if (revealFrame) window.cancelAnimationFrame(revealFrame)
       for (const element of tracked) {
         element.classList.remove('motion-reveal', 'is-visible')
         element.style.removeProperty('--motion-delay')

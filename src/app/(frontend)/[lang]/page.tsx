@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowRight, ArrowUpRight, Check, Headphones, MessageCircleMore, PlugZap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Headphones, MessageCircleMore, PhoneCall, PlugZap } from 'lucide-react'
 import { ConversationVisual, VoiceVisual } from '@/components/visuals'
 import { getPageCopy, getPosts } from '@/lib/cms'
-import { demoUrl, industryPath, languageAlternates, localizedPath, ui, type Locale } from '@/lib/i18n'
+import { aiDemoPhone, demoUrl, industryPath, languageAlternates, localizedPath, ui, type Locale } from '@/lib/i18n'
 import { ArticleCard, SectionHeading } from '@/components/sections'
 import { SpecialtyExplorer } from '@/components/specialty-explorer'
 import { MultichannelSection } from '@/components/multichannel-section'
@@ -11,6 +11,7 @@ import { IndustryPreview } from '@/components/industry-sections'
 import { TrustStrip } from '@/components/trust-strip'
 import { ProductOverview } from '@/components/product-overview'
 import { specialtyExplorerEnabled } from '@/lib/features'
+import { AiCallNotice } from '@/components/ai-call-notice'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params
@@ -26,7 +27,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   const fr = lang === 'fr'
   return <>
     <section className="hero"><div className="wrap hero-grid">
-      <div className="hero-copy"><div className="eyebrow hero-eyebrow"><span className="asterisk" aria-hidden="true">✳</span> {copy.eyebrow}</div><h1>{copy.title}</h1><p className="hero-description">{copy.description}</p><div className="hero-actions"><a className="button button-dark" href={demoUrl} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a><Link className="text-link" href="#fonctionnement">{fr ? 'Voir comment ça marche' : 'See how it works'}<ArrowRight size={18} /></Link></div><Link className="hero-pricing-link" href={localizedPath(lang, 'tarifs')}>{fr ? 'Comparer les offres et tarifs' : 'Compare plans and pricing'} <ArrowUpRight size={15} /></Link></div>
+      <div className="hero-copy"><div className="eyebrow hero-eyebrow"><span className="asterisk" aria-hidden="true">✳</span> {copy.eyebrow}</div><h1>{copy.title}</h1><p className="hero-description">{copy.description}</p><div className="hero-actions"><a className="button button-dark" href={demoUrl} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a><a className="text-link hero-call-action" href={aiDemoPhone.href}><PhoneCall size={17} aria-hidden="true" />{fr ? 'Tester l’assistant IA' : 'Try the AI assistant'}</a></div><div className="hero-call-note"><span>{aiDemoPhone.display}</span><AiCallNotice locale={lang} /></div></div>
       <ConversationVisual locale={lang} />
     </div></section>
 
@@ -44,6 +45,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
     <section className="section section-voice"><div className="wrap voice-grid"><VoiceVisual locale={lang} /><div className="voice-copy"><span className="section-kicker"><span>{fr ? '05 / L’ASSISTANCE VOCALE' : '05 / VOICE ASSISTANCE'}</span><span className="kicker-rule" /></span><span className="eyebrow eyebrow-small">{fr ? 'Quand un client vous appelle' : 'When a customer calls'}</span><h2>{fr ? <>Un assistant vocal pour accueillir <em>les demandes courantes.</em></> : <>A voice assistant for <em>common enquiries.</em></>}</h2><p>{fr ? 'Selon votre configuration, l’assistant répond à un appel entrant, s’appuie sur vos informations et transmet les situations qui nécessitent votre équipe. Les appels peuvent être enregistrés et transcrits pour assurer le suivi.' : 'Depending on your setup, the assistant answers an incoming call, uses your information and passes requests that need your team along. Calls can be recorded and transcribed to support follow-up.'}</p><div className="voice-list"><span><Check size={17} /> {fr ? 'Enregistrement et transcription selon la configuration' : 'Recording and transcription depending on setup'}</span><span><Check size={17} /> {fr ? 'Suivi des échanges dans un espace de travail' : 'Conversation history in one workspace'}</span><span><Check size={17} /> {fr ? 'Relais vers votre équipe si nécessaire' : 'Handoff to your team when needed'}</span></div><Link href={localizedPath(lang, 'tarifs')} className="text-link">{fr ? 'Voir les offres' : 'See plans'} <ArrowUpRight size={18} /></Link></div></div></section>
 
-    <section className="section section-journal"><div className="wrap"><div className="journal-heading"><SectionHeading number={fr ? '06 / LE JOURNAL' : '06 / JOURNAL'} eyebrow={fr ? 'Depuis notre journal' : 'From our journal'} title={fr ? 'Pour aller plus loin.' : 'Explore more ideas.'} /><Link href={localizedPath(lang, 'blog')} className="text-link">{t.allArticles}<ArrowUpRight size={18} /></Link></div>{posts.length ? <div className="article-grid">{posts.map((post) => <ArticleCard key={post.id} post={post} locale={lang} />)}</div> : <div className="journal-empty"><span>✳</span><p>{t.emptyBlog}</p><Link href={localizedPath(lang, 'blog')}>{t.nav.blog} <ArrowRight size={17} /></Link></div>}</div></section>
+    <section className="section section-journal"><div className="wrap"><div className="journal-heading"><SectionHeading number={fr ? '06 / LE BLOG' : '06 / BLOG'} eyebrow={fr ? 'À lire sur le blog' : 'From the blog'} title={fr ? 'Pour aller plus loin.' : 'Explore more ideas.'} /><Link href={localizedPath(lang, 'blog')} className="text-link">{t.allArticles}<ArrowUpRight size={18} /></Link></div>{posts.length ? <div className="article-grid">{posts.map((post) => <ArticleCard key={post.id} post={post} locale={lang} />)}</div> : <div className="journal-empty"><span>✳</span><p>{t.emptyBlog}</p><Link href={localizedPath(lang, 'blog')}>{t.nav.blog} <ArrowRight size={17} /></Link></div>}</div></section>
   </>
 }

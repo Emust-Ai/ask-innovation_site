@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPosts } from '@/lib/cms'
-import { industryPath, locales } from '@/lib/i18n'
+import { featuresPath, industryPath, locales } from '@/lib/i18n'
 import { industries } from '@/lib/industries'
 import { legalIncomplete } from '@/lib/legal'
 
@@ -27,7 +27,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: slug ? 0.7 : 0.85,
     alternates: { languages: Object.fromEntries(locales.map((language) => [language, `${base}${industryPath(language, slug)}`])) },
   })))
+  const featurePages = locales.map((locale) => ({
+    url: `${base}${featuresPath(locale)}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+    alternates: { languages: Object.fromEntries(locales.map((language) => [language, `${base}${featuresPath(language)}`])) },
+  }))
   // Generated pages remain public for visitors but are not indexed before an
   // editor reviews them for factual accuracy and copyright.
-  return [...staticPages, ...sectorPages, ...posts.flat()]
+  return [...staticPages, ...featurePages, ...sectorPages, ...posts.flat()]
 }
