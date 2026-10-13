@@ -15,6 +15,13 @@ const revealSelector = [
   '.legal-blocks section',
 ].join(', ')
 
+// Decorative homepage beats wait until the section is in the reading zone.
+// The ordinary reveal above still makes the content visible earlier.
+const homeMotionSelector = [
+  '.difference-copy', '.difference-visual', '.capability', '.inbox-demo',
+  '.industry-card', '.voice-visual', '.voice-copy', '.article-card',
+].join(', ')
+
 export function ScrollMotion() {
   const pathname = usePathname()
 
@@ -35,6 +42,17 @@ export function ScrollMotion() {
     }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' })
 
     const tracked = new Set<HTMLElement>()
+    const revealEndHandlers = new Map<HTMLElement, (event: AnimationEvent) => void>()
+    const home = main.querySelector('[data-home-motion]')
+    const homeTargets = home ? [...home.querySelectorAll<HTMLElement>(homeMotionSelector)] : []
+    const homeObserver = homeTargets.length ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('home-motion-active')
+        homeObserver?.unobserve(entry.target)
+      }
+    }, { threshold: 0, rootMargin: '-12% 0px -55% 0px' }) : null
+    for (const element of homeTargets) homeObserver?.observe(element)
     let revealFrame = 0
     const revealInViewport = () => {
       if (revealFrame) return
@@ -68,10 +86,16 @@ export function ScrollMotion() {
         if (top < window.innerHeight - 20 || focused) continue
         element.style.setProperty('--motion-delay', `${delay}ms`)
         element.classList.add('motion-reveal')
-        element.addEventListener('animationend', () => {
+        const onAnimationEnd = (event: AnimationEvent) => {
+          // Child animations have their own timing and bubble to this element.
+          if (event.target !== element) return
           element.classList.remove('motion-reveal', 'is-visible')
           element.style.removeProperty('--motion-delay')
-        }, { once: true })
+          element.removeEventListener('animationend', onAnimationEnd)
+          revealEndHandlers.delete(element)
+        }
+        element.addEventListener('animationend', onAnimationEnd)
+        revealEndHandlers.set(element, onAnimationEnd)
         observer.observe(element)
       }
     }
@@ -94,15 +118,18 @@ export function ScrollMotion() {
     return () => {
       changes.disconnect()
       observer.disconnect()
+      homeObserver?.disconnect()
       window.removeEventListener('scroll', revealInViewport)
       window.removeEventListener('resize', revealInViewport)
       document.removeEventListener('visibilitychange', revealInViewport)
       main.removeEventListener('focusin', revealFocused)
       if (revealFrame) window.cancelAnimationFrame(revealFrame)
+      for (const [element, handler] of revealEndHandlers) element.removeEventListener('animationend', handler)
       for (const element of tracked) {
         element.classList.remove('motion-reveal', 'is-visible')
         element.style.removeProperty('--motion-delay')
       }
+      for (const element of homeTargets) element.classList.remove('home-motion-active')
     }
   }, [pathname])
 

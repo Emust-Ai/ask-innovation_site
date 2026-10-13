@@ -1,0 +1,133 @@
+/* Homepage-only choreography. The reading-zone observer adds home-motion-active
+   near the middle of the viewport; content stays visible without JS. */
+.home {}
+
+@keyframes stepSweep {
+  0% { opacity: 0; transform: translateX(-120%); }
+  25% { opacity: .85; }
+  100% { opacity: 0; transform: translateX(220%); }
+}
+
+@keyframes dashboardSlide {
+  from { opacity: 0; transform: translate3d(24px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes iconSettle {
+  from { opacity: .55; transform: scale(.68) rotate(-16deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes demoSettle {
+  from { opacity: .65; transform: translate3d(0, 18px, 0) rotate(-1.4deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+}
+
+@keyframes channelSlide {
+  from { opacity: 0; transform: translate3d(-12px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes messageArrive {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes imageDevelop {
+  from { opacity: .6; transform: scale(1.08) rotate(-1.3deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes speechArrive {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) rotate(var(--tilt)) scale(.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--tilt)) scale(1); }
+}
+
+@keyframes detailArrive {
+  from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes markSettle {
+  from { opacity: .5; transform: rotate(-45deg) scale(.74); }
+  to { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The three stages of the product explanation light up in order. */
+  .home :global(.product-steps li) { position: relative; isolation: isolate; overflow: hidden; }
+  .home :global(.product-steps li > *) { position: relative; z-index: 1; }
+  .home :global(.product-steps li::before) {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #d5ff696b, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .home :global(.difference-copy.home-motion-active .product-steps li::before) {
+    animation: stepSweep 1.05s ease-in-out backwards;
+  }
+  .home :global(.product-steps li:nth-child(2)::before) { animation-delay: .28s; }
+  .home :global(.product-steps li:nth-child(3)::before) { animation-delay: .56s; }
+
+  .home :global(.difference-visual.home-motion-active .dashboard-row),
+  .home :global(.difference-visual.home-motion-active .dashboard-activity) {
+    animation: dashboardSlide .65s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.difference-visual.home-motion-active .dashboard-row:nth-of-type(2)) { animation-delay: .16s; }
+  .home :global(.difference-visual.home-motion-active .dashboard-row:nth-of-type(3)) { animation-delay: .32s; }
+  .home :global(.difference-visual.home-motion-active .dashboard-row:nth-of-type(4)) { animation-delay: .48s; }
+  .home :global(.difference-visual.home-motion-active .dashboard-activity) { animation-delay: .7s; }
+
+  /* Different rhythm in each section: blooms, a settling workspace, images,
+     then a call-and-response in the voice illustration. */
+  .home :global(.capability.home-motion-active .capability-icon) {
+    animation: iconSettle .75s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.inbox-demo.home-motion-active .inbox-demo-window) {
+    animation: demoSettle .95s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.inbox-demo.home-motion-active .inbox-demo-channel) {
+    animation: channelSlide .45s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.inbox-demo-channel:nth-of-type(2)) { animation-delay: .08s; }
+  .home :global(.inbox-demo-channel:nth-of-type(3)) { animation-delay: .16s; }
+  .home :global(.inbox-demo-channel:nth-of-type(4)) { animation-delay: .24s; }
+  .home :global(.inbox-demo-channel:nth-of-type(5)) { animation-delay: .32s; }
+  .home :global(.inbox-demo-channel:nth-of-type(6)) { animation-delay: .4s; }
+  /* The conversation reacts again when a visitor chooses another channel;
+     the sample content is still local and no message is sent. */
+  .home :global(.inbox-demo.home-motion-active .inbox-demo-message),
+  .home :global(.inbox-demo.home-motion-active .inbox-demo-handoff) {
+    animation: messageArrive .45s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.inbox-demo-message:nth-of-type(2)) { animation-delay: .12s; }
+  .home :global(.inbox-demo-message:nth-of-type(3)) { animation-delay: .24s; }
+  .home :global(.inbox-demo-handoff) { animation-delay: .36s; }
+
+  .home :global(.industry-card.home-motion-active .industry-artwork) {
+    animation: imageDevelop 1.1s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .home :global(.bubble-a) { --tilt: -6deg; }
+  .home :global(.bubble-b) { --tilt: 6deg; }
+  .home :global(.voice-visual.home-motion-active .voice-bubble) {
+    animation: speechArrive .75s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.voice-visual.home-motion-active .bubble-a) { animation-delay: .12s; }
+  .home :global(.voice-visual.home-motion-active .bubble-b) { animation-delay: .5s; }
+  .home :global(.voice-copy.home-motion-active .voice-list > span) {
+    animation: detailArrive .65s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.voice-list > span:nth-child(2)) { animation-delay: .2s; }
+  .home :global(.voice-list > span:nth-child(3)) { animation-delay: .4s; }
+
+  .home :global(.article-card.home-motion-active .article-art span:first-child) {
+    animation: markSettle .85s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .home :global(.article-card.home-motion-active .article-image img) {
+    animation: imageDevelop 1.05s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+}
