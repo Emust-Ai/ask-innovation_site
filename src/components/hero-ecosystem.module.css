@@ -9,7 +9,7 @@
   min-width: 0;
   height: clamp(470px, calc(100svh - 110px), 620px);
   isolation: isolate;
-  background: radial-gradient(circle, #e8f6df 0, #f0f7eb 30%, transparent 68%);
+  background: var(--ecosystem-glow, radial-gradient(circle, #e8f6df 0, #f0f7eb 30%, transparent 68%));
 }
 
 .stage {
@@ -24,16 +24,16 @@
 .ringOuter, .ringInner {
   position: absolute;
   inset: 8%;
-  border: 1px solid #d3dfd0;
+  border: 1px solid var(--ecosystem-ring, #d3dfd0);
   border-radius: 50%;
   pointer-events: none;
 }
-.ringInner { inset: 23%; border-color: #e3ebe0; }
+.ringInner { inset: 23%; border-color: var(--ecosystem-ring-inner, #e3ebe0); }
 
 .corner {
   position: absolute;
   z-index: 2;
-  color: #537259;
+  color: var(--ecosystem-caption, #537259);
   font: 700 10px var(--font-display);
   letter-spacing: .09em;
   white-space: nowrap;
@@ -43,7 +43,7 @@
 .domainNote {
   margin: 0;
   max-width: 480px;
-  color: #536c58;
+  color: var(--ecosystem-caption, #536c58);
   font: 500 10px/1.4 var(--font-body);
   text-align: center;
 }
@@ -66,11 +66,11 @@
   align-items: center;
   gap: 9px;
   padding: 9px 13px 9px 9px;
-  border: 1px solid #d6e2d3;
+  border: 1px solid var(--ecosystem-channel-border, #d6e2d3);
   border-radius: 100px;
-  background: #fffefa;
-  box-shadow: 0 10px 27px #263e251b;
-  color: #1d3229;
+  background: var(--ecosystem-channel-bg, #fffefa);
+  box-shadow: var(--ecosystem-channel-shadow, 0 10px 27px #263e251b);
+  color: var(--ecosystem-channel-text, #1d3229);
   font: 700 12px var(--font-display);
   white-space: nowrap;
   transform: translate(-50%, -50%);
@@ -124,10 +124,10 @@
   height: 154px;
   display: grid;
   place-items: center;
-  border: 6px solid #fffefa;
+  border: var(--ecosystem-core-border-width, 6px) solid var(--ecosystem-core-border, #fffefa);
   border-radius: 50%;
-  background: #1b312a;
-  box-shadow: 0 21px 50px #203c3060, 0 0 0 1px #cddbc9;
+  background: var(--ecosystem-core, #1b312a);
+  box-shadow: var(--ecosystem-core-shadow, 0 21px 50px #203c3060), 0 0 0 1px var(--ecosystem-core-outline, #cddbc9);
   color: var(--lime);
   transform: translate(-50%, -50%);
   animation: coreBeat 14s linear infinite;
@@ -151,23 +151,23 @@
   height: 100%;
   text-align: center;
 }
-.coreFallback { gap: 5px; opacity: .6; }
+.coreFallback { gap: 5px; opacity: 0; animation: fallbackReveal 14s linear infinite; }
 .coreFallback strong { color: #fffefa; font: 700 30px/.9 var(--font-display); letter-spacing: -.09em; }
 .coreFallback strong span { color: var(--lime); }
 .coreFallback small { color: #c9e4bb; font: 700 8px var(--font-display); letter-spacing: .13em; }
 .domainsFace { z-index: 1; animation: domainsReveal 14s linear infinite; }
-.domain { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 12px; border-radius: 50%; background: #1b312a; opacity: 0; animation: domainFlash 14s linear infinite; animation-delay: calc(var(--step) * 1.22s); }
+.domain { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 12px; border-radius: 50%; background: var(--ecosystem-core, #1b312a); opacity: 0; animation: domainFlash 14s linear infinite; animation-delay: calc(var(--step) * 1.22s); }
 .domain small { color: #bedcae; font: 700 7px var(--font-display); letter-spacing: .055em; white-space: nowrap; }
 .domain strong { color: #fffefa; font: 700 19px/1 var(--font-display); letter-spacing: -.045em; white-space: nowrap; }
 .domain > span { color: #e0f1d7; font: 500 9px/1.2 var(--font-body); }
 .domainUnsuitable small, .domainUnsuitable strong { color: #f7cbb3; }
-.brandFace { z-index: 2; border-radius: 50%; background: #1b312a; opacity: 0; animation: brandReveal 14s linear infinite; }
+.brandFace { z-index: 2; border-radius: 50%; background: var(--ecosystem-core, #1b312a); opacity: 0; animation: brandReveal 14s linear infinite; }
 .brandMark { width: 28px; height: 30px; margin-bottom: 4px; color: #f7f9f1; }
 .brandFace strong { color: #fffefa; font: 700 32px/.9 var(--font-display); letter-spacing: -.09em; }
 .brandFace strong span { color: var(--lime); }
 .brandFace small { color: #c9e4bb; font: 700 8px var(--font-display); letter-spacing: .13em; margin-top: 6px; }
 
-.sparkOne, .sparkTwo, .sparkThree { position: absolute; color: #98be81; font-size: 21px; line-height: 1; }
+.sparkOne, .sparkTwo, .sparkThree { position: absolute; color: var(--ecosystem-spark, #98be81); font-size: 21px; line-height: 1; }
 .sparkOne { left: 11%; top: 28%; }
 .sparkTwo { right: 12%; bottom: 24%; font-size: 14px; }
 .sparkThree { left: 23%; bottom: 9%; font-size: 12px; }
@@ -222,6 +222,12 @@
   77%, 90% { opacity: 0; transform: scale(.7); }
   96%, 100% { opacity: 1; transform: scale(1); }
 }
+@keyframes fallbackReveal {
+  0%, 68% { opacity: 0; }
+  71%, 77% { opacity: .6; }
+  80%, 93% { opacity: 0; }
+  96%, 100% { opacity: .6; }
+}
 @keyframes brandReveal {
   0%, 77% { opacity: 0; transform: scale(.7); }
   80%, 90% { opacity: 1; transform: scale(1); }
@@ -252,7 +258,7 @@
   .domainNote { max-width: 310px; font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .satellite, .channel, .comet, .burstGlow, .burstRays, .core, .core::before, .domainsFace, .domain, .brandFace { animation: none; }
+  .satellite, .channel, .comet, .burstGlow, .burstRays, .core, .core::before, .domainsFace, .domain, .coreFallback, .brandFace { animation: none; }
   .domainsFace { opacity: 1; transform: none; }
   .domain:first-child { opacity: 1; transform: none; }
   .coreFallback, .brandFace { display: none; }

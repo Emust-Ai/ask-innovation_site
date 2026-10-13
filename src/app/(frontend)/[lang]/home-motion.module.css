@@ -2,6 +2,110 @@
    near the middle of the viewport; content stays visible without JS. */
 .home {}
 
+/* Keep readable content opaque throughout motion, including when an audit or
+   keyboard navigation reaches a section before its entrance has finished. */
+.home :global(.motion-reveal),
+.home[data-cinematic-ready] :global(.trust-strip-heading),
+.home[data-cinematic-ready] :global(.section-heading),
+.home[data-cinematic-ready] :global(.capability),
+.home[data-cinematic-ready] :global(.multichannel-copy),
+.home[data-cinematic-ready] :global(.industry-card),
+.home[data-cinematic-ready] :global(.voice-copy),
+.home[data-cinematic-ready] :global(.article-card) { opacity: 1 !important; }
+.home :global(.motion-reveal.is-visible) { animation-name: readableRise; }
+.home :global(.industry-all-link) { min-height: 48px; padding-block: 12px; margin-top: 48px; }
+.home :global(.text-link) { min-height: 44px; }
+.home :global(.capability > span:nth-child(2)),
+.home :global(.industry-card-top),
+.home :global(.article-meta),
+.home :global(.article-read),
+.home :global(.article-card p) { color: #42546a; }
+.home :global(.article-art) { color: #243650; }
+
+@keyframes readableRise {
+  from { transform: translate3d(0, 26px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.splitStatement { position: relative; isolation: isolate; overflow: clip; padding: 70px 48px; background: #151c2c; color: #f0f4ff; border-block: 1px solid #788bad50; }
+.splitStatement::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, #9485eb38, transparent 70%); }
+.statementLabel, .statementFoot { font: 600 10px var(--font-display); letter-spacing: .12em; color: #b5c8dd; }
+.splitStatement p { display: flex; flex-direction: column; margin: 38px 0; font: 500 clamp(40px, 6.6vw, 100px)/1.08 var(--font-display); letter-spacing: -.065em; }
+.statementDescription { max-width: 610px; margin: 0 0 32px; font-size: 15px; line-height: 1.75; color: #c6d4e5; }
+.splitStatement p > span:last-child { align-self: flex-end; color: #b8adf6; }
+.statementFoot { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid #788bad50; padding-top: 20px; }
+.statementFoot > span:last-child { font-size: 30px; color: #a6e4e2; }
+
+@media (min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  /* Reserve the cards' 100px entrance travel plus rotation clearance above
+     the next link, so its target stays unobstructed even before scrolling. */
+  .home :global(.industry-all-link) { margin-top: 140px; }
+  .home[data-cinematic-ready] :global(.hero-copy) { transform: translate3d(calc(var(--scene-exit, 0) * -70px), calc(var(--scene-exit, 0) * -30px), 0); }
+  .home[data-cinematic-ready] :global(.hero [data-hero-ecosystem]) { transform: translate3d(calc(var(--scene-exit, 0) * 80px), calc(var(--scene-exit, 0) * 25px), 0) rotate(calc(var(--scene-exit, 0) * 9deg)); }
+  .home[data-cinematic-ready] .splitStatement p > span:first-child { transform: translateX(calc((1 - var(--scene-entry, 1)) * -120px)); }
+  .home[data-cinematic-ready] .splitStatement p > span:last-child { transform: translateX(calc((1 - var(--scene-entry, 1)) * 120px)); }
+  .home[data-cinematic-ready] .splitStatement[data-aligned]::before { animation: statementImpact .85s ease-out both; }
+  .home[data-cinematic-ready] .splitStatement[data-aligned] p { animation: statementLight .85s ease-out both; }
+  .home[data-cinematic-ready] :global(.multichannel-section) { overflow: clip; }
+  .home[data-cinematic-ready] :global(.multichannel-section .inbox-demo-window) { transform: perspective(1400px) translateX(calc((1 - var(--scene-entry, 1)) * 110px)) rotateY(calc((1 - var(--scene-entry, 1)) * -12deg)) scale(calc(.9 + var(--scene-entry, 1) * .1)); }
+  .home[data-cinematic-ready] :global(.inbox-demo.home-motion-active .inbox-demo-window) { animation: none; }
+  .home[data-cinematic-ready] :global(.section-voice) { overflow: clip; }
+  .home[data-cinematic-ready] :global(.section-voice .voice-rings) { animation: none; transform: scale(calc(.65 + var(--scene-entry, 1) * .35)); }
+  .home[data-cinematic-ready] :global(.voice-visual.home-motion-active .voice-rings) { animation: voiceOrbit 22s linear infinite; }
+  .home[data-cinematic-ready] :global(.voice-visual.home-motion-active .ring-b) { animation-duration: 32s; animation-direction: reverse; }
+  .home[data-cinematic-ready] :global(.voice-visual.home-motion-active .ring-c) { animation-duration: 44s; }
+  /* One scroll language across the entire landing page. Each item gets its
+     own progress, so the later cards don't arrive at the viewport edge. */
+  .home[data-cinematic-ready] :global(.trust-strip-heading) { transform: translateY(calc((1 - var(--scene-entry, 1)) * 50px)); opacity: calc(.45 + var(--scene-entry, 1) * .55); }
+  .home[data-cinematic-ready] :global(.section-heading) { transform: translateY(calc((1 - var(--scene-entry, 1)) * 45px)); opacity: calc(.4 + var(--scene-entry, 1) * .6); }
+  /* A shared camera, like a three-monitor desk. The side screens retain their
+     perspective after arrival; the centre screen stays square to the reader. */
+  .home :global(.capabilities-grid) { perspective: 1500px; perspective-origin: 50% 50%; border: 0; gap: 16px; }
+  .home :global(.capability) { --screen-angle: 18deg; --screen-depth: -35px; --screen-scale: .95; transform-origin: right center; padding: 30px; border: 1px solid #bfc9e0; border-radius: 12px; background: linear-gradient(135deg, #ffffff, #eef0fb); box-shadow: 0 18px 35px #26365c14; transform: translateZ(var(--screen-depth)) rotateY(var(--screen-angle)) scale(var(--screen-scale)); }
+  .home :global(.capability + .capability) { padding-inline-start: 30px; }
+  .home :global(.capability:nth-child(2)) { --screen-angle: 0deg; --screen-depth: -95px; --screen-scale: 1; transform-origin: center; background: #fff; border-color: #aa9ee0; box-shadow: 0 14px 30px #6b5dab16; }
+  .home :global(.capability:nth-child(3)) { --screen-angle: -18deg; transform-origin: left center; }
+  .home[data-cinematic-ready] :global(.capability) { transform: translateY(calc((1 - var(--scene-entry, 1)) * 70px)) translateZ(var(--screen-depth)) rotateY(var(--screen-angle)) rotateX(calc((1 - var(--scene-entry, 1)) * 10deg)) scale(var(--screen-scale)); opacity: calc(.35 + var(--scene-entry, 1) * .65); }
+  .home[data-cinematic-ready] :global(.multichannel-copy) { transform: translateX(calc((1 - var(--scene-entry, 1)) * -65px)); opacity: calc(.4 + var(--scene-entry, 1) * .6); }
+  .home[data-cinematic-ready] :global(.industry-card) { --card-angle: -4deg; transform: perspective(1200px) translateY(calc((1 - var(--scene-entry, 1)) * 100px)) rotateY(calc((1 - var(--scene-entry, 1)) * -8deg)) rotateZ(calc((1 - var(--scene-entry, 1)) * var(--card-angle))) scale(calc(.93 + var(--scene-entry, 1) * .07)); opacity: calc(.4 + var(--scene-entry, 1) * .6); }
+  .home[data-cinematic-ready] :global(.industry-card:nth-child(2)) { --card-angle: 0deg; }
+  .home[data-cinematic-ready] :global(.industry-card:nth-child(3)) { --card-angle: 4deg; }
+  .home[data-cinematic-ready] :global(.voice-copy) { transform: translateX(calc((1 - var(--scene-entry, 1)) * 65px)); opacity: calc(.4 + var(--scene-entry, 1) * .6); }
+  .home[data-cinematic-ready] :global(.article-card) { --card-angle: -3deg; transform: translateY(calc((1 - var(--scene-entry, 1)) * 85px)) rotate(calc((1 - var(--scene-entry, 1)) * var(--card-angle))); opacity: calc(.4 + var(--scene-entry, 1) * .6); }
+  .home[data-cinematic-ready] :global(.article-card:nth-child(2)) { --card-angle: 0deg; }
+  .home[data-cinematic-ready] :global(.article-card:nth-child(3)) { --card-angle: 3deg; }
+  /* The global one-shot reveal must not compete with scrubbed transforms. */
+  .home[data-cinematic-ready] :global(.section-heading.motion-reveal),
+  .home[data-cinematic-ready] :global(.capability.motion-reveal),
+  .home[data-cinematic-ready] :global(.industry-card.motion-reveal),
+  .home[data-cinematic-ready] :global(.multichannel-copy.motion-reveal),
+  .home[data-cinematic-ready] :global(.voice-copy.motion-reveal),
+  .home[data-cinematic-ready] :global(.article-card.motion-reveal) { animation: none; }
+  .home[data-cinematic-ready] :global(.industry-card:focus-visible),
+  .home[data-cinematic-ready] :global(.article-card:focus-within) { transform: none; opacity: 1; }
+}
+
+@keyframes voiceOrbit {
+  from { transform: scale(calc(.65 + var(--scene-entry, 1) * .35)) rotate(0deg); }
+  to { transform: scale(calc(.65 + var(--scene-entry, 1) * .35)) rotate(360deg); }
+}
+
+@keyframes statementImpact {
+  0% { opacity: 0; transform: scale(.7); }
+  25% { opacity: 1; }
+  100% { opacity: .35; transform: scale(1.2); }
+}
+@keyframes statementLight {
+  0%, 100% { text-shadow: none; }
+  30% { text-shadow: 0 0 24px #c3b5ff80, 0 0 55px #9ce7e640; }
+}
+
+@media (max-width: 600px) {
+  .splitStatement { padding: 45px 24px; }
+  .splitStatement p { font-size: clamp(40px, 9vw, 58px); }
+  .statementFoot { font-size: 8px; }
+}
+
 @keyframes stepSweep {
   0% { opacity: 0; transform: translateX(-120%); }
   25% { opacity: .85; }

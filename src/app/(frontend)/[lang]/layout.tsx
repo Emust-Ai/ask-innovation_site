@@ -8,6 +8,7 @@ import { ScrollMotion } from '@/components/scroll-motion'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { isLocale, languages, type Locale } from '@/lib/i18n'
 import '../styles.css'
+import '../future-theme.css'
 
 const bodyFont = localFont({
   src: '../../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
@@ -32,5 +33,5 @@ export default async function FrontendLayout({ children, params }: Props) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const locale = lang as Locale
-  return <html lang={languages[locale].htmlLang} dir={languages[locale].direction} className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning><body><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ScrollProgress /><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><SiteFooter locale={locale} /><ScrollMotion /></body></html>
+  return <html lang={languages[locale].htmlLang} dir={languages[locale].direction} className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning><body className="future-theme"><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ScrollProgress /><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><SiteFooter locale={locale} /><ScrollMotion /></body></html>
 }

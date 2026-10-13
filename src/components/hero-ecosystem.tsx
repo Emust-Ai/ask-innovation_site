@@ -28,7 +28,7 @@ const domains = [
 export function HeroEcosystem({ locale }: { locale: Locale }) {
   const fr = locale === 'fr'
 
-  return <div className={styles.scene} role="img" aria-label={fr
+  return <div className={styles.scene} data-hero-ecosystem role="img" aria-label={fr
     ? 'Des canaux de communication entourent des domaines d’usage illustratifs : CRM, HCM ou HRMS, e-commerce, BI, WMS ou SCM, EAM, MRP et TMS, avant de converger vers ASK. MRP et TMS sont hors périmètre du chatbot. Aucun résultat ni intégration n’est revendiqué.'
     : 'Communication channels surround illustrative use areas: CRM, HCM or HRMS, e-commerce, BI, WMS or SCM, EAM, MRP and TMS, before converging on ASK. MRP and TMS are outside the chatbot scope. No results or integrations are claimed.'}>
     <div className={styles.stage} aria-hidden="true">

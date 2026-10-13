@@ -1,0 +1,198 @@
+/* Experiment: a quiet, near-future product identity. One luminous accent,
+   precise lines and layered surfaces instead of a generic neon UI kit. */
+.future-theme {
+  --ink: #172435;
+  --muted: #536474;
+  --cream: #f5f7f9;
+  --paper: #ffffff;
+  --line: #d2dce4;
+  --lime: #c6f18a;
+  --dark: #101827;
+  --peach: #f4ccbe;
+  --lavender: #dcd9f5;
+  --future-night: #0f1522;
+  --future-violet: #c3b5ff;
+  --future-cyan: #9ce7e6;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.future-theme ::selection { background: #c3b5ff; color: #101827; }
+.future-theme :focus-visible { outline-color: #6557b4; }
+.future-theme .scroll-progress { background: #ad9af8; }
+.future-theme .asterisk { color: #826fcb; }
+.future-theme .section-kicker,
+.future-theme .eyebrow-small { color: #526e91; }
+.future-theme .section h2 em { color: #665cad; }
+.future-theme .button-dark { background: #bcb1fb; border-color: #bcb1fb; border-radius: 6px; color: #111927; }
+.future-theme .button-dark:hover { background: #d2caff; border-color: #d2caff; color: #111927; }
+.future-theme .button-lime { background: #c6f18a; color: #13212a; }
+
+/* The shell recedes so the product story, not decoration, is the focal point. */
+.future-theme .site-header { background: #101725; border-bottom-color: #354254; color: #eff5fb; }
+.future-theme .site-header .brand { color: #f3f6ff; }
+.future-theme .site-header .brand-symbol { color: #ffffff; }
+.future-theme .site-header .brand-dot { color: #a6dbe9; }
+.future-theme .lang-current,
+.future-theme .mobile-menu-button { color: #edf4fb; }
+.future-theme .desktop-nav .nav-link:hover,
+.future-theme .desktop-nav .nav-link:focus-visible { color: var(--future-cyan); }
+.future-theme .desktop-nav .nav-link::after { background: var(--future-violet); }
+.future-theme .dropdown-panel,
+.future-theme .language-list,
+.future-theme .mobile-nav { background: #1b283b; border-color: #4b6278; color: #f2f6fd; }
+.future-theme .dropdown-panel a { border-color: #34465b; }
+.future-theme .dropdown-panel a:hover,
+.future-theme .language-list a:hover,
+.future-theme .language-list a[aria-current=page],
+.future-theme .mobile-subnav { background: #34435e; }
+.future-theme .dropdown-panel a span,
+.future-theme .mobile-languages a { color: var(--future-cyan); }
+.future-theme .mobile-nav > a,
+.future-theme .mobile-nav > button { color: #f2f6fd; border-color: #43536a; }
+.future-theme .mobile-subnav a { color: #f2f6fd; }
+.future-theme .site-header :focus-visible,
+.future-theme .site-footer :focus-visible { outline-color: var(--future-cyan); }
+
+.future-theme .hero {
+  color: #f5f7ff;
+  background: #0f1522;
+}
+.future-theme .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 44% 67% at 77% 48%, #7771aa53, transparent 90%),
+    radial-gradient(ellipse 31% 53% at 94% 80%, #56b8bf22, transparent 92%);
+}
+.future-theme .hero-grid { position: relative; z-index: 1; }
+.future-theme .hero-copy .hero-eyebrow {
+  width: fit-content;
+  padding: 7px 13px;
+  border: 1px solid #7ea5bb66;
+  border-radius: 99px;
+  background: #abc7f00d;
+  color: #cee0ed;
+}
+.future-theme .hero .asterisk { color: var(--future-cyan); }
+.future-theme .hero-description { color: #c1ccda; }
+.future-theme .hero .button-dark { box-shadow: 0 10px 30px #8c7fee36; }
+.future-theme .hero-actions .hero-call-action { color: var(--future-cyan); border-bottom-color: var(--future-cyan); }
+.future-theme .hero-call-note > span { color: #d0e9e7; }
+.future-theme .hero .ai-call-notice,
+.future-theme .hero .ai-call-notice a { color: #b8cad6; }
+.future-theme [data-hero-ecosystem] {
+  --ecosystem-glow: radial-gradient(circle, #7e76b23d 0, #477c8e19 37%, transparent 70%);
+  --ecosystem-ring: #95acda75;
+  --ecosystem-ring-inner: #a9e8df4d;
+  --ecosystem-caption: #d7e8f5;
+  --ecosystem-core: #1c2640;
+  --ecosystem-spark: #bcebe7;
+  --ecosystem-channel-bg: #1c2b41;
+  --ecosystem-channel-border: #7695b87d;
+  --ecosystem-channel-text: #f5f8ff;
+  --ecosystem-channel-shadow: 0 16px 38px #060a16a3, inset 0 1px #ffffff19;
+  --ecosystem-core-border-width: 2px;
+  --ecosystem-core-border: #c1b8fa;
+  --ecosystem-core-outline: #a9dbe570;
+  --ecosystem-core-shadow: 0 25px 55px #070d1daa;
+}
+
+/* Soft mineral surfaces make the vivid hero and interactive previews feel
+   intentional. Reading text keeps its dark-on-light contrast. */
+.future-theme .section-difference { background: #edf1f6; }
+.future-theme .difference-copy > p,
+.future-theme .capability p { color: #4c6174; }
+.future-theme .product-steps li { border-color: #b8c6d7; }
+.future-theme .product-step-number { color: #635bb0; }
+.future-theme .difference-visual {
+  background: linear-gradient(155deg, #243956, #1a2945);
+  border: 1px solid #9caee2;
+  border-radius: 16px;
+  color: #f1f5ff;
+  box-shadow: 0 28px 56px #283a6351;
+}
+.future-theme .mini-dashboard { background: #fff; border-color: #c5d7ed; color: #172435; }
+.future-theme .capability-icon { background: #e8e3ff; color: #484081; }
+.future-theme .capability > span:nth-child(2) { color: #5e7196; }
+.future-theme .trust-strip { background: #17192c; }
+.future-theme .trust-strip::before {
+  background: radial-gradient(circle at 67% -25%, #9d79cd65, transparent 57%), linear-gradient(125deg, transparent 75%, #78d9db12 100%);
+}
+.future-theme .trust-strip .eyebrow,
+.future-theme .trust-strip .asterisk { color: var(--future-cyan); }
+
+.future-theme .multichannel-section { background: #e8edf5; color: #172435; }
+.future-theme .multichannel-copy .section-kicker,
+.future-theme .multichannel-copy .eyebrow { color: #536891; }
+.future-theme .multichannel-copy h2 em { color: #655bb1; }
+.future-theme .multichannel-copy p { color: #52657a; }
+.future-theme .multichannel-copy .text-link { color: #455a9a; border-bottom-color: #455a9a; }
+.future-theme .multichannel-section .inbox-demo figcaption { color: #4a5d75; }
+.future-theme .inbox-demo-window { border-color: #a5b5dc; box-shadow: 0 26px 56px #27385c35; }
+.future-theme .inbox-demo-sidebar { background: #1f2e4c; }
+.future-theme .inbox-demo-channel-active { background: #d9d0ff; color: #1d2b44; }
+.future-theme .inbox-demo-channel-active svg { color: #49418f; }
+.future-theme .inbox-demo-channel:not(.inbox-demo-channel-active):hover { background: #394c6d; }
+
+.future-theme .industry-card { background: #e6eef3; border-color: #c5d5df; }
+.future-theme .industry-card:nth-child(3n+2) { background: #ebe8f6; border-color: #d8d2ea; }
+.future-theme .industry-card:nth-child(3n+3) { background: #e6f1f0; border-color: #bfdad7; }
+.future-theme .industry-card:hover { border-color: #8e87d2; box-shadow: 0 18px 35px #423d782c; }
+.future-theme .industry-card p { color: #4d6070; }
+.future-theme .industry-card-art { background: #d8e3ed; }
+.future-theme .industry-all-link { border-bottom-color: #6960ab; }
+
+.future-theme .section-voice { background: #171b32; color: #f3f5fe; }
+.future-theme .section-voice .section-kicker,
+.future-theme .section-voice .eyebrow { color: #b5c2ef; }
+.future-theme .section-voice h2 em { color: #b9aaff; }
+.future-theme .voice-copy > p { color: #c4cee2; }
+.future-theme .voice-list svg { color: var(--future-cyan); }
+.future-theme .section-voice .text-link { color: var(--future-cyan); border-bottom-color: var(--future-cyan); }
+.future-theme .voice-visual { background: linear-gradient(145deg, #504f83, #273b69); }
+.future-theme .voice-rings { border-color: #bbc6f2; }
+.future-theme .voice-bubble { color: #1b2d47; }
+.future-theme .voice-caption { color: #edf4ff; }
+.future-theme .section-journal { background: #edf1f6; }
+.future-theme .article-art { background: #dce8ed; }
+.future-theme .article-card:nth-child(3n+2) .article-art { background: #e7e1f6; }
+.future-theme .article-card:nth-child(3n+3) .article-art { background: #d9e9e8; }
+
+/* Interior pages follow the same rhythm, without turning every card dark. */
+.future-theme .page-hero { background: #1b2840; color: #f4f7ff; border-color: #607398; }
+.future-theme .page-hero .eyebrow,
+.future-theme .page-hero .asterisk { color: var(--future-cyan); }
+.future-theme .page-hero-bottom p,
+.future-theme .page-hero-bottom > span { color: #d0dced; }
+.future-theme .features-jump { background: #f4f5fbf2; border-color: #d3dbea; }
+.future-theme .features-jump a { background: #fff; border-color: #b8c7de; color: #273e5f; }
+.future-theme .features-jump a:hover,
+.future-theme .features-jump a:focus-visible { background: #e9e4ff; border-color: #9c8de4; color: #211a5c; }
+.future-theme .features-group-tinted { background: #eaf0f6; }
+.future-theme .features-card { background: #fff; border-color: #d0dbeb; }
+.future-theme .features-card:hover { box-shadow: 0 14px 32px #3a53782a; }
+.future-theme .features-card-icon { background: #e7e1ff; color: #554f9d; }
+.future-theme .features-card p { color: #4f6474; }
+.future-theme .features-next,
+.future-theme .cta-block,
+.future-theme .industry-next,
+.future-theme .specialty-page-hero { background: #1b2840; color: #f3f7ff; }
+.future-theme .features-next p,
+.future-theme .cta-block p { color: #cbd8e9; }
+.future-theme .plan-card { background: #fff; border-color: #cdd8e6; }
+.future-theme .plan-card-featured { background: #ebe7ff; border-color: #aea2ed; }
+.future-theme .plan-card-custom { background: #23334e; border-color: #23334e; color: #f4f7ff; }
+.future-theme .plan-card:hover { border-color: #9e94df; box-shadow: 0 16px 34px #3b427026; }
+.future-theme .contact-form { background: #fff; }
+.future-theme .site-footer { background: #101725; color: #f0f6ff; border-top: 1px solid #40536c; }
+.future-theme .footer-column-title { color: #b9cbe0; }
+.future-theme .footer-brand p,
+.future-theme .footer-bottom { color: #b3c1ce; }
+.future-theme .brand-light .brand-symbol { color: #ffffff; }
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .future-theme .hero::before { display: none; }
+  .future-theme .hero .button-dark { box-shadow: none; }
+}
