@@ -20,7 +20,7 @@ export const plans: Record<Locale, Plan[]> = {
         '0,25 € / conversation au-delà',
         'Durée illimitée',
         'Configuration initiale incluse',
-        'Dashboard inclus',
+        'Tableau de bord inclus',
         'Formation personnalisée de 30 min',
       ],
     },
@@ -32,7 +32,7 @@ export const plans: Record<Locale, Plan[]> = {
         '0,18 € / conversation au-delà',
         'Durée illimitée',
         'Configuration initiale incluse',
-        'Dashboard inclus',
+        'Tableau de bord inclus',
         '1 application de messagerie / chat ou réseau social',
         'Engagement annuel',
         '3 utilisateurs minimum',
@@ -41,12 +41,12 @@ export const plans: Record<Locale, Plan[]> = {
     },
     {
       id: 'premium', name: 'Premium', price: '149 €', featured: true,
-      description: 'Pour les équipes en croissance, jusqu’à 3 000 conversations et des fonctionnalités avancées.',
+      description: 'Pour un volume plus important, jusqu’à 3 000 conversations chat incluses.',
       features: [
         'Jusqu’à 3 000 conversations chat incluses',
         '0,18 € / conversation au-delà',
         'Durée illimitée',
-        'Dashboard inclus',
+        'Tableau de bord inclus',
         'Configuration initiale incluse',
         'Formation : 120 € / heure',
         '1 application de messagerie / chat ou réseau social',
@@ -63,7 +63,7 @@ export const plans: Record<Locale, Plan[]> = {
   ],
   en: [
     {
-      id: 'essai-gratuit', name: 'Free trial', price: '€0',
+      id: 'essai-gratuit', name: 'Free Trial', price: '€0',
       description: 'Explore with no commitment; minimum one user.',
       features: [
         'Up to 100 chat conversations',
@@ -91,7 +91,7 @@ export const plans: Record<Locale, Plan[]> = {
     },
     {
       id: 'premium', name: 'Premium', price: '€149', featured: true,
-      description: 'For growing teams, up to 3,000 conversations and advanced features.',
+      description: 'For higher volumes, with up to 3,000 chat conversations included.',
       features: [
         'Up to 3,000 chat conversations included',
         '€0.18 per additional conversation',

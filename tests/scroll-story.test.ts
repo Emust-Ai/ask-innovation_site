@@ -6,7 +6,7 @@ test('scroll story has three bilingual chapters and an explicit illustrative AI 
   const source = readFileSync('src/components/scroll-story.tsx', 'utf8')
   assert.ok(source.includes('chapters.map('))
   assert.ok(source.includes('data-story-chapter={index}'))
-  for (const text of ['Votre équipe garde la main.', 'Your team stays in control.', 'L’assistant IA', 'The AI assistant', 'PARCOURS ILLUSTRATIF', 'ILLUSTRATIVE WORKFLOW']) assert.ok(source.includes(text))
+  for (const text of ['À votre équipe.', 'Over to your team.', 'L’assistant IA', 'The AI assistant', 'PARCOURS ILLUSTRATIF', 'ILLUSTRATIVE WORKFLOW']) assert.ok(source.includes(text))
   assert.ok(!source.includes('data-enhanced='), 'server content must stay readable before JS')
 })
 

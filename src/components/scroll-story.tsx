@@ -10,13 +10,13 @@ export function ScrollStory({ locale }: { locale: Locale }) {
   const root = useRef<HTMLElement>(null)
   const fr = locale === 'fr'
   const chapters = fr ? [
-    ['Chaque échange.', 'Un client appelle. Un autre écrit.', 'Vos clients vous contactent par appel, SMS, messagerie ou widget web, selon les canaux activés.'],
-    ['Le bon contexte.', 'Vos informations. Son point de départ.', 'L’assistant IA s’appuie sur les contenus que vous fournissez pour orienter les demandes courantes.'],
-    ['Toujours humain.', 'Votre équipe garde la main.', 'Lorsqu’une demande nécessite une personne, votre équipe peut reprendre l’échange avec son contexte.'],
+    ['Un premier contact.', 'Par téléphone ou par message.', 'Un client cherche un horaire, un renseignement ou le bon interlocuteur. La demande arrive sur l’un de vos canaux activés.'],
+    ['Une réponse guidée.', 'Vos contenus comme référence.', 'L’assistant IA s’appuie sur les informations que vous fournissez pour orienter la demande : services, modalités d’accueil ou réponses pratiques.'],
+    ['À votre équipe.', 'Quand la demande mérite un autre regard.', 'Une situation particulière ou une question hors périmètre ? Une personne peut reprendre avec le contexte disponible de l’échange.'],
   ] : [
-    ['Every conversation.', 'One customer calls. Another writes.', 'Customers reach you by phone, SMS, messaging or web widget, depending on the channels enabled.'],
-    ['The right context.', 'Your information. Its starting point.', 'The AI assistant uses the content you provide to guide common enquiries.'],
-    ['Always human.', 'Your team stays in control.', 'When a request needs a person, your team can take over with the conversation context.'],
+    ['The first contact.', 'By phone or message.', 'A customer needs your hours, a service detail, or the right contact. Their request arrives on one of your enabled channels.'],
+    ['A guided answer.', 'Your content as the reference.', 'The AI assistant draws on the information you provide to guide the request: services, access details, or practical answers.'],
+    ['Over to your team.', 'When a request needs a closer look.', 'An unusual situation or a question outside the agreed scope? A person can take over with the available conversation context.'],
   ]
 
   useEffect(() => {

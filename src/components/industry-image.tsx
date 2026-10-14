@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/i18n'
 // Describe what is depicted, not a claim that these are real customers or staff.
 const descriptions: Record<string, { fr: string; en: string }> = {
   healthcare: { fr: 'Une personne téléphone à l’accueil d’un établissement de santé, où une réceptionniste répond.', en: 'A person calls a healthcare reception desk, where a receptionist answers.' },
-  fintech: { fr: 'Une personne appelle un service d’assurance et un conseiller oriente sa demande.', en: 'A person calls an insurance service and an advisor guides the enquiry.' },
+  fintech: { fr: 'Une personne appelle un service d’assurance et un conseiller oriente sa demande.', en: 'A person calls an insurance service and an advisor guides the inquiry.' },
   ecommerce: { fr: 'Un acheteur échange avec une commerçante au sujet d’un colis.', en: 'A shopper messages a shop owner about a parcel.' },
   marketplaces: { fr: 'Un acheteur échange avec un vendeur préparant un colis.', en: 'A buyer contacts a seller preparing a parcel.' },
   'b2b-saas': { fr: 'Une personne contacte une équipe de support logiciel au bureau.', en: 'A person contacts a software support team at the office.' },

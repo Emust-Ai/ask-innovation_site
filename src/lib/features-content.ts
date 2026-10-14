@@ -10,40 +10,40 @@ export type FeatureGroup = { id: string; fr: { label: string } & Copy; en: { lab
 export const featureGroups: FeatureGroup[] = [
   {
     id: 'channels',
-    fr: { label: '01 / LES CANAUX', title: 'Joignable là où vos clients vous parlent.', description: 'La voix et les messages, selon les canaux activés pour votre organisation.' },
-    en: { label: '01 / CHANNELS', title: 'Be reachable where customers contact you.', description: 'Voice and messaging on the channels enabled for your organization.' },
+    fr: { label: '01 / LES CANAUX', title: 'Présent là où vos clients vous contactent.', description: 'Choisissez les points de contact adaptés à votre activité. Leur disponibilité dépend de votre configuration.' },
+    en: { label: '01 / CHANNELS', title: 'Be there wherever your customers reach out.', description: 'Choose the points of contact that fit your business. Availability depends on your setup.' },
     features: [
       { id: 'voice', fr: { title: 'Assistant vocal', description: 'Un assistant IA peut accueillir les appels entrants et répondre aux questions courantes à partir de vos informations.' }, en: { title: 'Voice assistant', description: 'An AI assistant can answer incoming calls and handle common questions using your information.' } },
       { id: 'sms', fr: { title: 'SMS', description: 'Ajoutez les messages texte aux points de contact proposés à vos clients, selon votre configuration.' }, en: { title: 'SMS', description: 'Make text messages another way for customers to get in touch, depending on your setup.' } },
       { id: 'widget', fr: { title: 'Widget web', description: 'Offrez un point d’entrée par message directement sur votre site, selon l’option mise en place.' }, en: { title: 'Web widget', description: 'Offer a messaging entry point on your website when the widget is enabled.' } },
-      { id: 'whatsapp', fr: { title: 'WhatsApp', description: 'Retrouvez les demandes reçues sur WhatsApp dans votre espace de travail lorsque ce canal est activé.' }, en: { title: 'WhatsApp', description: 'Find WhatsApp enquiries in your workspace when this channel is enabled.' } },
-      { id: 'instagram', fr: { title: 'Instagram', description: 'Accompagnez les messages reçus sur Instagram selon la configuration retenue pour votre organisation.' }, en: { title: 'Instagram', description: 'Support messages received on Instagram according to your organization’s setup.' } },
+      { id: 'whatsapp', fr: { title: 'WhatsApp', description: 'Gérez les demandes WhatsApp dans votre espace de travail lorsque ce canal est activé.' }, en: { title: 'WhatsApp', description: 'Manage WhatsApp inquiries in your workspace when the channel is enabled.' } },
+      { id: 'instagram', fr: { title: 'Instagram', description: 'Poursuivez les échanges reçus sur Instagram, selon la configuration de votre compte.' }, en: { title: 'Instagram', description: 'Continue conversations received on Instagram, depending on your account setup.' } },
       { id: 'telegram', fr: { title: 'Telegram', description: 'Répondez aux questions envoyées sur Telegram lorsque ce canal est activé.' }, en: { title: 'Telegram', description: 'Answer questions sent through Telegram when this channel is enabled.' } },
     ],
   },
   {
     id: 'assistance',
-    fr: { label: '02 / IA ET ÉQUIPES', title: 'Une première réponse, avec l’humain pour la suite.', description: 'L’assistant utilise vos contenus ; vos équipes reprennent les situations qui le demandent.' },
-    en: { label: '02 / AI AND PEOPLE', title: 'An initial answer, with people for what comes next.', description: 'The assistant uses your content; your team takes over when a request needs them.' },
+    fr: { label: '02 / IA ET ÉQUIPES', title: 'L’IA accueille la demande. Votre équipe peut prendre le relais.', description: 'Définissez les informations à utiliser et les situations à confier à une personne.' },
+    en: { label: '02 / AI AND PEOPLE', title: 'AI handles the first response. Your team can take it from there.', description: 'Define the information the assistant can use and the situations that call for human support.' },
     features: [
-      { id: 'knowledge', fr: { title: 'Réponses fondées sur vos informations', description: 'L’assistant s’appuie sur les contenus et réponses que vous fournissez pour orienter les demandes courantes.' }, en: { title: 'Answers grounded in your information', description: 'The assistant uses the content and answers you provide to guide common enquiries.' } },
-      { id: 'handoff', fr: { title: 'Relais vers votre équipe', description: 'Lorsqu’une situation nécessite une personne, votre équipe peut reprendre l’échange avec son contexte.' }, en: { title: 'Human handoff', description: 'When a situation needs a person, your team can take over with the conversation context.' } },
+      { id: 'knowledge', fr: { title: 'Vos informations comme référence', description: 'Fournissez vos contenus métier et vos réponses de référence pour guider l’assistant sur les questions courantes.' }, en: { title: 'Your information as a reference', description: 'Give the assistant your business content and reference answers to guide its responses to common inquiries.' } },
+      { id: 'handoff', fr: { title: 'Relais vers votre équipe', description: 'Lorsqu’un accompagnement humain est nécessaire, votre équipe peut reprendre avec l’historique disponible de la conversation.' }, en: { title: 'Human handoff', description: 'When human support is needed, your team can take over with the available conversation history.' } },
       { id: 'transcripts', fr: { title: 'Suivi des appels', description: 'Selon le déploiement, les appels peuvent être enregistrés et transcrits pour assurer le suivi, avec information des interlocuteurs.' }, en: { title: 'Call follow-up', description: 'Depending on the deployment, calls may be recorded and transcribed for follow-up, with callers informed.' } },
     ],
   },
   {
     id: 'workspace',
-    fr: { label: '03 / ESPACE DE TRAVAIL', title: 'Vos messages et votre équipe au même endroit.', description: 'Un espace pour retrouver les échanges écrits et poursuivre les demandes qui nécessitent une intervention.' },
-    en: { label: '03 / WORKSPACE', title: 'Messages and your team in one place.', description: 'A workspace to find written conversations and continue requests that need human attention.' },
+    fr: { label: '03 / ESPACE DE TRAVAIL', title: 'Retrouvez le fil de chaque demande.', description: 'Consultez les échanges et suivez les conversations depuis un espace commun.' },
+    en: { label: '03 / WORKSPACE', title: 'Keep track of each request.', description: 'Review messages and track conversations in a shared workspace.' },
     features: [
-      { id: 'inbox', fr: { title: 'Boîte de réception', description: 'Retrouvez les messages sur les canaux de messagerie activés et conservez le contexte lors du relais à une personne.' }, en: { title: 'Conversation inbox', description: 'Find messages from enabled messaging channels and keep context when a person takes over.' } },
-      { id: 'dashboard', fr: { title: 'Tableau de bord', description: 'Les offres Essai gratuit, Essentials et Premium comprennent un tableau de bord pour suivre vos conversations.' }, en: { title: 'Dashboard', description: 'The Free trial, Essentials and Premium plans include a dashboard for following conversations.' } },
-      { id: 'setup', fr: { title: 'Configuration initiale', description: 'La mise en place initiale est incluse dans les offres Essai gratuit, Essentials et Premium. Son périmètre est défini avec vous.' }, en: { title: 'Initial setup', description: 'The Free trial, Essentials and Premium plans include initial setup. Its scope is agreed with you.' } },
+      { id: 'inbox', fr: { title: 'Boîte de réception', description: 'Rassemblez les messages de vos canaux activés pour que votre équipe retrouve le contexte disponible avant de répondre.' }, en: { title: 'Conversation inbox', description: 'Bring messages from enabled channels together so your team can review the available context before replying.' } },
+      { id: 'dashboard', fr: { title: 'Tableau de bord', description: 'Suivez vos conversations avec le tableau de bord inclus dans les offres Essai gratuit, Essentials et Premium.' }, en: { title: 'Dashboard', description: 'Track conversations with the dashboard included in the Free Trial, Essentials, and Premium plans.' } },
+      { id: 'setup', fr: { title: 'Configuration initiale', description: 'Convenez avec nous du périmètre de mise en place. La configuration initiale est incluse dans ces trois offres.' }, en: { title: 'Initial setup', description: 'Agree on the setup scope with us. Initial configuration is included in these three plans.' } },
     ],
   },
 ]
 
 export const featurePageCopy: Record<Locale, { eyebrow: string } & Copy> = {
-  fr: { eyebrow: 'Fonctionnalités / Ask Innovation', title: 'Une IA pour les demandes courantes. Vos équipes pour le reste.', description: 'Découvrez comment la voix, les messages et le relais humain peuvent fonctionner ensemble, à partir de vos informations.' },
-  en: { eyebrow: 'Features / Ask Innovation', title: 'AI for common enquiries. Your team for the rest.', description: 'See how voice, messaging and human handoff can work together using your information.' },
+  fr: { eyebrow: 'Fonctionnalités / ASK Innovation', title: 'Les outils pour accueillir, répondre et suivre.', description: 'Découvrez comment la voix, la messagerie et l’accompagnement humain s’articulent autour de vos informations métier.' },
+  en: { eyebrow: 'Features / ASK Innovation', title: 'Tools to welcome, answer, and follow up.', description: 'See how voice, messaging, and human support work together, powered by your business information.' },
 }

@@ -11,8 +11,8 @@ export function ProductOverview({ locale }: { locale: Locale }) {
     ['Votre équipe garde la main', 'Une personne peut reprendre les demandes qui le nécessitent, avec le contexte de l’échange.'],
   ] : [
     ['Customers get in touch', 'By phone, SMS, messaging or web widget, depending on the channels you enable.'],
-    ['AI uses your information', 'The assistant guides common enquiries using the content you provide.'],
-    ['Your team stays in control', 'A person can take over requests that need them, with the conversation context.'],
+    ['AI uses your information', 'The assistant guides common inquiries using the content you provide.'],
+    ['Your team stays in control', 'A person can take over when human support is needed, with the available conversation context.'],
   ]
 
   return <section className="section section-difference" id="fonctionnement" aria-labelledby="product-overview-title">

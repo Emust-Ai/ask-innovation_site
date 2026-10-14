@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { demoUrl, featuresPath, industryPath, languages, locales, localizedPath, ui, type Locale } from '@/lib/i18n'
 import { AskMark } from './ask-mark'
+import { ThemeToggle } from './theme-toggle'
 
 export function Brand({ locale, light = false }: { locale: Locale; light?: boolean }) {
   return <Link href={`/${locale}`} className={`brand ${light ? 'brand-light' : ''}`}>
@@ -46,6 +47,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         {nav.map((item) => <Link className="nav-link" href={item.href} key={item.href}>{item.label}</Link>)}
       </nav>
       <div className="header-actions">
+        <ThemeToggle locale={locale} />
         <div className="language-control" aria-label={t.language}>
           <button className="lang-current" type="button" aria-label={`${t.language}: ${languages[locale].label}`}>{languages[locale].short} <ChevronDown size={12} /></button>
           <div className="language-list">{locales.map((code) => <Link key={code} href={switchTo(code)} hrefLang={code} aria-current={code === locale ? 'page' : undefined}>{languages[code].label}</Link>)}</div>

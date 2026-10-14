@@ -167,6 +167,25 @@
 .brandFace strong span { color: var(--lime); }
 .brandFace small { color: #c9e4bb; font: 700 8px var(--font-display); letter-spacing: .13em; margin-top: 6px; }
 
+/* Light mode needs its own centre treatment, not white neon copy on pastel. */
+:global(html[data-theme=light]) .core { color: #51446b; }
+:global(html[data-theme=light]) .core::before { border-color: #9b8db0; }
+:global(html[data-theme=light]) .coreFallback strong,
+:global(html[data-theme=light]) .brandFace strong,
+:global(html[data-theme=light]) .domain strong { color: #29364b; }
+:global(html[data-theme=light]) .coreFallback strong span,
+:global(html[data-theme=light]) .brandFace strong span,
+:global(html[data-theme=light]) .brandMark { color: #65538f; }
+:global(html[data-theme=light]) .coreFallback small,
+:global(html[data-theme=light]) .brandFace small,
+:global(html[data-theme=light]) .domain small { color: #5b4d72; }
+:global(html[data-theme=light]) .domain > span { color: #4d5e70; }
+:global(html[data-theme=light]) .domainUnsuitable small,
+:global(html[data-theme=light]) .domainUnsuitable strong { color: #875036; }
+:global(html[data-theme=light]) .burstGlow { background: radial-gradient(circle, #a99abc45, #a99abc16 35%, transparent 70%); }
+:global(html[data-theme=light]) .burstRays { background: repeating-conic-gradient(from 8deg, #8d7aa3 0deg 3deg, transparent 3deg 21deg, #9dbab7 21deg 24deg, transparent 24deg 36deg); }
+:global(html[data-theme=light]) .comet { background: #79679f; box-shadow: 0 0 0 5px #79679f22, 0 0 18px #79679f33; }
+
 .sparkOne, .sparkTwo, .sparkThree { position: absolute; color: var(--ecosystem-spark, #98be81); font-size: 21px; line-height: 1; }
 .sparkOne { left: 11%; top: 28%; }
 .sparkTwo { right: 12%; bottom: 24%; font-size: 14px; }

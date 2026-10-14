@@ -1,6 +1,91 @@
 /* Homepage-only choreography. The reading-zone observer adds home-motion-active
    near the middle of the viewport; content stays visible without JS. */
-.home {}
+.home {
+  color-scheme: dark;
+  --ink: #f0f4ff;
+  --muted: #b9c8da;
+  --cream: #0f1522;
+  --paper: #1b283b;
+  --line: #40516a;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* A continuous dark landing page, with raised mineral surfaces rather than
+   alternating white sections. Interior routes keep their existing theme. */
+.home :global(.section-kicker),
+.home :global(.eyebrow-small) { color: #b5c2ef; }
+.home :global(.section h2 em) { color: #c3b5ff; }
+.home :global(.section-heading-main > p),
+.home :global(.capability p),
+.home :global(.industry-card p) { color: var(--muted); }
+.home :global(.capability-icon) { background: #343052; color: #d6cbff; }
+.home :global(.multichannel-section),
+.home :global(.section-journal) { background: #141d2d; color: var(--ink); }
+.home :global(.multichannel-copy .section-kicker),
+.home :global(.multichannel-copy .eyebrow) { color: #b5c2ef; }
+.home :global(.multichannel-copy h2 em) { color: #c3b5ff; }
+.home :global(.multichannel-copy p),
+.home :global(.multichannel-section .inbox-demo figcaption) { color: var(--muted); }
+.home :global(.text-link),
+.home :global(.multichannel-copy .text-link),
+.home :global(.industry-all-link) { color: #9ce7e6; border-bottom-color: #9ce7e6; }
+.home :global(.industry-card) { background: #1b283b; border-color: #465b73; }
+.home :global(.industry-card:nth-child(3n+2)) { background: #25243d; border-color: #575078; }
+.home :global(.industry-card:nth-child(3n+3)) { background: #1a3038; border-color: #45656a; }
+.home :global(.industry-card:hover) { border-color: #b3a4ec; box-shadow: 0 18px 35px #060a1659; }
+.home :global(.industry-card-art) { background: #25374b; }
+.home :global(.industry-card-link) { color: #9ce7e6; border-top-color: #566b80; }
+.home :global(.article-image),
+.home :global(.article-art) { background: #25374b; }
+.home :global(.article-card:nth-child(3n+2) .article-art) { background: #34304e; }
+.home :global(.article-card:nth-child(3n+3) .article-art) { background: #254247; }
+.home :global(.article-art span:first-child) { color: #b8adf64d; }
+.home :global(.article-arrow) { background: #1b283b; color: #9ce7e6; }
+.home :global(.voice-visual) { background: linear-gradient(145deg, #302e50, #1c2d4d); }
+.home :global(.voice-core) { background: #19243c; color: #9ce7e6; }
+.home :global(.voice-bubble) { background: #25364e; color: #f0f4ff; border: 1px solid #7385a1; }
+
+/* Every part of the simulated inbox uses the same dark workspace palette. */
+.home :global(.inbox-demo-window) { background: #172235; border-color: #647598; box-shadow: 0 26px 56px #060a1659; }
+.home :global(.inbox-demo-topbar) { background: #1b283b; color: #c6d4e5; border-color: var(--line); }
+.home :global(.inbox-demo-brand) { color: #f0f4ff; }
+.home :global(.inbox-demo-brand span),
+.home :global(.inbox-demo-channel svg) { color: #9ce7e6; }
+.home :global(.inbox-demo-channel-active svg) { color: #302650; }
+.home :global(.inbox-demo-list) { background: #172235; border-color: var(--line); }
+.home :global(.inbox-demo-list-head),
+.home :global(.inbox-demo-list-foot),
+.home :global(.inbox-demo-thread),
+.home :global(.inbox-demo-conversation-head) { color: #f0f4ff; border-color: var(--line); }
+.home :global(.inbox-demo-list-head span) { background: #343052; }
+.home :global(.inbox-demo-thread-active) { background: #2b354f; border-inline-start-color: #c3b5ff; }
+.home :global(.inbox-demo-thread:not(.inbox-demo-thread-active):hover) { background: #26364b; }
+.home :global(.inbox-demo-thread strong) { color: #f0f4ff; }
+.home :global(.inbox-demo-thread small),
+.home :global(.inbox-demo-thread time),
+.home :global(.inbox-demo-conversation-head small),
+.home :global(.inbox-demo-conversation-head > svg),
+.home :global(.inbox-demo-date) { color: #bac9db; }
+.home :global(.inbox-demo-avatar),
+.home :global(.inbox-demo-avatar-sms),
+.home :global(.inbox-demo-avatar-call),
+.home :global(.inbox-demo-avatar-channel) { background: #343052; color: #e1d9ff; border-color: #7385a1; }
+.home :global(.inbox-demo-conversation) { background: #111b2b; }
+.home :global(.inbox-demo-message) { color: #f0f4ff; }
+.home :global(.inbox-demo-message-customer) { background: #29384e; }
+.home :global(.inbox-demo-message-ai) { background: #343052; }
+.home :global(.inbox-demo-message-ai small) { color: #d6cbff; }
+.home :global(.inbox-demo-handoff) { background: #1f3940; border-color: #577d80; color: #c8eeea; }
+.home :global(.inbox-demo-composer),
+.home :global(.inbox-demo-composer-voice) { background: #1b283b; border-color: #637792; color: #c6d4e5; }
+.home :global(.inbox-demo-composer input) { color: #f0f4ff; }
+.home :global(.inbox-demo-composer input::placeholder) { color: #bac9db; }
+.home :global(.inbox-demo-composer svg) { color: #9ce7e6; }
+.home :global(.inbox-demo-composer button) { background: #343052; color: #f0f4ff; }
+.home :global(.inbox-demo-message-preview) { background: #253d45; border-color: #9ce7e6; }
+.home :global(:focus-visible),
+.home :global(.inbox-demo-composer:focus-within) { outline-color: #9ce7e6; }
 
 /* Keep readable content opaque throughout motion, including when an audit or
    keyboard navigation reaches a section before its entrance has finished. */
@@ -19,8 +104,8 @@
 .home :global(.industry-card-top),
 .home :global(.article-meta),
 .home :global(.article-read),
-.home :global(.article-card p) { color: #42546a; }
-.home :global(.article-art) { color: #243650; }
+.home :global(.article-card p) { color: #bac9db; }
+.home :global(.article-art) { color: #e1eafa; }
 
 @keyframes readableRise {
   from { transform: translate3d(0, 26px, 0); }
@@ -35,6 +120,15 @@
 .splitStatement p > span:last-child { align-self: flex-end; color: #b8adf6; }
 .statementFoot { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid #788bad50; padding-top: 20px; }
 .statementFoot > span:last-child { font-size: 30px; color: #a6e4e2; }
+
+:global(html[data-theme=light]) .splitStatement { background: #e9e6ee; color: #29364b; border-color: #c3bdce; }
+:global(html[data-theme=light]) .splitStatement::before { background: radial-gradient(ellipse at 50% 50%, #9a86b81f, transparent 70%); }
+:global(html[data-theme=light]) .statementLabel,
+:global(html[data-theme=light]) .statementFoot,
+:global(html[data-theme=light]) .statementDescription { color: #4d5e70; }
+:global(html[data-theme=light]) .splitStatement p > span:last-child { color: #65538f; }
+:global(html[data-theme=light]) .statementFoot { border-color: #c3bdce; }
+:global(html[data-theme=light]) .statementFoot > span:last-child { color: #245f69; }
 
 @media (min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   /* Reserve the cards' 100px entrance travel plus rotation clearance above
@@ -61,9 +155,9 @@
   /* A shared camera, like a three-monitor desk. The side screens retain their
      perspective after arrival; the centre screen stays square to the reader. */
   .home :global(.capabilities-grid) { perspective: 1500px; perspective-origin: 50% 50%; border: 0; gap: 16px; }
-  .home :global(.capability) { --screen-angle: 18deg; --screen-depth: -35px; --screen-scale: .95; transform-origin: right center; padding: 30px; border: 1px solid #bfc9e0; border-radius: 12px; background: linear-gradient(135deg, #ffffff, #eef0fb); box-shadow: 0 18px 35px #26365c14; transform: translateZ(var(--screen-depth)) rotateY(var(--screen-angle)) scale(var(--screen-scale)); }
+  .home :global(.capability) { --screen-angle: 18deg; --screen-depth: -35px; --screen-scale: .95; transform-origin: right center; padding: 30px; border: 1px solid #637792; border-radius: 12px; background: linear-gradient(135deg, #25334a, #19243b); box-shadow: 0 18px 35px #060a1659; transform: translateZ(var(--screen-depth)) rotateY(var(--screen-angle)) scale(var(--screen-scale)); }
   .home :global(.capability + .capability) { padding-inline-start: 30px; }
-  .home :global(.capability:nth-child(2)) { --screen-angle: 0deg; --screen-depth: -95px; --screen-scale: 1; transform-origin: center; background: #fff; border-color: #aa9ee0; box-shadow: 0 14px 30px #6b5dab16; }
+  .home :global(.capability:nth-child(2)) { --screen-angle: 0deg; --screen-depth: -95px; --screen-scale: 1; transform-origin: center; background: #25243d; border-color: #aa9ee0; box-shadow: 0 14px 30px #060a1659; }
   .home :global(.capability:nth-child(3)) { --screen-angle: -18deg; transform-origin: left center; }
   .home[data-cinematic-ready] :global(.capability) { transform: translateY(calc((1 - var(--scene-entry, 1)) * 70px)) translateZ(var(--screen-depth)) rotateY(var(--screen-angle)) rotateX(calc((1 - var(--scene-entry, 1)) * 10deg)) scale(var(--screen-scale)); opacity: calc(.35 + var(--scene-entry, 1) * .65); }
   .home[data-cinematic-ready] :global(.multichannel-copy) { transform: translateX(calc((1 - var(--scene-entry, 1)) * -65px)); opacity: calc(.4 + var(--scene-entry, 1) * .6); }

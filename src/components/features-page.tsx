@@ -49,8 +49,8 @@ export function FeaturesPage({ locale }: { locale: Locale }) {
 
     <section className="features-next"><div className="wrap">
       <span className="eyebrow eyebrow-light"><span className="asterisk" aria-hidden="true">✳</span> {fr ? 'À VOUS DE CHOISIR' : 'YOUR NEXT STEP'}</span>
-      <h2>{fr ? 'Voyons ce qui convient à vos échanges.' : 'See what fits your conversations.'}</h2>
-      <p>{fr ? 'Les forfaits affichés détaillent les conversations chat. Le périmètre et le tarif de la voix sont à confirmer avec notre équipe avant tout engagement.' : 'The listed plans detail chat conversations. Confirm voice scope and pricing with our team before committing.'}</p>
+      <h2>{fr ? 'Choisissez vos canaux, puis votre offre.' : 'Choose your channels, then your plan.'}</h2>
+      <p>{fr ? 'Nos offres précisent ce qui est inclus pour les conversations chat. Contactez notre équipe pour confirmer les fonctionnalités vocales et leur tarif avant de souscrire.' : 'Our plans outline what’s included for chat conversations. Contact our team to confirm voice features and pricing before subscribing.'}</p>
       <div className="features-next-actions"><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{fr ? 'Réserver une démo' : 'Book a demo'} <ArrowUpRight size={18} aria-hidden="true" /></a><Link className="features-next-link" href={localizedPath(locale, 'tarifs')}>{fr ? 'Comparer les offres' : 'Compare plans'} <ArrowRight size={17} aria-hidden="true" /></Link></div>
       <a className="features-phone" href={aiDemoPhone.href}><PhoneCall size={17} aria-hidden="true" />{fr ? 'Tester l’assistant vocal' : 'Try the voice assistant'} · {aiDemoPhone.display}</a>
       <AiCallNotice locale={locale} />

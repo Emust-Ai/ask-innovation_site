@@ -21,7 +21,7 @@ async function translateWithModel(source: TranslationRecord, sourceLocale: strin
       temperature: 0.2,
       response_format: { type: 'json_object' },
       messages: [
-        { role: 'system', content: `Translate this website content from ${sourceLocale} to ${targetLocale}. Return only valid JSON with exactly the same keys and object/array structure. Translate human-readable strings, including rich-text text values and metadata, but preserve URLs, identifiers, formatting, brand names, and technical keys. Write natural, polished marketing copy. Never insert new claims.` },
+        { role: 'system', content: `Translate this website content from ${sourceLocale} to ${targetLocale}. Return only valid JSON with exactly the same keys and object/array structure. Translate human-readable strings, including rich-text text values and metadata, but preserve URLs, identifiers, formatting, brand names, and technical keys. Write natural, polished marketing copy. For English, use American spelling and phrasing (inquiries, organization, personalized, optimize, center). Preserve AI disclosures, channel conditions, and human-handoff qualifications. Never insert new claims.` },
         { role: 'user', content: JSON.stringify(source) },
       ],
     }),
@@ -89,7 +89,7 @@ async function translateWithAzure(source: TranslationRecord, sourceLocale: strin
 export async function translateRecord(source: TranslationRecord, sourceLocale: string, targetLocale: string) {
   return process.env.AZURE_TRANSLATOR_KEY
     ? translateWithAzure(source, sourceLocale, targetLocale)
-    : translateWithModel(source, sourceLocale === 'fr' ? 'French' : sourceLocale, targetLocale === 'en' ? 'English' : targetLocale)
+    : translateWithModel(source, sourceLocale === 'fr' ? 'French' : sourceLocale, targetLocale === 'en' ? 'American English' : targetLocale)
 }
 
 // Translation runs after publication. Existing translations are never overwritten by automation.

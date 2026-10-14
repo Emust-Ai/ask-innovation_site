@@ -134,17 +134,17 @@ export function validateSpecialtyPages(value: unknown): Record<Locale, Specialty
       specialtyLabel: label,
       headline: riskyClaim.test(generatedHeadline) ? (fr ? `Une relation client plus fluide dans le domaine de ${label}` : `Better customer conversations for ${label}`) : generatedHeadline,
       intro: fr
-        ? `Pour votre activité dans le domaine de ${label.toLowerCase()}, Ask Innovation associe assistance vocale et messagerie IA. Les appels peuvent être enregistrés et transcrits, et vos équipes peuvent reprendre la conversation au bon moment.`
-        : `For teams working in ${label.toLowerCase()}, Ask Innovation brings AI voice and messaging together. Calls can be recorded and transcribed, and your people can take over when it matters.`,
+        ? `Dans le domaine de ${label.toLowerCase()}, commencez par identifier les questions pratiques qui reviennent le plus souvent. Les exemples ci-dessous aident à définir un périmètre adapté à votre activité.`
+        : `In ${label.toLowerCase()}, start by identifying the practical questions that come up most often. The examples below help define a scope that fits your business.`,
       challenge: riskyClaim.test(generatedChallenge)
         ? (fr ? 'Dans ce secteur, les équipes doivent répondre aux questions récurrentes tout en gardant du temps pour les situations qui demandent leur expertise.' : 'Teams in this field need to answer recurring questions while making time for situations that call for their expertise.')
         : generatedChallenge,
       approach: fr
-        ? 'Nos assistants peuvent répondre aux demandes courantes à partir de vos connaissances métier, par la voix ou sur les canaux de messagerie connectés. Quand une demande nécessite une personne, vos équipes peuvent reprendre l’échange avec son contexte.'
-        : 'Our assistants can answer common questions using your business knowledge, across voice and connected messaging channels. When a request needs a person, your team can take over with the conversation context.',
+        ? 'Fournissez les informations de référence et choisissez les canaux à activer. L’assistant IA peut orienter les demandes couvertes ; une personne peut reprendre les situations hors périmètre avec le contexte disponible.'
+        : 'Provide your reference information and choose the channels to enable. The AI assistant can guide requests within that scope; a person can take over other situations with the available context.',
       outcome: fr
-        ? 'Une expérience plus réactive pour vos clients et davantage de temps pour les échanges qui nécessitent votre expertise.'
-        : 'A more responsive customer experience, with more room for the conversations that need your team’s expertise.',
+        ? 'Choisissons un premier usage à évaluer avec votre équipe.'
+        : 'Choose a first use case to evaluate with your team.',
       searchAliases: Array.isArray(data.searchAliases)
         ? [...new Set(data.searchAliases.filter((alias): alias is string => typeof alias === 'string' && alias.length >= 3 && alias.length <= 70 && !/[@<>]|https?:|www\./i.test(alias)).map((alias) => alias.trim()))].slice(0, 8)
         : [],
@@ -153,13 +153,13 @@ export function validateSpecialtyPages(value: unknown): Record<Locale, Specialty
         const entry = item as Record<string, unknown>
         const title = readString(entry.title, 90, `${locale}.useCases[${index}].title`)
         const descriptions = fr ? [
-          'L’assistant vocal peut répondre aux questions courantes avec vos informations métier. L’appel peut être enregistré et transcrit pour garder le contexte.',
-          'Sur WhatsApp, Instagram, Telegram ou votre site, l’assistant répond à partir des informations que vous lui fournissez. Une personne peut reprendre l’échange si besoin.',
-          'Pour une demande plus spécifique, l’IA peut recueillir le contexte et orienter vers un membre de votre équipe, sans rompre le fil de la conversation.',
+          'Au téléphone, l’assistant peut orienter vers une réponse de référence. Enregistrement et transcription dépendent du déploiement, avec information des appelants.',
+          'Par message, la demande peut être traitée sur les canaux activés, à partir de vos contenus métier.',
+          'Une personne peut consulter le contexte disponible avant de poursuivre une demande qui appelle un accompagnement individuel.',
         ] : [
-          'The voice assistant can answer common questions using your business knowledge. Calls can be recorded and transcribed to preserve context.',
-          'On WhatsApp, Instagram, Telegram or your website, the assistant answers using information you provide. A person can step in when needed.',
-          'For a more specific request, AI can gather context and guide the conversation to your team without losing the thread.',
+          'On the phone, the assistant can guide callers to a reference answer. Recording and transcription depend on the deployment, with callers informed.',
+          'Over messaging, the request can be handled on enabled channels using your business content.',
+          'A person can review the available context before continuing a request that calls for individual support.',
         ]
         const channels = fr ? ['Voix IA', 'Messagerie IA', 'Relais humain'] : ['AI voice', 'AI messaging', 'Human handoff']
         return { title: riskyClaim.test(title) ? (fr ? 'Questions de vos clients' : 'Customer questions') : title, description: descriptions[index], channel: channels[index] }

@@ -40,6 +40,33 @@
 .humanStatus > span { width: 5px; height: 5px; flex: none; border-radius: 50%; background: #c6f18a; }
 .timeline { display: none; }
 
+:global(html[data-theme=light]) .story { background: #eeede8; color: #29364b; }
+:global(html[data-theme=light]) .topline,
+:global(html[data-theme=light]) .axis,
+:global(html[data-theme=light]) .bottomline { color: #4d5e70; border-color: #bcc5ce; }
+:global(html[data-theme=light]) .chapterNumber { color: #65538f; }
+:global(html[data-theme=light]) .chapterNumber span,
+:global(html[data-theme=light]) .chapter p { color: #4d5e70; }
+:global(html[data-theme=light]) .chapter h4 { color: #51446b; }
+:global(html[data-theme=light]) .link,
+:global(html[data-theme=light]) .bottomline > span:last-child { color: #245f69; border-color: #8aabaa; }
+:global(html[data-theme=light]) .halo { background: radial-gradient(ellipse, #a697bf22, transparent 65%); }
+:global(html[data-theme=light]) .panel { background: linear-gradient(135deg, #faf9f6, #ebe8f1); border-color: #aaa0bf; box-shadow: 0 22px 45px #29364b12; }
+:global(html[data-theme=light]) .panelLabel,
+:global(html[data-theme=light]) .panel p,
+:global(html[data-theme=light]) .panel small,
+:global(html[data-theme=light]) .contextRows span { color: #4d5e70; }
+:global(html[data-theme=light]) .wave i { background: linear-gradient(#79679f, #357681); }
+:global(html[data-theme=light]) .messageAnswer { color: #245f69; background: #dce8e3; }
+:global(html[data-theme=light]) .contextRows svg { color: #245f69; }
+:global(html[data-theme=light]) .core { background: #e4deee; border-color: #8c7aa7; box-shadow: 0 15px 35px #29364b14; }
+:global(html[data-theme=light]) .coreFace > span > span { color: #65538f; }
+:global(html[data-theme=light]) .core small { color: #51446b; }
+:global(html[data-theme=light]) .humanPanel { background: linear-gradient(135deg, #e8efec, #e4e9ed); border-color: #8aabaa; }
+:global(html[data-theme=light]) .humanStatus { color: #245f69; }
+:global(html[data-theme=light]) .humanStatus > span { background: #357681; }
+:global(html[data-theme=light]) .impact { border-color: #8c7aa7; background: radial-gradient(ellipse, #9a86b81a, transparent 65%); box-shadow: 0 0 25px #9a86b833; }
+
 @media (min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .story[data-enhanced] { height: 200svh; }
   .story[data-enhanced] .stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
@@ -71,6 +98,12 @@
   .story[data-chapter='0'] [data-story-nav='0'], .story[data-chapter='1'] [data-story-nav='1'], .story[data-chapter='2'] [data-story-nav='2'] { color: #e7e2ff; }
   .track { position: absolute; inset: 0 0 auto; height: 1px; background: #46536c; }
   .track i { display: block; height: 2px; background: linear-gradient(90deg, #b1a3f6, #9ce7e6); transform: scaleX(var(--progress)); transform-origin: left; box-shadow: 0 0 12px #b1a3f688; }
+  :global(html[data-theme=light]) .story[data-enhanced] .timeline { color: #4d5e70; }
+  :global(html[data-theme=light]) .story[data-chapter='0'] [data-story-nav='0'],
+  :global(html[data-theme=light]) .story[data-chapter='1'] [data-story-nav='1'],
+  :global(html[data-theme=light]) .story[data-chapter='2'] [data-story-nav='2'] { color: #51446b; }
+  :global(html[data-theme=light]) .track { background: #bcc5ce; }
+  :global(html[data-theme=light]) .track i { background: linear-gradient(90deg, #79679f, #357681); box-shadow: none; }
 }
 
 @media (max-width: 900px), (max-height: 649px) {

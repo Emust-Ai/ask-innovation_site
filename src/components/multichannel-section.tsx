@@ -9,9 +9,9 @@ export function MultichannelSection({ locale }: { locale: Locale }) {
     <div className="wrap multichannel-grid">
       <div className="multichannel-copy">
         <span className="section-kicker"><span>{fr ? '03 / LES CANAUX' : '03 / CHANNELS'}</span><span className="kicker-rule" /></span>
-        <span className="eyebrow eyebrow-small">{fr ? 'Une conversation, plusieurs points d’entrée' : 'One conversation, more ways in'}</span>
-        <h2>{fr ? <>Vos clients vous parlent partout. <em>Restez dans la conversation.</em></> : <>Your customers are everywhere. <em>Keep the conversation connected.</em></>}</h2>
-        <p>{fr ? 'Voix, SMS, Instagram, WhatsApp, Telegram ou widget web : retrouvez les conversations sur les canaux activés pour votre organisation, avec votre équipe quand elle est nécessaire.' : 'Voice, SMS, Instagram, WhatsApp, Telegram or a web widget: meet customers on the channels enabled for your organization, with your team when a person is needed.'}</p>
+        <span className="eyebrow eyebrow-small">{fr ? 'Un aperçu de votre espace de travail' : 'A look inside your workspace'}</span>
+        <h2>{fr ? <>Plusieurs canaux. <em>Un fil à retrouver.</em></> : <>More channels. <em>One place to catch up.</em></>}</h2>
+        <p>{fr ? 'Consultez les messages de vos canaux activés et retrouvez le contexte disponible avant de répondre. Explorez ci-contre un exemple de parcours, de la question au suivi.' : 'Review messages from your enabled channels and catch up on the available context before replying. Explore the sample workflow here, from the first question to follow-up.'}</p>
         <Link className="text-link" href={featuresPath(locale)}>{fr ? 'Voir les fonctionnalités' : 'Explore features'} <ArrowUpRight size={18} /></Link>
       </div>
       <InboxDemo locale={locale} />
