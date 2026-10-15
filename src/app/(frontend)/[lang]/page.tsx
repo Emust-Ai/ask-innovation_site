@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowRight, ArrowUpRight, Check, Headphones, MessageCircleMore, PhoneCall, PlugZap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Headphones, MessageCircleMore, PlugZap } from 'lucide-react'
 import { VoiceVisual } from '@/components/visuals'
-import { HeroEcosystem } from '@/components/hero-ecosystem'
+import { ProductHero } from '@/components/product-hero'
 import { getPageCopy, getPosts } from '@/lib/cms'
-import { aiDemoPhone, demoUrl, industryPath, languageAlternates, localizedPath, ui, type Locale } from '@/lib/i18n'
+import { content } from '@/lib/content'
+import { languageAlternates, localizedPath, ui, type Locale } from '@/lib/i18n'
 import { ArticleCard, SectionHeading } from '@/components/sections'
 import { SpecialtyExplorer } from '@/components/specialty-explorer'
 import { MultichannelSection } from '@/components/multichannel-section'
@@ -13,7 +14,6 @@ import { TrustStrip } from '@/components/trust-strip'
 import { ScrollStory } from '@/components/scroll-story'
 import { HomeCinematicMotion } from '@/components/home-cinematic-motion'
 import { specialtyExplorerEnabled } from '@/lib/features'
-import { AiCallNotice } from '@/components/ai-call-notice'
 import styles from './home-motion.module.css'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
@@ -30,10 +30,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   const fr = lang === 'fr'
   return <div className={styles.home} data-home-motion>
     <HomeCinematicMotion />
-    <section className="hero"><div className="wrap hero-grid">
-      <div className="hero-copy"><div className="eyebrow hero-eyebrow"><span className="asterisk" aria-hidden="true">✳</span> {copy.eyebrow}</div><h1>{copy.title}</h1><p className="hero-description">{copy.description}</p><div className="hero-actions"><a className="button button-dark" href={demoUrl} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a><a className="text-link hero-call-action" href={aiDemoPhone.href}><PhoneCall size={17} aria-hidden="true" />{fr ? 'Tester l’assistant IA' : 'Try the AI assistant'}</a></div><div className="hero-call-note"><span>{aiDemoPhone.display}</span><AiCallNotice locale={lang} /></div></div>
-      <HeroEcosystem locale={lang} />
-    </div></section>
+    <ProductHero locale={lang} demoLabel={t.demo} customTitle={copy.title === content[lang].home.title ? undefined : copy.title} customDescription={copy.description === content[lang].home.description ? undefined : copy.description} />
 
     <ScrollStory locale={lang} />
 
