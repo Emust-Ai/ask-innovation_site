@@ -1,0 +1,145 @@
+{
+  "source": "https://n8n.io/integrations/",
+  "updatedAt": "2026-10-19",
+  "count": 2367,
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI"
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics"
+    },
+    {
+      "id": "communication",
+      "name": "Communication"
+    },
+    {
+      "id": "core-nodes",
+      "name": "Core Nodes"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity"
+    },
+    {
+      "id": "data-and-storage",
+      "name": "Data & Storage"
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer Tools"
+    },
+    {
+      "id": "development",
+      "name": "Development"
+    },
+    {
+      "id": "finance-and-accounting",
+      "name": "Finance & Accounting"
+    },
+    {
+      "id": "hitl",
+      "name": "HITL"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing"
+    },
+    {
+      "id": "miscellaneous",
+      "name": "Miscellaneous"
+    },
+    {
+      "id": "productivity",
+      "name": "Productivity"
+    },
+    {
+      "id": "sales",
+      "name": "Sales"
+    },
+    {
+      "id": "utility",
+      "name": "Utility"
+    }
+  ],
+  "featured": [
+    {
+      "id": "google-sheets:n8n-nodes-base.googleSheets",
+      "name": "Google Sheets",
+      "aliases": [
+        "CSV",
+        "Sheet",
+        "Spreadsheet",
+        "GS"
+      ],
+      "categories": [
+        "data-and-storage",
+        "productivity"
+      ],
+      "icon": "https://n8n.io/nodes/google-sheets.svg"
+    },
+    {
+      "id": "slack:n8n-nodes-base.slack",
+      "name": "Slack",
+      "aliases": [
+        "human",
+        "form",
+        "wait",
+        "hitl",
+        "approval"
+      ],
+      "categories": [
+        "communication",
+        "hitl"
+      ],
+      "icon": "https://n8n.io/nodes/slack.svg"
+    },
+    {
+      "id": "hubspot:n8n-nodes-base.hubspot",
+      "name": "HubSpot",
+      "aliases": [],
+      "categories": [
+        "sales"
+      ],
+      "icon": "https://n8n.io/nodes/hubspot.svg"
+    },
+    {
+      "id": "salesforce:n8n-nodes-base.salesforce",
+      "name": "Salesforce",
+      "aliases": [],
+      "categories": [
+        "sales",
+        "communication"
+      ],
+      "icon": "https://n8n.io/nodes/salesforce.svg"
+    },
+    {
+      "id": "microsoft-outlook:n8n-nodes-base.microsoftOutlook",
+      "name": "Microsoft Outlook",
+      "aliases": [
+        "email",
+        "human",
+        "form",
+        "wait",
+        "hitl",
+        "approval"
+      ],
+      "categories": [
+        "communication",
+        "hitl"
+      ],
+      "icon": "https://n8n.io/nodes/microsoft-outlook.svg"
+    },
+    {
+      "id": "notion:n8n-nodes-base.notion",
+      "name": "Notion",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "icon": "https://n8n.io/nodes/notion.svg"
+    }
+  ]
+}

@@ -127,7 +127,7 @@ Motion is a primary part of the experience. A persistent dashboard, incoming que
 - Dark fields with mint, cyan, and violet state accents.
 - Real component-based product UI with clearly fictional demonstration data.
 - Full-screen narrative pacing, strong display type, and image-first articles.
-- Manual exploration, visible focus, pause controls, and reduced-motion alternatives.
+- Manual exploration, visible focus, scene controls, and reduced-motion alternatives.
 
 ## Colors
 
@@ -195,11 +195,15 @@ Mint-filled actions pair with dark text; outline actions use light text and a mu
 
 ### Navigation and footer
 
-Product and Sectors open compact lists with three real destinations and a final Discover all link. The language selector lists Français and English and marks the current language. About, Plans and Journal remain direct links. Dropdowns dismiss on outside interaction, focus leaving the header, Escape, or selecting a link; Escape restores focus to the trigger. Mobile uses the same second navigation row, with dropdown panels anchored to the header so they are not clipped by horizontal overflow. Team links and the public team route are removed. The footer retains brand, contact, navigation and legal information, with reserved space for the motion control.
+Product and Sectors open compact lists with three real destinations and a final Discover all link. The language selector lists Français and English and marks the current language. About, Plans and Journal remain direct links. Dropdowns dismiss on outside interaction, focus leaving the header, Escape, or selecting a link; Escape restores focus to the trigger. Mobile uses the same second navigation row, with dropdown panels anchored to the header so they are not clipped by horizontal overflow. Team links and the public team route are removed. The footer retains brand, contact, navigation and legal information, with bottom space reserved for the chat launcher.
 
 ### Fields and dashboard controls
 
 Contact inputs have dark inset surfaces, a thin slate border, and modest corners. The product composer is a real local textarea with Reply and Private note selection, a send control disabled for empty drafts, and explicit text that nothing will be sent. Conversation selection, resolve state, Contact, and Summary work locally. Desktop assignment selects retain native interaction; compact mobile Contact shows the name and contact details. Dashboard search has a visible no-results state.
+
+### Integration search
+
+The home page includes a full-height connector index after the dashboard. A broad search field and native category selector filter the official local catalog by name and aliases, with six results per page. Tool logos retain their original colors on small neutral light wells for legibility. The index uses a dark blue-green field with mint headings and cyan catalog count; results are separated by fine rules. Short staggered arrivals respect the shared motion preference. The full JSON loads near the viewport; loading, retry, empty, and pagination states reserve result space. Search stays in the browser and works in French and English. Footer branding spells out ASK Innovation and dashboard demo workspaces use MyCompany. Sector detail fields and all example panels follow the dark palette.
 
 ### Image-first articles
 
@@ -209,11 +213,11 @@ Each journal card presents an image, compact metadata, then its title. The image
 
 The hero reuses the production-structured dashboard behind four foreground states: incoming message, AI answer, human handoff, and unified workspace. All six configured channel types appear in the final state. Automatic states last 5200ms; principal transforms take 700–1000ms with cubic-bezier(.16,1,.3,1), and channel arrivals stagger by 45ms. The departing question has a bounded 3px blur. The miniature dashboard is inert and hidden from assistive technology; external scene controls and the visible sample-data caption carry its meaning.
 
-Selecting a hero state pauses autoplay. Resume clears the manual and stale-focus pause flags; current document visibility, global pause, and reduced motion still control playback. Keyboard focus inside the scene pauses autoplay. The global control is an icon-only 36px button, 12px from the right and bottom, with an accessible pause/resume name.
+Selecting a hero state pauses autoplay. Resume clears the manual and stale-focus pause flags; current document visibility and reduced motion still control playback. Keyboard focus inside the scene pauses autoplay. The floating global animation control was removed at the user’s request on 2026-10-19. Scene selection/resume, offscreen pausing, and system reduced motion remain.
 
-The three-step journey supports Left/Right, Home, and End. In pinned layouts a deliberate tab selection updates native scroll to the corresponding segment; in other layouts it selects in place. The overview pairs the statement with three illustrative conversations, each running for 8s with a question entrance and unfolding reply. The channel network replaces the text marquee: six recognizable channel icons connect to one inbox and advance every 5s, with a waveform for calls. Both scenes support manual selection and resume, and stop when offscreen, hidden or globally paused. The closing sculpture uses the three actual ASK mark shapes, layered to create depth, with a 13s separation/reassembly and tilt sequence. Reduced motion presents composed static states. Scroll geometry is cached on resize, with one scheduled frame per scroll update. Editorial content remains server rendered.
+The three-step journey supports Left/Right, Home, and End. In pinned layouts a deliberate tab selection updates native scroll to the corresponding segment; in other layouts it selects in place. The overview pairs the statement with three illustrative conversations, each running for 8s with a question entrance and unfolding reply. The channel network replaces the text marquee: six recognizable channel icons connect to one inbox and advance every 5s, with a waveform for calls. Both scenes support manual selection and resume, and stop when offscreen or hidden. The closing sculpture uses the three actual ASK mark shapes, layered to create depth, with a 13s separation/reassembly and tilt sequence. Reduced motion presents composed static states. Scroll geometry is cached on resize, with one scheduled frame per scroll update. Editorial content remains server rendered.
 
-**The Motion Choice Rule.** Pause automatic motion when the document is hidden, the scene is offscreen, or the visitor pauses it. Reduced motion removes loops and pinning while preserving deliberate manual exploration.
+**The Motion Choice Rule.** Pause automatic motion when the document is hidden, the scene is offscreen, or the visitor selects a scene manually. Reduced motion removes loops and pinning while preserving deliberate manual exploration.
 
 ## Do's and Don'ts
 
@@ -232,3 +236,7 @@ The three-step journey supports Left/Right, Home, and End. In pinned layouts a d
 - **Don’t** replace image-first journal cards with text-only rows or bring back the oversized footer wordmark.
 - **Don’t** hide primary navigation behind a Menu control.
 - **Don’t** trap the wheel, require autoplay for comprehension, or promote inherited glyph icons and unrelated legacy accents into the system.
+
+### Live chat and touch targets
+
+The shared public layout loads the supplied ASK Chatwoot SDK once, after page load. A host-rendered expanded launcher uses “Discutons ensemble” in French and “Talk with us” in English; the conversation follows the selected locale and stays dark. The launcher samples the section beneath it and smoothly adopts its mint, cyan, or violet accent, with dark-on-light fallback. A cached anchor and one scheduled frame per scroll avoid repeated geometry reads. Open/close events synchronize the accessible button, restore focus, and leave the SDK in charge of conversation persistence. Unavailable chat links to Contact. The native widget is full-screen on small phones; desktop keeps a gap above the launcher. Footer bottom spacing protects legal links. Interactive dashboard controls have a 32px minimum height and 44px on touch/mobile, plus 6px gaps around the message field. Inert miniature previews preserve their proportions.

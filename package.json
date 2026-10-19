@@ -10,6 +10,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
+    "sync:integrations": "node scripts/sync-integrations.mjs",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "preview:production": "node scripts/production-preview.mjs"

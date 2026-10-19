@@ -1,7 +1,6 @@
 'use client'
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Pause, Play } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
 
 const MotionContext = createContext({ running: false, reduced: true })
@@ -10,7 +9,6 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value))
 
 export function RedesignMotion({ locale, children }: { locale: Locale; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
-  const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(true)
   const [pageVisible, setPageVisible] = useState(true)
 
@@ -28,7 +26,7 @@ export function RedesignMotion({ locale, children }: { locale: Locale; children:
     }
   }, [])
 
-  const running = !paused && !reduced && pageVisible
+  const running = !reduced && pageVisible
 
   useEffect(() => {
     const element = root.current
@@ -91,10 +89,6 @@ export function RedesignMotion({ locale, children }: { locale: Locale; children:
   return <MotionContext.Provider value={{ running, reduced }}>
     <div ref={root} className="ask-home" data-locale={locale} data-motion={running ? 'running' : 'paused'}>
       {children}
-      {!reduced && <button className="ask-motion-toggle" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} aria-label={locale === 'fr' ? (paused ? 'Reprendre les animations' : 'Mettre les animations en pause') : (paused ? 'Resume animations' : 'Pause animations')}>
-        {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-        <span>{locale === 'fr' ? 'Animations' : 'Motion'}</span>
-      </button>}
     </div>
   </MotionContext.Provider>
 }

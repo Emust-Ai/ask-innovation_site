@@ -46,7 +46,7 @@ body.ask-redesign{--ask-ink:#edf2f8;--ask-deep:#0b1018;--ask-deeper:#090c12;--as
 .ask-scene[data-stage=unified] .ask-scene-channels>span:nth-child(5){transform:translate(-40%,184px) rotate(3deg)}
 .ask-scene[data-stage=unified] .ask-scene-channels>span:nth-child(6){transform:translate(132%,168px) rotate(7deg)}
 .ask-scene-controls{margin-top:10px}.ask-scene-controls button{color:#abbace;border-color:#354456}.ask-scene-caption{color:#96a7bd}.ask-scene-caption button{color:#84ffca}.ask-scene-unified-label{bottom:-2px;font-size:10px}
-.ask-motion-toggle{background:#1b2533;border-color:#57657a;color:#e6f0fc;box-shadow:0 5px 20px #0005}.ask-motion-toggle:hover{background:#2a3849}
+
 .ask-overview{background:#111720;display:flex;flex-direction:column}
 .ask-proof{background:transparent;border-bottom:1px solid #2b3543;padding:35px 4vw;color:#afbed1!important;flex-shrink:0}
 .ask-proof>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);min-width:0}
@@ -85,6 +85,39 @@ body.ask-redesign{--ask-ink:#edf2f8;--ask-deep:#0b1018;--ask-deeper:#090c12;--as
 .ask-redesign .signal-footer{background:#0b1018;height:260px;padding:22px 4vw 25px;display:flex;flex-direction:column;justify-content:space-between;color:#aebed1}
 .ask-redesign .signal-footer-top{border:0;padding:0;min-height:52px;display:flex;align-items:center;gap:26px}.signal-footer-brand{display:flex;align-items:center;gap:10px;color:#f0f5fa}.signal-footer-brand>svg{width:30px;height:30px;--ask-mark-accent:#84ffca}.signal-footer-brand>span{font:600 35px var(--font-display);letter-spacing:-.04em}.signal-footer-brand>span>span{color:#84ffca}.signal-footer-top>p{font-size:13px;margin:0}.ask-redesign .signal-footer-top>a:last-child{margin-left:auto;font-size:13px}
 .ask-redesign .signal-footer-links{padding:20px 0;border-bottom:1px solid #2b3645;border-top:0;font-size:12px}.ask-redesign .signal-footer-links nav{gap:26px}.ask-redesign .signal-footer-bottom{padding:18px 0 0;border:0;font-size:10px;color:#a3b2c6}.ask-redesign .signal-footer-bottom nav{gap:18px}.signal-footer a:hover{color:#84ffca}
+
+.signal-footer-brand>span{line-height:.85}
+.signal-footer-brand small{display:block;font:500 8px/1.5 var(--font-body);letter-spacing:.14em;margin-top:5px;color:#c1ccdb;text-transform:uppercase}
+.db-workspace{gap:.75em}.db-workspace strong{font-size:.92em;white-space:nowrap}.db-workspace b{padding-right:1em}
+
+/* Sector pages, including detail illustrations and example conversations. */
+.ask-redesign .industry-card:nth-child(3n+2){background:#1b1928;border-color:#443b55}
+.ask-redesign .industry-card:nth-child(3n+3){background:#15252b;border-color:#344e57}
+.ask-redesign .industry-card:hover{border-color:#84ffca;box-shadow:none}
+.ask-redesign .industry-card-top{color:#afc1d3}
+.ask-redesign .industry-card-art{background:#1d2e3a}
+.ask-redesign .industry-card-link{border-color:#455365}
+.ask-redesign :is(.industry-card h2,.industry-card h3,.industry-story-copy h3,.industry-next h2){letter-spacing:-.035em}
+.ask-redesign .industry-story-grid{background:#161f2b;border-radius:12px;overflow:hidden}
+.ask-redesign .industry-story-copy>span,.ask-redesign .industry-next .eyebrow{display:none}
+.ask-redesign .industry-story-copy h3{margin-top:0}
+.ask-redesign .industry-story-copy p{color:#b9c9db}
+.ask-redesign .industry-story-art{background:#1b2c38}
+.ask-redesign .industry-story-art figcaption{background:#121d2b;color:#cad9ea}
+.ask-redesign .industry-questions{background:#111a25}
+.ask-redesign .industry-question-card{background:#18242e;border-color:#344856;border-radius:12px}
+.ask-redesign .industry-question-card:nth-child(2){background:#172a27;border-color:#36544b}
+.ask-redesign .industry-question-card:nth-child(3){background:#231c30;border-color:#493959}
+.ask-redesign .industry-question-card>span{color:#adc3d4}
+.ask-redesign .industry-question-icon{background:#253e4a;color:#91dcff}
+.ask-redesign .industry-question-card:nth-child(2) .industry-question-icon{background:#27473c;color:#84ffca}
+.ask-redesign .industry-question-card:nth-child(3) .industry-question-icon{background:#3b2b51;color:#c4a1ff}
+.ask-redesign .industry-question-card p{color:#b9c9db}
+.ask-redesign .industry-question-card:nth-child(2) p{color:#b7d2c8}
+.ask-redesign .industry-question-card:nth-child(3) p{color:#cec0de}
+.ask-redesign .industry-caution{background:#1b2935;color:#bfd0e1;border:1px solid #3b5164;border-radius:8px}
+.ask-redesign .industry-caution svg{color:#91dcff}
+.ask-redesign .industry-back-link{border-color:#78929f}
 
 /* Shared public routes keep the same night palette. */
 .ask-redesign .features-jump{border-color:#344254}.ask-redesign .features-jump a{background:#213041;border-color:#40536b;color:#d3e2f4}.ask-redesign .ask-product-workspace{padding:0;background:transparent;min-height:0}.ask-redesign .ask-product-workspace .ask-dashboard-shell{transform:none}
@@ -128,7 +161,7 @@ body.ask-redesign{--ask-ink:#edf2f8;--ask-deep:#0b1018;--ask-deeper:#090c12;--as
 }
 @media(prefers-reduced-motion:reduce){.ask-close-art>span{animation:none}.ask-close-art>span:nth-child(2){rotate:60deg}.ask-close-art>span:nth-child(3){rotate:120deg}.ask-scene-window,.ask-workspace .ask-dashboard-shell{transform:none!important;filter:none}.ask-scene-float,.ask-scene-channels>span,.ask-dashboard .db-reply{transition:none}.ask-home .ask-flow-device{transform:none}.ask-redesign .article-image img{transition:none}}
 .ask-home[data-motion=paused] .ask-close-art>span,.ask-close[data-in-view=false] .ask-close-art>span{animation-play-state:paused}
-.ask-motion-toggle{width:36px;height:36px;min-height:36px;padding:0;justify-content:center;right:12px;bottom:12px}.ask-motion-toggle>span{display:none}.ask-motion-toggle>svg{width:16px;height:16px}
+
 
 @media(max-width:700px){
  .ask-workspace .ask-dashboard,.ask-workspace .ask-dashboard[data-inspector=summary]{height:720px;max-height:none}.ask-workspace .db-inspector-content{display:block;padding:12px 16px;max-height:155px}.ask-workspace .db-inspector-content :is(.db-avatar-large,.db-contact-actions,.db-panel,.db-macros){display:none}.ask-workspace .db-inspector-content h3{font-size:13px;margin:0 0 9px}.ask-workspace .db-contact-details{font-size:11px;gap:7px}.ask-workspace .db-summary{max-height:200px}

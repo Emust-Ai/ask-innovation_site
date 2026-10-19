@@ -22,6 +22,8 @@ The site explains call handling, messaging, content preparation, channel selecti
 
 Channels shown publicly are calls, SMS, WhatsApp, Instagram, Telegram, and a web widget. Availability depends on configuration. Voice scope, recording, transcription, and handoff terms must be confirmed for a deployment. The interface preview uses illustrative conversations and sends no messages.
 
+On 2026-10-19 the product owner confirmed support for all tools supported by n8n. The landing-page integration search uses an official catalog snapshot, including community connectors, triggers, and core nodes. Connectivity depends on customer configuration and access. Keep the connector count distinct from the number of unique applications; update the catalog with `npm run sync:integrations`.
+
 ## Brand Commitments
 
 Keep the ASK Innovation name, existing brand mark, bilingual content, and functional contact and booking paths. The requested visual references are Aircall's product clarity and Lusion's immersive pacing. The user explicitly chose dark mode with neon colors for the public site, superseding the earlier light/mineral/petrol direction.

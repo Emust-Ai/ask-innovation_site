@@ -3,7 +3,7 @@ html:has(.ask-redesign) { background: #f3f3ec; scroll-behavior: smooth; }
 body.ask-redesign { --ask-ink:#102b28; --ask-deep:#0e302d; --ask-deeper:#09221f; --ask-paper:#f3f3ec; --ask-quiet:#dce8da; --ask-acid:#d9f36a; --ask-rule:#bbc8bc; background:var(--ask-paper); color:var(--ask-ink); font-family:var(--font-body); }
 .ask-redesign ::selection { background:var(--ask-acid); color:var(--ask-deeper); }
 .ask-redesign :focus-visible { outline:2px solid #2f7667; outline-offset:4px; }
-.ask-redesign :is(.signal-header,.signal-menu,.signal-footer,.ask-close,.ask-voice-visual) :focus-visible,.ask-redesign .ask-motion-toggle:focus-visible { outline-color:var(--ask-acid); }
+.ask-redesign :is(.signal-header,.signal-menu,.signal-footer,.ask-close,.ask-voice-visual) :focus-visible { outline-color:var(--ask-acid); }
 .ask-redesign a { text-underline-offset:4px; }
 .ask-redesign #main-content:not(:has(> .signal-experience)) { padding-top:0; }
 .ask-redesign .signal-header { position:absolute; inset:0 0 auto; height:72px; padding-inline:4vw; background:#0e302d; border-bottom:1px solid #e2eed538; color:#f8f9f1; }
