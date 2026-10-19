@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-19T12:18:58.790Z",
+  "title": "Design System: ASK Innovation",
+  "extensions": {
+    "colorMeta": {
+      "night-void": {
+        "role": "neutral",
+        "displayName": "Night void",
+        "tonalRamp": [
+          "oklch(15.00% 0.0139 263.86)",
+          "oklch(26.43% 0.0139 263.86)",
+          "oklch(37.86% 0.0139 263.86)",
+          "oklch(49.29% 0.0139 263.86)",
+          "oklch(60.71% 0.0139 263.86)",
+          "oklch(72.14% 0.0139 263.86)",
+          "oklch(83.57% 0.0139 263.86)",
+          "oklch(95.00% 0.0139 263.86)"
+        ]
+      },
+      "night-stage": {
+        "role": "neutral",
+        "displayName": "Night stage",
+        "tonalRamp": [
+          "oklch(15.00% 0.0186 259.66)",
+          "oklch(26.43% 0.0186 259.66)",
+          "oklch(37.86% 0.0186 259.66)",
+          "oklch(49.29% 0.0186 259.66)",
+          "oklch(60.71% 0.0186 259.66)",
+          "oklch(72.14% 0.0186 259.66)",
+          "oklch(83.57% 0.0186 259.66)",
+          "oklch(95.00% 0.0186 259.66)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0200 261.99)",
+          "oklch(26.43% 0.0200 261.99)",
+          "oklch(37.86% 0.0200 261.99)",
+          "oklch(49.29% 0.0200 261.99)",
+          "oklch(60.71% 0.0200 261.99)",
+          "oklch(72.14% 0.0200 261.99)",
+          "oklch(83.57% 0.0200 261.99)",
+          "oklch(95.00% 0.0200 261.99)"
+        ]
+      },
+      "quiet-surface": {
+        "role": "neutral",
+        "displayName": "Quiet surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0233 251.45)",
+          "oklch(26.43% 0.0233 251.45)",
+          "oklch(37.86% 0.0233 251.45)",
+          "oklch(49.29% 0.0233 251.45)",
+          "oklch(60.71% 0.0233 251.45)",
+          "oklch(72.14% 0.0233 251.45)",
+          "oklch(83.57% 0.0233 251.45)",
+          "oklch(95.00% 0.0233 251.45)"
+        ]
+      },
+      "reading-white": {
+        "role": "neutral",
+        "displayName": "Reading white",
+        "tonalRamp": [
+          "oklch(15.00% 0.0097 252.81)",
+          "oklch(26.43% 0.0097 252.81)",
+          "oklch(37.86% 0.0097 252.81)",
+          "oklch(49.29% 0.0097 252.81)",
+          "oklch(60.71% 0.0097 252.81)",
+          "oklch(72.14% 0.0097 252.81)",
+          "oklch(83.57% 0.0097 252.81)",
+          "oklch(95.00% 0.0097 252.81)"
+        ]
+      },
+      "muted-text": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0283 255.12)",
+          "oklch(26.43% 0.0283 255.12)",
+          "oklch(37.86% 0.0283 255.12)",
+          "oklch(49.29% 0.0283 255.12)",
+          "oklch(60.71% 0.0283 255.12)",
+          "oklch(72.14% 0.0283 255.12)",
+          "oklch(83.57% 0.0283 255.12)",
+          "oklch(95.00% 0.0283 255.12)"
+        ]
+      },
+      "slate-rule": {
+        "role": "neutral",
+        "displayName": "Slate rule",
+        "tonalRamp": [
+          "oklch(15.00% 0.0244 255.69)",
+          "oklch(26.43% 0.0244 255.69)",
+          "oklch(37.86% 0.0244 255.69)",
+          "oklch(49.29% 0.0244 255.69)",
+          "oklch(60.71% 0.0244 255.69)",
+          "oklch(72.14% 0.0244 255.69)",
+          "oklch(83.57% 0.0244 255.69)",
+          "oklch(95.00% 0.0244 255.69)"
+        ]
+      },
+      "neon-mint": {
+        "role": "primary",
+        "displayName": "Neon mint",
+        "tonalRamp": [
+          "oklch(15.00% 0.1346 163.58)",
+          "oklch(26.43% 0.1346 163.58)",
+          "oklch(37.86% 0.1346 163.58)",
+          "oklch(49.29% 0.1346 163.58)",
+          "oklch(60.71% 0.1346 163.58)",
+          "oklch(72.14% 0.1346 163.58)",
+          "oklch(83.57% 0.1346 163.58)",
+          "oklch(95.00% 0.1346 163.58)"
+        ]
+      },
+      "signal-cyan": {
+        "role": "secondary",
+        "displayName": "Signal cyan",
+        "tonalRamp": [
+          "oklch(15.00% 0.0888 229.10)",
+          "oklch(26.43% 0.0888 229.10)",
+          "oklch(37.86% 0.0888 229.10)",
+          "oklch(49.29% 0.0888 229.10)",
+          "oklch(60.71% 0.0888 229.10)",
+          "oklch(72.14% 0.0888 229.10)",
+          "oklch(83.57% 0.0888 229.10)",
+          "oklch(95.00% 0.0888 229.10)"
+        ]
+      },
+      "human-violet": {
+        "role": "secondary",
+        "displayName": "Human violet",
+        "tonalRamp": [
+          "oklch(15.00% 0.1353 300.42)",
+          "oklch(26.43% 0.1353 300.42)",
+          "oklch(37.86% 0.1353 300.42)",
+          "oklch(49.29% 0.1353 300.42)",
+          "oklch(60.71% 0.1353 300.42)",
+          "oklch(72.14% 0.1353 300.42)",
+          "oklch(83.57% 0.1353 300.42)",
+          "oklch(95.00% 0.1353 300.42)"
+        ]
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0325 167.36)",
+          "oklch(26.43% 0.0325 167.36)",
+          "oklch(37.86% 0.0325 167.36)",
+          "oklch(49.29% 0.0325 167.36)",
+          "oklch(60.71% 0.0325 167.36)",
+          "oklch(72.14% 0.0325 167.36)",
+          "oklch(83.57% 0.0325 167.36)",
+          "oklch(95.00% 0.0325 167.36)"
+        ]
+      },
+      "mint-hover": {
+        "role": "primary",
+        "displayName": "Mint hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.0813 164.45)",
+          "oklch(26.43% 0.0813 164.45)",
+          "oklch(37.86% 0.0813 164.45)",
+          "oklch(49.29% 0.0813 164.45)",
+          "oklch(60.71% 0.0813 164.45)",
+          "oklch(72.14% 0.0813 164.45)",
+          "oklch(83.57% 0.0813 164.45)",
+          "oklch(95.00% 0.0813 164.45)"
+        ]
+      },
+      "field-surface": {
+        "role": "neutral",
+        "displayName": "Field surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0235 254.35)",
+          "oklch(26.43% 0.0235 254.35)",
+          "oklch(37.86% 0.0235 254.35)",
+          "oklch(49.29% 0.0235 254.35)",
+          "oklch(60.71% 0.0235 254.35)",
+          "oklch(72.14% 0.0235 254.35)",
+          "oklch(83.57% 0.0235 254.35)",
+          "oklch(95.00% 0.0235 254.35)"
+        ]
+      },
+      "field-text": {
+        "role": "neutral",
+        "displayName": "Field text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0125 255.51)",
+          "oklch(26.43% 0.0125 255.51)",
+          "oklch(37.86% 0.0125 255.51)",
+          "oklch(49.29% 0.0125 255.51)",
+          "oklch(60.71% 0.0125 255.51)",
+          "oklch(72.14% 0.0125 255.51)",
+          "oklch(83.57% 0.0125 255.51)",
+          "oklch(95.00% 0.0125 255.51)"
+        ]
+      },
+      "field-rule": {
+        "role": "neutral",
+        "displayName": "Field rule",
+        "tonalRamp": [
+          "oklch(15.00% 0.0442 259.68)",
+          "oklch(26.43% 0.0442 259.68)",
+          "oklch(37.86% 0.0442 259.68)",
+          "oklch(49.29% 0.0442 259.68)",
+          "oklch(60.71% 0.0442 259.68)",
+          "oklch(72.14% 0.0442 259.68)",
+          "oklch(83.57% 0.0442 259.68)",
+          "oklch(95.00% 0.0442 259.68)"
+        ]
+      },
+      "dashboard-surface": {
+        "role": "neutral",
+        "displayName": "Dashboard surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0175 264.03)",
+          "oklch(26.43% 0.0175 264.03)",
+          "oklch(37.86% 0.0175 264.03)",
+          "oklch(49.29% 0.0175 264.03)",
+          "oklch(60.71% 0.0175 264.03)",
+          "oklch(72.14% 0.0175 264.03)",
+          "oklch(83.57% 0.0175 264.03)",
+          "oklch(95.00% 0.0175 264.03)"
+        ]
+      },
+      "dashboard-muted": {
+        "role": "neutral",
+        "displayName": "Dashboard muted",
+        "tonalRamp": [
+          "oklch(15.00% 0.0283 262.31)",
+          "oklch(26.43% 0.0283 262.31)",
+          "oklch(37.86% 0.0283 262.31)",
+          "oklch(49.29% 0.0283 262.31)",
+          "oklch(60.71% 0.0283 262.31)",
+          "oklch(72.14% 0.0283 262.31)",
+          "oklch(83.57% 0.0283 262.31)",
+          "oklch(95.00% 0.0283 262.31)"
+        ]
+      },
+      "dashboard-rule": {
+        "role": "neutral",
+        "displayName": "Dashboard rule",
+        "tonalRamp": [
+          "oklch(15.00% 0.0232 264.15)",
+          "oklch(26.43% 0.0232 264.15)",
+          "oklch(37.86% 0.0232 264.15)",
+          "oklch(49.29% 0.0232 264.15)",
+          "oklch(60.71% 0.0232 264.15)",
+          "oklch(72.14% 0.0232 264.15)",
+          "oklch(83.57% 0.0232 264.15)",
+          "oklch(95.00% 0.0232 264.15)"
+        ]
+      },
+      "dashboard-blue": {
+        "role": "secondary",
+        "displayName": "Dashboard blue",
+        "tonalRamp": [
+          "oklch(15.00% 0.1231 253.67)",
+          "oklch(26.43% 0.1231 253.67)",
+          "oklch(37.86% 0.1231 253.67)",
+          "oklch(49.29% 0.1231 253.67)",
+          "oklch(60.71% 0.1231 253.67)",
+          "oklch(72.14% 0.1231 253.67)",
+          "oklch(83.57% 0.1231 253.67)",
+          "oklch(95.00% 0.1231 253.67)"
+        ]
+      },
+      "outgoing-message": {
+        "role": "secondary",
+        "displayName": "Outgoing message",
+        "tonalRamp": [
+          "oklch(15.00% 0.0649 248.78)",
+          "oklch(26.43% 0.0649 248.78)",
+          "oklch(37.86% 0.0649 248.78)",
+          "oklch(49.29% 0.0649 248.78)",
+          "oklch(60.71% 0.0649 248.78)",
+          "oklch(72.14% 0.0649 248.78)",
+          "oklch(83.57% 0.0649 248.78)",
+          "oklch(95.00% 0.0649 248.78)"
+        ]
+      },
+      "incoming-message": {
+        "role": "neutral",
+        "displayName": "Incoming message",
+        "tonalRamp": [
+          "oklch(15.00% 0.0222 274.00)",
+          "oklch(26.43% 0.0222 274.00)",
+          "oklch(37.86% 0.0222 274.00)",
+          "oklch(49.29% 0.0222 274.00)",
+          "oklch(60.71% 0.0222 274.00)",
+          "oklch(72.14% 0.0222 274.00)",
+          "oklch(83.57% 0.0222 274.00)",
+          "oklch(95.00% 0.0222 274.00)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline with responsive composition variants."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section headings; workspace and voice use contextual scales."
+      },
+      "title": {
+        "displayName": "Article title",
+        "purpose": "Image-first journal titles."
+      },
+      "body": {
+        "displayName": "Reading copy",
+        "purpose": "Explanatory copy, separate from miniature product UI."
+      },
+      "label": {
+        "displayName": "Action label",
+        "purpose": "Primary actions and text links."
+      },
+      "dashboard-body": {
+        "displayName": "Proportional interface",
+        "purpose": "Container-relative product type with em geometry; 12px in interactive mobile layout."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hero-window",
+        "value": "0 30px 80px #0009",
+        "purpose": "Persistent product surface."
+      },
+      {
+        "name": "foreground-message",
+        "value": "0 25px 70px #0009",
+        "purpose": "Incoming, AI, and handoff layers."
+      },
+      {
+        "name": "journey-device",
+        "value": "0 30px 65px #05030955",
+        "purpose": "Purple journey device."
+      },
+      {
+        "name": "channel-chip",
+        "value": "0 12px 28px #0004",
+        "purpose": "Orbiting channel labels."
+      },
+      {
+        "name": "motion-control",
+        "value": "0 5px 20px #0005",
+        "purpose": "Global pause/resume button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "focal-ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Product and foreground transforms."
+      },
+      {
+        "name": "control-ease",
+        "value": "cubic-bezier(.18,1,.34,1)",
+        "purpose": "Button lift and arrow motion."
+      },
+      {
+        "name": "hero-state-dwell",
+        "value": "5200ms",
+        "purpose": "Each automatic hero state."
+      },
+      {
+        "name": "focal-duration",
+        "value": "700–1000ms",
+        "purpose": "Principal scene transitions."
+      },
+      {
+        "name": "channel-stagger",
+        "value": "45ms",
+        "purpose": "Hero channel arrivals."
+      },
+      {
+        "name": "departing-message-blur",
+        "value": "3px",
+        "purpose": "Bounded departing question blur."
+      },
+      {
+        "name": "channel-loop",
+        "value": "34s",
+        "purpose": "Continuous configured-channel band."
+      },
+      {
+        "name": "voice-wave",
+        "value": "1.9s",
+        "purpose": "Alternating waveform."
+      },
+      {
+        "name": "voice-rings",
+        "value": "8s",
+        "purpose": "Breathing voice rings."
+      },
+      {
+        "name": "closing-orbits",
+        "value": "18s / 22s / 25s",
+        "purpose": "Three closing elliptical paths."
+      },
+      {
+        "name": "article-hover",
+        "value": ".8s; scale(1.045)",
+        "purpose": "Article image hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-detail",
+        "value": "700px"
+      },
+      {
+        "name": "stacked-header-hero",
+        "value": "900px"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1050px"
+      },
+      {
+        "name": "wide-stage",
+        "value": "1500px"
+      },
+      {
+        "name": "desktop-pin-min-height",
+        "value": "650px"
+      },
+      {
+        "name": "mobile-pin-min-height",
+        "value": "750px"
+      },
+      {
+        "name": "short-desktop-max-height",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main next step, filled with mint.",
+      "html": "<button class=\"ds-button ds-primary\">Explorer le produit<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:0 22px;border:0;border-radius:6px;font:700 13px var(--font-body,\"DM Sans\",Arial,sans-serif);cursor:pointer;transition:background .3s,color .3s,transform .45s cubic-bezier(.18,1,.34,1)}.ds-button:hover{transform:translateY(-3px)}.ds-button:focus-visible{outline:2px solid var(--ask-acid,#84ffca);outline-offset:4px;}.ds-button svg{transition:transform .4s cubic-bezier(.18,1,.34,1)}.ds-button:hover svg{transform:translate(3px,-3px)}.ds-primary{background:var(--ask-acid,#84ffca);color:#0b2119}.ds-primary:hover{background:#baffdf}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Companion action on a dark field.",
+      "html": "<button class=\"ds-button ds-outline\">Réserver une démo<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:0 22px;border:0;border-radius:6px;font:700 13px var(--font-body,\"DM Sans\",Arial,sans-serif);cursor:pointer;transition:background .3s,color .3s,transform .45s cubic-bezier(.18,1,.34,1)}.ds-button:hover{transform:translateY(-3px)}.ds-button:focus-visible{outline:2px solid var(--ask-acid,#84ffca);outline-offset:4px;}.ds-button svg{transition:transform .4s cubic-bezier(.18,1,.34,1)}.ds-button:hover svg{transform:translate(3px,-3px)}.ds-outline{background:transparent;border:1px solid #5f6c7e;color:#ecf1f8}.ds-outline:hover{background:#ffffff1c}"
+    },
+    {
+      "name": "Direct navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Visible destinations with active mint state; mobile uses a second header row.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigation principale\"><a href=\"#product\" aria-current=\"page\">Produit</a><a href=\"#sectors\">Métiers</a><a href=\"#about\">À propos</a><a href=\"#plans\">Offres</a><a href=\"#journal\">Journal</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px);min-height:72px;padding:0 4vw;background:var(--ask-deep,#0b1018);font:400 13px var(--font-body,\"DM Sans\",Arial,sans-serif);overflow-x:auto}.ds-nav a{display:flex;align-items:center;min-height:42px;white-space:nowrap;color:#b8c5d6;text-decoration:none;border-bottom:1px solid transparent}.ds-nav a:hover,.ds-nav a[aria-current=page]{color:var(--ask-acid,#84ffca);border-color:var(--ask-acid,#84ffca)}.ds-nav a:focus-visible{outline:2px solid var(--ask-acid,#84ffca);outline-offset:4px;}"
+    },
+    {
+      "name": "Dashboard search",
+      "kind": "input",
+      "description": "Compact proportional search field with an accessible label.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg><input type=\"search\" aria-label=\"Rechercher une conversation de démonstration\" placeholder=\"Rechercher…\" /></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:.6em;margin:.2em .65em 1em;padding:.55em .6em;border:1px solid var(--db-line,#2a303c);border-radius:.6em;background:#11151d;color:var(--db-muted,#a3adbf);font:400 14px/1.45 var(--font-body,\"DM Sans\",Arial,sans-serif)}.ds-search input{width:100%;min-width:0;border:0;background:none;color:#e9edf5;font:inherit;padding:0}.ds-search input::placeholder{color:var(--db-muted,#a3adbf)}.ds-search input:focus-visible{outline:2px solid var(--ask-acid,#84ffca);outline-offset:-2px}"
+    },
+    {
+      "name": "Channel chip",
+      "kind": "chip",
+      "refersTo": "channel-chip",
+      "description": "A channel orbiting the hero dashboard; it is a label, not a button.",
+      "html": "<span class=\"ds-channel\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z\"/></svg>WhatsApp</span>",
+      "css": ".ds-channel{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;background:#1b2533;color:#dce8f6;border:1px solid #354458;border-radius:6px;box-shadow:0 12px 28px #0004;font:500 10px var(--font-body,\"DM Sans\",Arial,sans-serif)}.ds-channel svg{color:var(--ask-acid,#84ffca)}"
+    },
+    {
+      "name": "Article card",
+      "kind": "card",
+      "refersTo": "article-card",
+      "description": "Image, metadata, then title; preview inlines the shipped conversations.svg artwork.",
+      "html": "<a class=\"ds-article\" href=\"#article\"><div class=\"ds-article-image\"><svg class=\"ds-art\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 650\"><rect width=\"900\" height=\"650\" fill=\"#112928\"/><g fill=\"none\" stroke=\"#83fbc7\" stroke-width=\"3\"><rect x=\"130\" y=\"138\" width=\"420\" height=\"230\" rx=\"65\"/><path d=\"M235 368v68l75-68\"/><rect x=\"402\" y=\"288\" width=\"360\" height=\"198\" rx=\"55\"/><path d=\"M645 486v57l-68-57\"/></g><g fill=\"#83fbc7\"><circle cx=\"255\" cy=\"248\" r=\"12\"/><circle cx=\"340\" cy=\"248\" r=\"12\"/><circle cx=\"425\" cy=\"248\" r=\"12\"/></g><path d=\"M478 377h200M478 412h135\" stroke=\"#b9a1f9\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg><span class=\"ds-article-arrow\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></div><p class=\"ds-article-meta\">Journal</p><h3>Le contexte au cœur de la conversation.</h3></a>",
+      "css": ".ds-article{display:block;max-width:420px;color:var(--ask-ink,#edf2f8);text-decoration:none;background:transparent;font-family:var(--font-body,\"DM Sans\",Arial,sans-serif)}.ds-article-image{position:relative;aspect-ratio:1.38;overflow:hidden;border-radius:12px;background:#182331}.ds-art{display:block;width:100%;height:100%;transition:transform .8s cubic-bezier(.16,1,.3,1)}.ds-article:hover .ds-art{transform:scale(1.045)}.ds-article-arrow{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;width:40px;height:40px;background:#edf2f8;color:#111923;border-radius:50%}.ds-article-meta{margin:18px 0 12px;color:#aebbd0;font-size:10px}.ds-article h3{margin:0;font:500 clamp(21px,1.9vw,29px)/1.25 var(--font-display,\"Space Grotesk\",Arial,sans-serif);letter-spacing:-.025em}.ds-article:focus-visible{outline:2px solid var(--ask-acid,#84ffca);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-art{transition:none}}"
+    },
+    {
+      "name": "Outgoing dashboard message",
+      "kind": "custom",
+      "refersTo": "dashboard-message",
+      "description": "Proportional blue response bubble; illustrated text is fictional.",
+      "html": "<div class=\"ds-message\"><p>Parfait, ravi que ce soit déverrouillé. Vous pouvez retirer le câble doucement.</p><small>Démonstration · 14:10<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"m18 6-7 7-3-3M22 10l-7 7-3-3M2 12l5 5 3-3\"/></svg></small></div>",
+      "css": ".ds-message{max-width:95%;padding:1em 1.2em;border-radius:1em;background:#1d3d5b;color:#e6f2ff;font:400 14px/1.45 var(--font-body,\"DM Sans\",Arial,sans-serif)}.ds-message p{margin:0 0 .6em;line-height:1.6}.ds-message small{display:flex;align-items:center;justify-content:end;gap:.5em;font-size:.83em;color:#a6bdd7}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The living conversation",
+    "overview": "The living conversation now unfolds on near-black, slate, and violet-tinted fields. Mint, cyan, and violet give the product states a clear visual identity. Broad display type, actual interface structure, and generous space make an immersive page readable. This records the user-approved dark/neon revision; the earlier mineral/petrol palette is superseded.\n\nMotion is a primary part of the experience. A persistent dashboard, incoming question, AI response, and human handoff move through distinct states. Product clarity follows the Aircall reference; spatial depth and fluid pacing follow the Lusion reference. The shared public French and English routes carry the same type, palette, controls, direct navigation, and compact footer. Home-page choreography and section sequence are documented in .impeccable/surface-home.md.",
+    "keyCharacteristics": [
+      "Dark fields with mint, cyan, and violet state accents.",
+      "Real component-based product UI with clearly fictional demonstration data.",
+      "Full-screen narrative pacing, strong display type, and image-first articles.",
+      "Manual exploration, visible focus, pause controls, and reduced-motion alternatives."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Use neon to identify a next action, selected state, or conversation role. Keep long reading copy on the light neutral text scale.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Rule",
+        "body": "Keep product explanation and visible controls readable outside the miniature hero dashboard. The dashboard has its own proportional interface scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Product Depth Rule",
+        "body": "Use perspective and diffuse shadow on product surfaces and foreground conversation layers; ordinary text and article containers stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Motion Choice Rule",
+        "body": "Pause automatic motion when the document is hidden, the scene is offscreen, or the visitor pauses it. Reduced motion removes loops and pinning while preserving deliberate manual exploration.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do use the current dark surfaces with mint, cyan, and violet emphasis.",
+      "Do show concrete questions, responses, and human handoff with explicit sample-data labels.",
+      "Do keep direct navigation, keyboard focus, both inspector tabs, and the local composer usable across layouts.",
+      "Do preserve approved logos, image provenance, and configuration qualifications.",
+      "Do provide pause and reduced-motion behavior whenever extending animation."
+    ],
+    "donts": [
+      "Don’t invent results, customer quotes, integrations, or pricing claims.",
+      "Don’t shrink the interactive mobile dashboard to the miniature hero scale.",
+      "Don’t replace image-first journal cards with text-only rows or bring back the oversized footer wordmark.",
+      "Don’t hide primary navigation behind a Menu control.",
+      "Don’t trap the wheel, require autoplay for comprehension, or promote inherited glyph icons and unrelated legacy accents into the system."
+    ]
+  }
+}

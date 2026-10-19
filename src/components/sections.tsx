@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { articleCover } from '@/lib/article-cover'
 import type { BlogPost } from '@/lib/cms'
 import { localizedPath, ui, type Locale } from '@/lib/i18n'
 
@@ -12,8 +13,8 @@ export function PageHero({ eyebrow, title, description, index }: { eyebrow: stri
 }
 
 export function ArticleCard({ post, locale, headingLevel = 'h3' }: { post: BlogPost; locale: Locale; headingLevel?: 'h2' | 'h3' }) {
-  const cover = typeof post.cover === 'object' && post.cover !== null ? post.cover : null
+  const cover = articleCover(post)
   const date = post.publishedAt || post.createdAt
   const Heading = headingLevel
-  return <Link href={localizedPath(locale, `blog/${encodeURIComponent(post.slug)}`)} className="article-card"><div className="article-image">{cover?.url && cover.rightsConfirmed && cover.alt ? <img src={cover.url} alt={cover.alt} /> : <div className="article-art" aria-hidden="true"><span>✳</span><span>ASK / BLOG</span></div>}<span className="article-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span></div><div className="article-meta"><span>{post.category || (locale === 'fr' ? 'IDÉES' : 'INSIGHTS')}</span><span>{date ? new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)) : ''}</span></div><Heading>{post.title}</Heading><p>{post.excerpt}</p><span className="article-read">{ui[locale].read} <ArrowUpRight size={16} /></span></Link>
+  return <Link href={localizedPath(locale, `blog/${encodeURIComponent(post.slug)}`)} className="article-card"><div className="article-image"><img src={cover.src} alt={cover.alt} width={900} height={650} loading="lazy" /><span className="article-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span></div><div className="article-meta"><span>{post.category || (locale === 'fr' ? 'IDÉES' : 'INSIGHTS')}</span><span>{date ? new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)) : ''}</span></div><Heading>{post.title}</Heading><p>{post.excerpt}</p><span className="article-read">{ui[locale].read} <ArrowUpRight size={16} /></span></Link>
 }

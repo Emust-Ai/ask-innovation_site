@@ -20,7 +20,7 @@ import { specialtyExplorerEnabled } from '@/lib/features'
 import { aiDemoPhone, demoUrl, featuresPath, industryPath, languageAlternates, localizedPath, locales, ui, type Locale } from '@/lib/i18n'
 
 type Props = { params: Promise<{ lang: Locale; slug: string[] }> }
-const routes: Record<string, PageKey> = { 'a-propos': 'about', tarifs: 'pricing', equipe: 'team', contact: 'contact', blog: 'blog' }
+const routes: Record<string, PageKey> = { 'a-propos': 'about', tarifs: 'pricing', contact: 'contact', blog: 'blog' }
 const decodedSlug = (value: string) => { try { return decodeURIComponent(value) } catch { return value } }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -115,7 +115,7 @@ export default async function InnerPage({ params }: Props) {
     <PageHero {...copy} index={fr ? 'ASK / À PROPOS' : 'ASK / ABOUT'} />
     <section className="section wrap about-grid">
       <div><span className="section-kicker"><span>{fr ? '01 / NOTRE APPROCHE' : '01 / OUR APPROACH'}</span><span className="kicker-rule" /></span><h2>{fr ? <>Partir de vos usages. <em>Pas d’une promesse.</em></> : <>Start with your workflow. <em>Not a promise.</em></>}</h2></div>
-      <div className="about-body"><p>{fr ? 'Les questions qui reviennent, les informations disponibles, les moments où une personne doit intervenir : ces éléments définissent le périmètre d’un assistant utile. Automatiser n’est pas une fin en soi.' : 'Recurring questions, available information, and the moments that call for a person: these define the scope of a useful assistant. Automation is not a goal in itself.'}</p><p>{fr ? 'Notre approche consiste à préciser avec vous les contenus, les canaux et les modalités de suivi avant la mise en place. Le projet doit correspondre à votre fonctionnement, plutôt que vous imposer un scénario générique.' : 'Our approach is to agree on content, channels, and follow-up before setup. The project should fit the way you work, rather than impose a generic script.'}</p><Link href={localizedPath(lang, 'equipe')} className="text-link">{fr ? 'Rencontrer l’équipe' : 'Meet the team'} <ArrowUpRight size={18} /></Link></div>
+      <div className="about-body"><p>{fr ? 'Les questions qui reviennent, les informations disponibles, les moments où une personne doit intervenir : ces éléments définissent le périmètre d’un assistant utile. Automatiser n’est pas une fin en soi.' : 'Recurring questions, available information, and the moments that call for a person: these define the scope of a useful assistant. Automation is not a goal in itself.'}</p><p>{fr ? 'Notre approche consiste à préciser avec vous les contenus, les canaux et les modalités de suivi avant la mise en place. Le projet doit correspondre à votre fonctionnement, plutôt que vous imposer un scénario générique.' : 'Our approach is to agree on content, channels, and follow-up before setup. The project should fit the way you work, rather than impose a generic script.'}</p></div>
     </section>
     <section className="section about-values"><div className="wrap"><SectionHeading number={fr ? '02 / NOS CONVICTIONS' : '02 / OUR PRINCIPLES'} eyebrow={fr ? 'Ce qui guide nos choix' : 'What guides our decisions'} title={fr ? 'Trois principes pour avancer.' : 'Three principles to work by.'} /><div className="values-grid">
       <div><span>✳</span><h3>{fr ? 'Un besoin précis.' : 'A specific need.'}</h3><p>{fr ? 'Commencer par une demande concrète, avec une réponse que votre entreprise peut vérifier.' : 'Start with a concrete request and an answer your business can verify.'}</p></div>
@@ -138,16 +138,6 @@ export default async function InnerPage({ params }: Props) {
       ['Can I pay on this website?', 'No. “Get started” opens a contact request. A quote and applicable terms, including the tax-inclusive total for consumers, will be provided before any contract.'],
     ]
     return <><PageHero {...copy} index={fr ? 'ASK / TARIFS' : 'ASK / PRICING'} /><PricingPlans locale={lang} /><section className="section wrap faq-section"><SectionHeading number="02 / FAQ" eyebrow={fr ? 'Quelques réponses pour commencer' : 'A few answers to get started'} title={fr ? 'Vous vous posez la question ?' : 'Wondering about something?'} /><div className="faq-list">{(faqs.length ? faqs.map((f) => [f.question, f.answer]) : defaultFaqs).map(([q, a], i) => <details key={i}><summary><span>0{i + 1}</span>{q}<span className="faq-plus">+</span></summary><p>{a}</p></details>)}</div></section><CtaBlock locale={lang} /></>
-  }
-
-  if (key === 'team') {
-    const members = await getCollection<{ id: string | number; name: string; role: string; photo?: { url?: string; alt?: string; rightsConfirmed?: boolean }; linkedin?: string }>('team', lang)
-    const people = members.length ? members : [
-      { id: 1, name: 'Eva Marchal', role: 'Chief Operating Officer', linkedin: 'https://www.linkedin.com/in/eva-marchal2000/' },
-      { id: 2, name: 'Clément Samson', role: 'Chief Technology Officer', linkedin: 'https://www.linkedin.com/in/cl%C3%A9ment-samson2001/' },
-      { id: 3, name: 'Nathalie Roche', role: 'Chief Commercial Officer', linkedin: 'https://www.linkedin.com/in/nathalie-roche-412687372/' },
-    ]
-    return <><PageHero {...copy} index={fr ? 'ASK / ÉQUIPE' : 'ASK / PEOPLE'} /><section className="section wrap team-section"><SectionHeading number={fr ? '01 / L’ÉQUIPE' : '01 / THE TEAM'} eyebrow={fr ? 'Rencontrez celles et ceux qui créent Ask' : 'Meet the people building Ask'} title={fr ? 'Des visages derrière les idées.' : 'The people behind the ideas.'} /><div className="team-grid">{people.map((person, i) => <div className="team-card" key={person.id}><div className={`team-portrait team-portrait-${i % 3}`}>{person.photo?.url && person.photo.rightsConfirmed && person.photo.alt ? <img src={person.photo.url} alt={person.photo.alt} /> : <span>{person.name.split(' ').map((n) => n[0]).join('')}</span>}<span className="team-portrait-mark" aria-hidden="true">✳</span></div><div className="team-card-bottom"><div><h3>{person.name}</h3><p>{person.role}</p></div>{person.linkedin && <a href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} LinkedIn`}><ArrowUpRight size={21} /></a>}</div></div>)}</div></section><CtaBlock locale={lang} /></>
   }
 
   if (key === 'contact') return <><PageHero {...copy} index="ASK / CONTACT" /><section className="section wrap contact-grid">

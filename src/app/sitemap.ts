@@ -4,7 +4,7 @@ import { featuresPath, industryPath, locales } from '@/lib/i18n'
 import { industries } from '@/lib/industries'
 import { legalIncomplete } from '@/lib/legal'
 
-const paths = ['', 'a-propos', 'tarifs', 'equipe', 'blog', 'contact']
+const paths = ['', 'a-propos', 'tarifs', 'blog', 'contact']
 const legalPaths = ['legal/notice', 'legal/privacy', 'legal/terms', 'legal/cookies', 'legal/refunds']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

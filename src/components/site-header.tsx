@@ -59,7 +59,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     {open && <nav className="mobile-nav" aria-label="Mobile navigation">
       <button onClick={() => setSolutions(!solutions)}>{t.nav.services}<ChevronDown size={18} /></button>
       {solutions && <div className="mobile-subnav"><Link onClick={() => setOpen(false)} href={industryPath(locale)}>{locale === 'fr' ? 'Tous les métiers' : 'All sectors'}</Link><Link onClick={() => setOpen(false)} href={industryPath(locale, 'healthcare')}>{locale === 'fr' ? 'Santé' : 'Healthcare'}</Link><Link onClick={() => setOpen(false)} href={industryPath(locale, 'ecommerce')}>E-commerce</Link><Link onClick={() => setOpen(false)} href={industryPath(locale, 'real-estate')}>{locale === 'fr' ? 'Immobilier' : 'Real Estate'}</Link></div>}
-      {[...nav, { label: t.nav.team, href: localizedPath(locale, 'equipe') }, { label: t.nav.contact, href: localizedPath(locale, 'contact') }].map((item) => <Link onClick={() => setOpen(false)} href={item.href} key={item.href}>{item.label}<ArrowUpRight size={18} /></Link>)}
+      {[...nav, { label: t.nav.contact, href: localizedPath(locale, 'contact') }].map((item) => <Link onClick={() => setOpen(false)} href={item.href} key={item.href}>{item.label}<ArrowUpRight size={18} /></Link>)}
       <div className="mobile-languages">{locales.map((code) => <Link onClick={() => setOpen(false)} href={switchTo(code)} key={code}>{languages[code].label}</Link>)}</div>
     </nav>}
   </header>

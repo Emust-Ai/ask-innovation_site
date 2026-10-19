@@ -7,8 +7,12 @@ import { ExperienceFooter } from '@/components/experience-footer'
 import { ScrollMotion } from '@/components/scroll-motion'
 import { isLocale, languages, type Locale } from '@/lib/i18n'
 import '../styles.css'
-import '../future-theme.css'
 import '../experience.css'
+import '../redesign.css'
+import '../redesign-motion.css'
+import '../dashboard.css'
+import '../redesign-night.css'
+import '../redesign-showcases.css'
 
 const bodyFont = localFont({
   src: '../../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
@@ -35,5 +39,5 @@ export default async function FrontendLayout({ children, params }: Props) {
   const locale = lang as Locale
   // Browser extensions inject data-extension-* attributes into this root before hydration.
   // Accept root attribute differences; descendant hydration checks remain enabled.
-  return <html suppressHydrationWarning lang={languages[locale].htmlLang} dir={languages[locale].direction} data-theme="dark" className={`${bodyFont.variable} ${displayFont.variable}`}><body className="future-theme signal-site"><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ExperienceHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><ExperienceFooter locale={locale} /><ScrollMotion /></body></html>
+  return <html suppressHydrationWarning lang={languages[locale].htmlLang} dir={languages[locale].direction} data-theme="dark" className={`${bodyFont.variable} ${displayFont.variable}`}><body className="ask-redesign"><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ExperienceHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><ExperienceFooter locale={locale} /><ScrollMotion /></body></html>
 }

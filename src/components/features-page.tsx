@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, AudioLines, BookOpenText, Camera, Headset, LayoutDashboard, MessageCircle, MessageSquareText, Monitor, PhoneCall, Send, SlidersHorizontal, UsersRound } from 'lucide-react'
 import { PageHero, SectionHeading } from './sections'
-import { InboxDemo } from './inbox-demo'
+import { AskDashboard } from './ask-dashboard'
 import { AiCallNotice } from './ai-call-notice'
 import { featureGroups, featurePageCopy } from '@/lib/features-content'
 import { aiDemoPhone, demoUrl, localizedPath, type Locale } from '@/lib/i18n'
@@ -33,7 +33,7 @@ export function FeaturesPage({ locale }: { locale: Locale }) {
 
     <section className="section features-preview wrap" id="apercu">
       <SectionHeading number={fr ? 'APERÇU / SIMULATION' : 'PREVIEW / SIMULATION'} eyebrow={fr ? 'Essayez les conversations' : 'Explore the conversations'} title={fr ? 'Un exemple, plusieurs canaux.' : 'One example across channels.'} description={fr ? 'Choisissez un canal ou une conversation pour voir le parcours. Il s’agit d’une simulation locale, pas d’une interface produit en direct.' : 'Choose a channel or conversation to explore the workflow. This is a local simulation, not a live product interface.'} />
-      <InboxDemo locale={locale} />
+      <div className="ask-workspace ask-product-workspace"><AskDashboard locale={locale} /></div>
     </section>
 
     {featureGroups.map((group, index) => <section className={`section features-group${index % 2 ? ' features-group-tinted' : ''}`} id={group.id} key={group.id}><div className="wrap">

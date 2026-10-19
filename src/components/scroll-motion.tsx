@@ -30,7 +30,7 @@ export function ScrollMotion() {
     if (!main || !('IntersectionObserver' in window)) return
     // The experience has its own reveal observers. Avoid rescanning it on every
     // matrix headline update and dashboard stage change.
-    if (main.querySelector('[data-signal-experience]')) return
+    if (main.querySelector('[data-signal-experience], .ask-home')) return
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return
@@ -75,7 +75,9 @@ export function ScrollMotion() {
       })
     }
     const prepare = () => {
-      const candidates = [...main.querySelectorAll<HTMLElement>(revealSelector)].filter((element) => !tracked.has(element))
+      // A streamed route can arrive after the layout effect. Keep the new home
+      // excluded here as well as at setup, so its controls never inherit reveals.
+      const candidates = [...main.querySelectorAll<HTMLElement>(revealSelector)].filter((element) => !tracked.has(element) && !element.closest('.ask-home'))
       const measured = candidates.map((element) => ({
         element,
         top: element.getBoundingClientRect().top,

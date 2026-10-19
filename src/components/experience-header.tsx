@@ -2,43 +2,60 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Minus, Plus, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { ArrowUpRight, Check, ChevronDown, HeartPulse, House, LayoutDashboard, MessagesSquare, ShoppingBag, UsersRound } from 'lucide-react'
 import { demoUrl, featuresPath, industryPath, localizedPath, type Locale } from '@/lib/i18n'
 import { AskMark } from './ask-mark'
 
 export function ExperienceHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname()
-  const [open, setOpen] = useState(false)
-  const menuRef = useRef<HTMLDialogElement>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+  const id = useId()
+  const [open, setOpen] = useState<'product' | 'sectors' | 'language' | null>(null)
   const fr = locale === 'fr'
   const nextLocale = fr ? 'en' : 'fr'
   const sectorBase = industryPath(locale)
   const otherPath = pathname === featuresPath(locale) ? featuresPath(nextLocale) : pathname === sectorBase || pathname.startsWith(`${sectorBase}/`) ? industryPath(nextLocale, pathname.slice(sectorBase.length).replace(/^\//, '')) : pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${nextLocale}`)
   const links = [
-    { label: fr ? 'L’expérience' : 'The experience', href: `/${locale}` },
-    { label: fr ? 'Le produit' : 'The product', href: featuresPath(locale) },
-    { label: fr ? 'Vos métiers' : 'Your world', href: industryPath(locale) },
-    { label: fr ? 'À propos' : 'About ASK', href: localizedPath(locale, 'a-propos') },
-    { label: fr ? 'Les offres' : 'Plans', href: localizedPath(locale, 'tarifs') },
-    { label: fr ? 'Le journal' : 'Journal', href: localizedPath(locale, 'blog') },
+    { label: fr ? 'À propos' : 'About', href: localizedPath(locale, 'a-propos') },
+    { label: fr ? 'Offres' : 'Plans', href: localizedPath(locale, 'tarifs') },
+    { label: 'Journal', href: localizedPath(locale, 'blog') },
+  ]
+  const groups = [
+    { key: 'product' as const, label: fr ? 'Produit' : 'Product', all: featuresPath(locale), items: [
+      { label: fr ? 'Tous vos canaux' : 'Your channels', href: `${featuresPath(locale)}#channels`, icon: MessagesSquare },
+      { label: fr ? 'IA & relais humain' : 'AI & human handoff', href: `${featuresPath(locale)}#assistance`, icon: UsersRound },
+      { label: fr ? 'Tableau de bord' : 'Dashboard', href: `${featuresPath(locale)}#workspace`, icon: LayoutDashboard },
+    ] },
+    { key: 'sectors' as const, label: fr ? 'Métiers' : 'Sectors', all: sectorBase, items: [
+      { label: fr ? 'Santé' : 'Healthcare', href: industryPath(locale, 'healthcare'), icon: HeartPulse },
+      { label: 'E-commerce', href: industryPath(locale, 'ecommerce'), icon: ShoppingBag },
+      { label: fr ? 'Immobilier' : 'Real estate', href: industryPath(locale, 'real-estate'), icon: House },
+    ] },
   ]
 
-  useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
-    const dialog = menuRef.current
-    if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) { dialog.close(); toggleRef.current?.focus() }
-    document.dispatchEvent(new Event('experienceoverlay'))
-    const previous = document.body.style.overflow
-    if (open) document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = previous }
+    if (!open) return
+    const dismiss = (event: PointerEvent) => { if (!header.current?.contains(event.target as Node)) setOpen(null) }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
   }, [open])
 
-  return <>
-    <header className="signal-header"><Link href={`/${locale}`} className="signal-brand"><AskMark /><span>ask<span className="signal-brand-dot">.</span><small>innovation</small></span></Link><nav className="signal-desktop-nav" aria-label={fr ? 'Navigation principale' : 'Main navigation'}><Link aria-current={pathname === featuresPath(locale) ? 'page' : undefined} href={featuresPath(locale)}>{fr ? 'Le produit' : 'The product'}</Link><Link aria-current={pathname === sectorBase || pathname.startsWith(`${sectorBase}/`) ? 'page' : undefined} href={sectorBase}>{fr ? 'Vos métiers' : 'Your world'}</Link><Link aria-current={pathname === localizedPath(locale, 'a-propos') ? 'page' : undefined} href={localizedPath(locale, 'a-propos')}>{fr ? 'À propos' : 'About ASK'}</Link></nav><div className="signal-header-actions"><Link className="signal-language" href={otherPath} hrefLang={nextLocale} aria-label={fr ? 'Switch to English' : 'Passer en français'}>{fr ? 'EN' : 'FR'}</Link><a className="signal-header-demo" href={demoUrl} target="_blank" rel="noopener noreferrer">{fr ? 'Parlons-en' : 'Let’s talk'}<ArrowUpRight size={16} aria-hidden="true" /></a><button ref={toggleRef} className="signal-menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="signal-menu"><span>Menu</span>{open ? <Minus size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}</button></div></header>
-    <dialog ref={menuRef} id="signal-menu" className="signal-menu" onCancel={() => setOpen(false)} onClose={() => setOpen(false)} aria-label={fr ? 'Menu principal' : 'Main menu'}><div className="signal-menu-top"><span>ASK / {fr ? 'EXPLOREZ' : 'EXPLORE'}</span><button type="button" onClick={() => setOpen(false)} aria-label={fr ? 'Fermer le menu' : 'Close menu'}><X size={24} /></button></div><nav>{links.map((link, index) => <Link href={link.href} key={link.href} onClick={() => setOpen(false)}><small>0{index + 1}</small><span>{link.label}</span><ArrowUpRight size={36} aria-hidden="true" /></Link>)}</nav><div className="signal-menu-bottom"><a href="mailto:front@ask-innovation.com">front@ask-innovation.com<ArrowUpRight size={16} aria-hidden="true" /></a><Link href={otherPath} onClick={() => setOpen(false)}>{fr ? 'English' : 'Français'}</Link></div></dialog>
-  </>
+  return <header ref={header} className="signal-header" onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(null) }} onKeyDown={event => {
+    if (event.key === 'Escape' && open) {
+      const trigger = header.current?.querySelector<HTMLButtonElement>(`[data-dropdown="${open}"]`)
+      setOpen(null)
+      trigger?.focus()
+    }
+  }}>
+    <Link href={`/${locale}`} onClick={() => setOpen(null)} className="signal-brand" aria-label={fr ? 'ASK Innovation — Accueil' : 'ASK Innovation — Home'}><AskMark /><span>ask<span className="signal-brand-dot">.</span><small>innovation</small></span></Link>
+    <nav className="signal-desktop-nav" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
+      {groups.map(group => <div className="signal-dropdown" key={group.key}>
+        <button type="button" className="signal-dropdown-trigger" data-dropdown={group.key} aria-expanded={open === group.key} aria-controls={`${id}-${group.key}`} onClick={() => setOpen(open === group.key ? null : group.key)}>{group.label}<ChevronDown size={13} aria-hidden="true" /></button>
+        {open === group.key && <div className="signal-dropdown-panel" id={`${id}-${group.key}`}><ul>{group.items.map(item => <li key={item.href}><Link href={item.href} onClick={() => setOpen(null)}><item.icon size={19} strokeWidth={1.6} aria-hidden="true" />{item.label}<ArrowUpRight size={13} aria-hidden="true" /></Link></li>)}</ul><Link className="signal-dropdown-all" href={group.all} onClick={() => setOpen(null)}>{fr ? 'Tout découvrir' : 'Discover all'}<ArrowUpRight size={16} aria-hidden="true" /></Link></div>}
+      </div>)}
+      {links.map(link => <Link key={link.href} onClick={() => setOpen(null)} aria-current={pathname === link.href ? 'page' : undefined} href={link.href}>{link.label}</Link>)}
+    </nav>
+    <div className="signal-header-actions"><div className="signal-dropdown signal-language-dropdown"><button type="button" className="signal-dropdown-trigger signal-language" data-dropdown="language" aria-label={fr ? 'Choisir la langue' : 'Choose language'} aria-expanded={open === 'language'} aria-controls={`${id}-language`} onClick={() => setOpen(open === 'language' ? null : 'language')}>{fr ? 'FR' : 'EN'}<ChevronDown size={12} aria-hidden="true" /></button>{open === 'language' && <div className="signal-dropdown-panel signal-language-panel" id={`${id}-language`}><ul>{(['fr', 'en'] as const).map(code => <li key={code}><Link href={code === locale ? pathname : otherPath} hrefLang={code} lang={code} aria-current={code === locale ? 'true' : undefined} onClick={() => setOpen(null)}>{code === 'fr' ? 'Français' : 'English'}{code === locale && <Check size={14} aria-hidden="true" />}</Link></li>)}</ul></div>}</div><a className="signal-header-demo" href={demoUrl} target="_blank" rel="noopener noreferrer">{fr ? 'Parlons-en' : 'Let’s talk'}<ArrowUpRight size={16} aria-hidden="true" /></a></div>
+  </header>
 }
