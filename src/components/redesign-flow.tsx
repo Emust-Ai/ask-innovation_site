@@ -8,13 +8,13 @@ import { useAskMotion } from './redesign-motion'
 const scenes = {
   fr: [
     { label: 'Le contact', title: 'Une question arrive.', body: 'Un appel ou un message arrive sur l’un de vos canaux activés.', customer: 'Bonjour, êtes-vous ouverts samedi ?', answer: 'Nouvelle demande reçue', note: 'WhatsApp · 09:41' },
-    { label: 'La réponse', title: 'ASK répond avec vos informations.', body: 'L’assistant s’appuie sur les réponses que votre équipe a préparées.', customer: 'Bonjour, êtes-vous ouverts samedi ?', answer: 'Oui, nous sommes ouverts samedi de 10 h à 18 h.', note: 'Réponse de l’assistant · Exemple' },
-    { label: 'Le relais', title: 'Votre équipe prend la suite.', body: 'Pour une demande particulière, une personne retrouve le fil et le contexte disponible.', customer: 'J’ai aussi une demande particulière.', answer: 'Je transmets votre demande à l’équipe avec notre échange.', note: 'Relais humain · Exemple' },
+    { label: 'La réponse', title: 'ASK répond avec vos informations.', body: 'L’assistant répond à la question et propose la prochaine étape.', customer: 'Bonjour, êtes-vous ouverts samedi ?', answer: 'Oui, nous sommes ouverts samedi de 10 h à 18 h. Souhaitez-vous prendre rendez-vous ? Quelle heure vous conviendrait ?', note: 'Réponse de l’assistant · Exemple' },
+    { label: 'Le relais', title: 'Votre équipe prend la suite.', body: 'Pour une demande particulière, une personne retrouve le fil et le contexte disponible.', customer: 'Ce serait pour un groupe de six personnes.', answer: 'Bien sûr. Je demande à Alex d’organiser votre venue à six et lui transmets notre échange. Vous n’aurez pas à tout répéter.', note: 'Relais humain · Exemple' },
   ],
   en: [
     { label: 'First contact', title: 'A question comes in.', body: 'A call or message reaches one of your enabled channels.', customer: 'Hi, are you open on Saturday?', answer: 'New request received', note: 'WhatsApp · 09:41' },
-    { label: 'The answer', title: 'ASK responds from your content.', body: 'The assistant draws on answers your team has prepared.', customer: 'Hi, are you open on Saturday?', answer: 'Yes, we are open Saturday from 10 am to 6 pm.', note: 'Assistant response · Example' },
-    { label: 'The handoff', title: 'Your team takes over.', body: 'For a specific request, a person can pick up the conversation with available context.', customer: 'I also have a specific request.', answer: 'I’ll pass your request and our conversation to the team.', note: 'Human handoff · Example' },
+    { label: 'The answer', title: 'ASK responds from your content.', body: 'The assistant answers the question and offers the next step.', customer: 'Hi, are you open on Saturday?', answer: 'Yes, we’re open Saturday from 10 am to 6 pm. Shall I book you an appointment? What time works for you?', note: 'Assistant response · Example' },
+    { label: 'The handoff', title: 'Your team takes over.', body: 'For a specific request, a person can pick up the conversation with available context.', customer: 'It would be for a group of six people.', answer: 'Of course. I’ll ask Alex to arrange your group booking and share our conversation, so you won’t need to repeat anything.', note: 'Human handoff · Example' },
   ],
 } as const
 

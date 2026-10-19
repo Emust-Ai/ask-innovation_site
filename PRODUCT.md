@@ -24,6 +24,8 @@ English is the default for the root URL and legacy unlocalized entry points. Vis
 
 Channels shown publicly are calls, SMS, WhatsApp, Instagram, Telegram, and a web widget. Availability depends on configuration. Voice scope, recording, transcription, and handoff terms must be confirmed for a deployment. The interface preview uses illustrative conversations and sends no messages.
 
+Demo conversations should answer the customer's actual question, offer a concrete next step, and sound attentive. The owner requested appointment booking and confirmation-led remote unlocking examples. Show approval before an action and keep previews, summaries, and next steps consistent with the conversation. These are fictional demonstrations; deployed actions depend on the connected tools and permissions.
+
 On 2026-10-19 the product owner confirmed support for all tools supported by n8n. The landing-page integration search uses an official catalog snapshot, including community connectors, triggers, and core nodes. Connectivity depends on customer configuration and access. Keep the connector count distinct from the number of unique applications; update the catalog with `npm run sync:integrations`.
 
 ## Brand Commitments
