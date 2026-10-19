@@ -18,6 +18,8 @@ ASK helps businesses answer routine customer questions through enabled voice and
 
 The site explains call handling, messaging, content preparation, channel selection, and human handoff. Public routes include product features, sectors, pricing, company information, blog, contact, and legal information in French and English.
 
+English is the default for the root URL and legacy unlocalized entry points. Visitors can choose French using the language selector or visit `/fr` directly.
+
 ## Capabilities and Constraints
 
 Channels shown publicly are calls, SMS, WhatsApp, Instagram, Telegram, and a web widget. Availability depends on configuration. Voice scope, recording, transcription, and handoff terms must be confirmed for a deployment. The interface preview uses illustrative conversations and sends no messages.
@@ -33,6 +35,8 @@ Animation is a primary requirement: make the conversation and dashboard stages f
 ## Evidence on Hand
 
 The website has a product interface preview and approved customer logos for Éoliberty, Borneco, WattzHub, and Continuous Net in `public/trust-logos/`. Do not invent performance figures, customer quotes, integrations, or pricing claims.
+
+The customer-logo strip is temporarily removed from the homepage at the owner's request. The approved image assets remain available for later use.
 
 ## Product Principles
 

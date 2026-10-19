@@ -7,7 +7,7 @@ export const languages = {
 
 export type Locale = keyof typeof languages
 export const locales = Object.keys(languages) as Locale[]
-export const defaultLocale: Locale = 'fr'
+export const defaultLocale: Locale = 'en'
 export const isLocale = (value: string): value is Locale => value in languages
 export const localizedPath = (locale: Locale, path = '') => `/${locale}${path ? `/${path.replace(/^\//, '')}` : ''}`
 export const languageAlternates = (path = '') => Object.fromEntries(locales.map((locale) => [locale, localizedPath(locale, path)]))

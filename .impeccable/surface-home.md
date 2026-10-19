@@ -30,6 +30,8 @@ Mode: Persuade. Audience: mixed evaluation audience. Primary path: understand th
 
 ## Evidence and finish record
 
+English is now the default entry language. The homepage customer-logo strip is temporarily removed in both languages; the hero Discover link goes directly to the full-height overview conversation section (`#overview`). Its artwork and copy remain centered within the existing dark field. Logo assets are retained for a future return.
+
 The 2026-10-19 follow-up adds a searchable connector section directly after the workspace. It uses the product owner's confirmed n8n compatibility and the official catalog snapshot, with 2,367 connectors at import. Six results at a time, name/alias search, native category filtering, local processing, and pagination keep the section usable. A short stagger animates newly arriving results; unchanged matches stay in place while typing. Mobile prioritizes reading space over a strict viewport height. Footer branding matches ASK Innovation, the demo workspace is MyCompany, and sector detail surfaces now carry the night palette. Scope and provenance are recorded in PRODUCT.md and public/data/README.md.
 
 The final implementation is documented in DESIGN.md and .impeccable/design.json. Sources: redesign-night.css (final override authority), dashboard.css, redesign.css, redesign-motion.css, AskDashboard, hero/flow/motion/home components, shared header/footer, and article-cover selection.

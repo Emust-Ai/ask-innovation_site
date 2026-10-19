@@ -15,19 +15,13 @@ import { RedesignBrandSculpture } from './redesign-brand-sculpture'
 import { IntegrationCatalog } from './integration-catalog'
 
 type Props = { locale: Locale; posts: BlogPost[]; customTitle?: string; customDescription?: string }
-const clients = [
-  { name: 'Éoliberty', file: 'eoliberty.png', width: 361, height: 114 },
-  { name: 'Borneco', file: 'borneco.png', width: 500, height: 121 },
-  { name: 'WattzHub', file: 'wattzhub.png', width: 2824, height: 851 },
-  { name: 'Continuous Net', file: 'continuousnet.svg', width: 1000, height: 200 },
-]
 
 export function RedesignHome({ locale, posts, customTitle, customDescription }: Props) {
   const fr = locale === 'fr'
   return <RedesignMotion locale={locale}>
-    <section className="ask-hero" aria-labelledby="ask-hero-title"><div className="ask-hero-inner"><div className="ask-hero-copy"><h1 id="ask-hero-title">{customTitle || (fr ? <>Vos clients parlent.<br /><em>ASK fait avancer</em><br />la conversation.</> : <>Your customers talk.<br /><em>ASK moves</em><br />the conversation forward.</>)}</h1><p>{customDescription || (fr ? 'Un assistant IA pour les appels et les messages courants. Il répond à partir de vos informations, puis votre équipe prend le relais quand il le faut.' : 'An AI assistant for everyday calls and messages. It responds using your information, then your team takes over when needed.')}</p><div className="ask-hero-actions"><Link href={featuresPath(locale)} className="ask-button ask-button-lime">{fr ? 'Explorer le produit' : 'Explore the product'}<ArrowUpRight size={19} aria-hidden="true" /></Link><a href={demoUrl} target="_blank" rel="noopener noreferrer" className="ask-button ask-button-line">{fr ? 'Réserver une démo' : 'Book a demo'}<ArrowUpRight size={19} aria-hidden="true" /></a></div></div><RedesignHeroScene locale={locale} /></div><div className="ask-hero-bottom"><span>ASK INNOVATION <b>·</b> {fr ? 'VOIX + MESSAGES' : 'VOICE + MESSAGES'}</span><a href="#ask-proof">{fr ? 'Découvrir' : 'Discover'}<ArrowDown size={16} aria-hidden="true" /></a></div></section>
+    <section className="ask-hero" aria-labelledby="ask-hero-title"><div className="ask-hero-inner"><div className="ask-hero-copy"><h1 id="ask-hero-title">{customTitle || (fr ? <>Vos clients parlent.<br /><em>ASK fait avancer</em><br />la conversation.</> : <>Your customers talk.<br /><em>ASK moves</em><br />the conversation forward.</>)}</h1><p>{customDescription || (fr ? 'Un assistant IA pour les appels et les messages courants. Il répond à partir de vos informations, puis votre équipe prend le relais quand il le faut.' : 'An AI assistant for everyday calls and messages. It responds using your information, then your team takes over when needed.')}</p><div className="ask-hero-actions"><Link href={featuresPath(locale)} className="ask-button ask-button-lime">{fr ? 'Explorer le produit' : 'Explore the product'}<ArrowUpRight size={19} aria-hidden="true" /></Link><a href={demoUrl} target="_blank" rel="noopener noreferrer" className="ask-button ask-button-line">{fr ? 'Réserver une démo' : 'Book a demo'}<ArrowUpRight size={19} aria-hidden="true" /></a></div></div><RedesignHeroScene locale={locale} /></div><div className="ask-hero-bottom"><span>ASK INNOVATION <b>·</b> {fr ? 'VOIX + MESSAGES' : 'VOICE + MESSAGES'}</span><a href="#overview">{fr ? 'Découvrir' : 'Discover'}<ArrowDown size={16} aria-hidden="true" /></a></div></section>
 
-    <div className="ask-overview"><div className="ask-proof" id="ask-proof" aria-label={fr ? 'Ils nous font confiance' : 'Trusted by'}><span>{fr ? 'Ils nous font confiance' : 'In good company'}</span><div>{clients.map(client => <Image key={client.file} src={`/trust-logos/${client.file}`} alt={client.name} width={client.width} height={client.height} sizes="(max-width: 700px) 40vw, 160px" />)}</div></div>
+    <div className="ask-overview" id="overview">
 
     <section className="ask-statement"><div className="ask-statement-copy"><p>{fr ? <>Moins de questions sans réponse.<br /><em>Plus de place pour les vraies conversations.</em></> : <>Fewer unanswered questions.<br /><em>More room for real conversations.</em></>}</p><span>{fr ? 'L’IA prend en charge le quotidien. Votre équipe reste au centre.' : 'AI handles the everyday. Your team stays at the center.'}</span></div><RedesignEveryday locale={locale} /></section></div>
 

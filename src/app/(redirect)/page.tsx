@@ -1,2 +1,4 @@
 import { redirect } from 'next/navigation'
-export default function RootPage() { redirect('/fr') }
+import { defaultLocale, localizedPath } from '@/lib/i18n'
+
+export default function RootPage() { redirect(localizedPath(defaultLocale)) }

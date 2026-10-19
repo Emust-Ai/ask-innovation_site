@@ -15,15 +15,15 @@ export default withPayload({
       ['ask-innovation-rejoint-la-nouvelle-promotion-de-lincubateur-sqy-cub', 'ask-innovation-sqy-cub'],
     ]
     return [
-      ...legacyPages.map((path) => ({ source: `/${path}`, destination: `/fr/${path}`, permanent: true })),
-      ...legacyProducts.map((path) => ({ source: `/${path}`, destination: '/fr/metiers', permanent: true })),
+      ...legacyPages.map((path) => ({ source: `/${path}`, destination: `/en/${path}`, permanent: true })),
+      ...legacyProducts.map((path) => ({ source: `/${path}`, destination: '/en/sectors', permanent: true })),
       ...migratedArticles.flatMap(([oldSlug, newSlug]) => [
-        { source: `/${oldSlug}`, destination: `/fr/blog/${newSlug}`, permanent: true },
+        { source: `/${oldSlug}`, destination: `/en/blog/${newSlug}`, permanent: true },
         { source: `/en/${oldSlug}`, destination: `/en/blog/${newSlug}`, permanent: true },
       ]),
       { source: '/features', destination: '/en/features', permanent: true },
       { source: '/fonctionnalites', destination: '/fr/fonctionnalites', permanent: true },
-      { source: '/contact-us', destination: '/fr/contact', permanent: true },
+      { source: '/contact-us', destination: '/en/contact', permanent: true },
     ]
   },
 })
