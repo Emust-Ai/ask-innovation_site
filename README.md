@@ -10,6 +10,15 @@ A bilingual Ask Innovation website built with Next.js and Payload CMS. The publi
 4. Run `npm run dev` and visit `http://localhost:3000/fr`.
 5. Open `http://localhost:3000/admin` and create the first editor account.
 
+### Lighthouse checks
+
+Run `npm run preview:production` to build and serve the optimized site at
+`http://127.0.0.1:3001/fr`. This uses a separate `.next-production` directory.
+Run Lighthouse against that URL in a browser profile with extensions disabled.
+Development builds include debugging tools and unminified bundles that affect scores.
+Use the same viewport and throttling settings when comparing reports. Check the hero
+through all five stages and the pinned handoff section as well as the initial load.
+
 The public site has built-in French and English copy, so it works before any CMS records are created. Create a matching record in **Site pages** to override a page's hero copy. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
 
 ## Publishing by API
@@ -67,7 +76,9 @@ The public navigation now leads to `/fr/metiers` and `/en/sectors`, with origina
 
 The public specialty finder is currently hidden via `specialtyExplorerEnabled` in `src/lib/features.ts`. Turn it on there to restore the homepage, sector-directory, and saved-specialty-page form sections; its existing API and saved pages have not been removed.
 
-The multichannel inbox on the homepage is an interactive **local simulation**, not an authenticated product interface: switching channels and adding a sample message do not send data to a server or run an AI model. The live voice-assistant test number is a separate click-to-call link.
+The homepage uses the **Connection** experience: a fixed studio palette, a scroll-drawn line, a film that expands as you scroll, and a bilingual conversation preview with three selectable examples. The preview runs locally; it does not send messages or call an AI model. CMS hero overrides and published blog posts remain supported. The live voice-assistant test number is a separate click-to-call link. The multichannel inbox simulation remains on the features page.
+
+Chapter links use native smooth scrolling for intentional jumps. Ordinary scrolling is unchanged. The scroll drawing sleeps at rest; the film pauses outside the viewport, behind dialogs, in background tabs, and when global motion is paused. Reduced motion and data saving disable film autoplay; a visitor may explicitly choose to play it. The searchable connector directory lists possibilities to assess for a project, rather than claiming every catalog entry is an existing ASK integration.
 
 The bilingual `/fr/fonctionnalites` and `/en/features` pages group the capabilities currently described for Ask Innovation: enabled communication channels, answers grounded in supplied information, human handoff, call follow-up, and the workspace. The interactive inbox there is also a simulation. These pages deliberately do not claim unverified automation, SLA, audit logging, SSO, granular roles, agent-capacity controls, additional channels or certifications. Listed prices count **chat** conversations; voice scope and pricing must be confirmed separately.
 

@@ -11,3 +11,5 @@ public/media/*
 media-storage/*
 !media-storage/.gitkeep
 next-env.d.ts
+
+.next-production/

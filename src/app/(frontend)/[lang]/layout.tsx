@@ -2,15 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
+import { ExperienceHeader } from '@/components/experience-header'
+import { ExperienceFooter } from '@/components/experience-footer'
 import { ScrollMotion } from '@/components/scroll-motion'
-import { ScrollProgress } from '@/components/scroll-progress'
-import { themeInitScript } from '@/lib/theme'
 import { isLocale, languages, type Locale } from '@/lib/i18n'
 import '../styles.css'
 import '../future-theme.css'
-import '../light-theme.css'
+import '../experience.css'
 
 const bodyFont = localFont({
   src: '../../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
@@ -35,5 +33,7 @@ export default async function FrontendLayout({ children, params }: Props) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const locale = lang as Locale
-  return <html lang={languages[locale].htmlLang} dir={languages[locale].direction} className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head><body className="future-theme"><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ScrollProgress /><SiteHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><SiteFooter locale={locale} /><ScrollMotion /></body></html>
+  // Browser extensions inject data-extension-* attributes into this root before hydration.
+  // Accept root attribute differences; descendant hydration checks remain enabled.
+  return <html suppressHydrationWarning lang={languages[locale].htmlLang} dir={languages[locale].direction} data-theme="dark" className={`${bodyFont.variable} ${displayFont.variable}`}><body className="future-theme signal-site"><Link href="#main-content" className="skip-link">{locale === 'fr' ? 'Aller au contenu' : 'Skip to content'}</Link><ExperienceHeader locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><ExperienceFooter locale={locale} /><ScrollMotion /></body></html>
 }

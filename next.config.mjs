@@ -2,6 +2,9 @@ import { withPayload } from '@payloadcms/next/withPayload'
 
 export default withPayload({
   reactStrictMode: true,
+  devIndicators: false,
+  experimental: { inlineCss: true },
+  distDir: process.env.ASK_PRODUCTION_PREVIEW === '1' ? '.next-production' : '.next',
   async redirects() {
     const legacyPages = ['a-propos', 'tarifs', 'equipe', 'blog', 'contact']
     const legacyProducts = ['nos-services', 'services/ask-mee', 'services/ask-24', 'services/ev-24']

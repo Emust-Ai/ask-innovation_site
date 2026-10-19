@@ -28,6 +28,9 @@ export function ScrollMotion() {
   useEffect(() => {
     const main = document.getElementById('main-content')
     if (!main || !('IntersectionObserver' in window)) return
+    // The experience has its own reveal observers. Avoid rescanning it on every
+    // matrix headline update and dashboard stage change.
+    if (main.querySelector('[data-signal-experience]')) return
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return

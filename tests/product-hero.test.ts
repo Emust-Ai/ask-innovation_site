@@ -6,9 +6,10 @@ import { heroScrambleFrame } from '../src/lib/hero-scramble'
 const source = readFileSync('src/components/product-hero.tsx', 'utf8')
 const css = readFileSync('src/components/product-hero.module.css', 'utf8')
 
-test('homepage uses a synchronized product preview instead of the abstract ecosystem', () => {
+test('archived product preview keeps its synchronized scenes but is no longer the homepage', () => {
   const page = readFileSync('src/app/(frontend)/[lang]/page.tsx', 'utf8')
-  assert.ok(page.includes('<ProductHero locale={lang} demoLabel={t.demo}'))
+  assert.ok(page.includes('<ExperienceHome locale={lang}'))
+  assert.ok(!page.includes('<ProductHero'))
   assert.ok(!page.includes('<HeroEcosystem'))
   assert.ok(source.includes('const scene = scenes[locale][active]'))
   assert.ok(source.includes('data-active-scene={active}'))

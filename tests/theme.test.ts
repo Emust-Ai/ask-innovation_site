@@ -18,11 +18,12 @@ test('theme bootstrap works when storage is blocked', () => {
   assert.equal(document.documentElement.dataset.theme, 'dark')
 })
 
-test('theme switch is labelled in both languages with a large touch target', () => {
-  const component = readFileSync('src/components/theme-toggle.tsx', 'utf8')
-  const css = readFileSync('src/app/(frontend)/light-theme.css', 'utf8')
-  assert.ok(component.includes('role="switch" aria-checked={dark}'))
-  assert.ok(component.includes('Mode sombre'))
-  assert.ok(component.includes('Dark mode'))
-  assert.ok(css.includes('min-height: 48px'))
+test('redesign uses one fixed palette, independent of archived saved theme preferences', () => {
+  const layout = readFileSync('src/app/(frontend)/[lang]/layout.tsx', 'utf8')
+  const header = readFileSync('src/components/experience-header.tsx', 'utf8')
+  assert.ok(layout.includes('data-theme="studio"'))
+  assert.ok(layout.includes("import '../experience.css'"))
+  assert.ok(!layout.includes('themeInitScript'))
+  assert.ok(!layout.includes('light-theme.css'))
+  assert.ok(!header.includes('ThemeToggle'))
 })
