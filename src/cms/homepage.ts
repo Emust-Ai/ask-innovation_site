@@ -15,7 +15,7 @@ const sectionFields = (sections: Section[]): Field[] => sections.map(section => 
     localized: true,
     maxLength: field.maxLength,
     // Virtual fields default to read-only in Payload; these inputs save through our packing hook.
-    admin: { readOnly: false, rows: Math.max(field.fr.length, field.en.length) > 90 ? 4 : 1, description: 'Leave blank to restore the original wording. Plain text only.' },
+    admin: { readOnly: false, rows: Math.max(field.fr.length, field.en.length) > 90 ? 4 : 1, description: 'Plain text. Press Enter for a line break in headings and body text; no HTML needed. Leave blank to restore the original wording.' },
   })),
 }))
 

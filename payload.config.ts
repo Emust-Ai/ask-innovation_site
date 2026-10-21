@@ -30,13 +30,13 @@ const Users: CollectionConfig = {
 const APIClients: CollectionConfig = {
   slug: 'api-clients',
   labels: { singular: 'API client', plural: 'API clients' },
-  admin: { useAsTitle: 'name', description: 'Dedicated API identities for automated blog publishing. Generate a key here after creating your admin account.' },
+  admin: { useAsTitle: 'name', description: 'Create API keys for publishing or CMS administration. Only admins can manage API clients and assign their role.' },
   auth: { useAPIKey: true, disableLocalStrategy: true },
-  access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
+  access: { admin: adminOnly, create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'role', type: 'select', required: true, defaultValue: 'publisher', options: [{ label: 'Blog publisher', value: 'publisher' }] },
-    { name: 'hasAPIKey', type: 'checkbox', label: 'Enable API key', admin: { description: 'Turn this on to generate a key for automated blog publishing.' } },
+    { name: 'role', type: 'select', required: true, defaultValue: 'publisher', options: [{ label: 'Blog publisher', value: 'publisher' }, { label: 'Admin', value: 'admin' }], admin: { description: 'Blog publisher can publish posts and manage media. Admin has full CMS access, including website text, accounts, and API clients.' } },
+    { name: 'apiKey', type: 'text', admin: { description: 'Generate a key to use the selected role through the API. Use Revoke API Key to remove access.' } },
   ],
 }
 

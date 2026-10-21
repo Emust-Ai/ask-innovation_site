@@ -176,3 +176,9 @@
   .ask-redesign .signal-footer-bottom nav{gap:4px 16px}
   .ask-tool-search input,.ask-tool-category select{font-size:16px}
 }
+/* Preserve Enter from CMS text while keeping normal wrapping and compact UI overrides. */
+.ask-home,
+[data-motion-ready],
+.page-hero {
+  white-space: pre-line;
+}

@@ -8,7 +8,7 @@ export const ContentPages: GlobalConfig[] = (Object.keys(contentPageDefinitions)
     type: 'collapsible', label, admin: { initCollapsed: section !== 'hero' },
     fields: definition.fields.filter(field => field.section === section).map((field): Field => ({
       name: field.key, label: field.label, type: 'textarea', virtual: true, localized: true, maxLength: field.maxLength,
-      admin: { readOnly: false, rows: Math.max(field.fr.length, field.en.length) > 90 ? 4 : 1, description: field.description || 'Plain text. Leave blank to restore the original wording in this language.' },
+      admin: { readOnly: false, rows: Math.max(field.fr.length, field.en.length) > 90 ? 4 : 1, description: field.description || 'Plain text. Press Enter for a line break in headings and body text; no HTML needed. Leave blank to restore the original wording in this language.' },
     })),
   }))
   const sectorStart = Object.keys(definition.sections).findIndex(section => section.startsWith('sector_'))

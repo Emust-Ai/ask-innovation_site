@@ -14,6 +14,7 @@
     "test": "tsx --test tests/*.test.ts",
     "test:homepage-cms": "tsx --test --test-force-exit tests/homepage-cms.integration.ts",
     "test:content-pages-cms": "tsx --test --test-force-exit tests/content-pages.integration.ts",
+    "test:api-clients": "tsx --test --test-force-exit tests/api-clients.integration.ts",
     "sync:integrations": "node scripts/sync-integrations.mjs",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
