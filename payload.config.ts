@@ -9,6 +9,7 @@ import { autoTranslate } from './src/lib/translate'
 import { seedLegalDocuments } from './src/lib/seed-legal-documents'
 import { seedEditorialPosts } from './src/lib/seed-blog-posts'
 import { Homepage } from './src/cms/homepage'
+import { ContentPages } from './src/cms/content-pages'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const adminOnly = ({ req }: { req: { user?: unknown } }) => Boolean(req.user && (req.user as { role?: string }).role === 'admin')
@@ -75,7 +76,7 @@ const Posts: CollectionConfig = {
 const SitePages: CollectionConfig = {
   slug: 'site-pages',
   labels: { singular: 'Site page', plural: 'Site pages' },
-  admin: { useAsTitle: 'key', description: 'Edit page heroes and search descriptions in each language. For the homepage body and animated examples, use Website → Homepage / Accueil. Blank fields use the built-in copy.' },
+  admin: { useAsTitle: 'key', description: 'Use the Website editors for Homepage, About, Pricing, and Métiers. Their previous hero values are preserved during setup. Site pages still controls the homepage search title/description and the heroes of the other pages.' },
   access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
   hooks: { afterChange: [autoTranslate('site-pages', ['eyebrow', 'title', 'description'])] },
   fields: [
@@ -201,7 +202,7 @@ export default buildConfig({
   },
   admin: { user: Users.slug, importMap: { baseDir: path.resolve(dirname, 'src') }, meta: { titleSuffix: ' | Ask Innovation' } },
   collections: [Users, APIClients, Media, Posts, SitePages, LegalDocuments, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
-  globals: [Homepage],
+  globals: [Homepage, ...ContentPages],
   localization: { locales: locales.map((code) => ({ label: code.toUpperCase(), code })), defaultLocale: 'fr', fallback: false },
   editor: lexicalEditor(),
   // Run the one-time db:init command on a new database. Automatic push in every

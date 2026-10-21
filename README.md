@@ -19,7 +19,7 @@ Development builds include debugging tools and unminified bundles that affect sc
 Use the same viewport and throttling settings when comparing reports. Check the hero
 through all five stages and the pinned handoff section as well as the initial load.
 
-The public site has built-in French and English copy, so it works before any CMS records are created. Use **Website → Homepage / Accueil** for homepage text. Use **Site pages** for other pages' hero copy and the homepage's search title/description. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
+The public site has built-in French and English copy, so it works before any CMS records are created. Use the **Website** editors for Homepage, About, Pricing, and Métiers. Use **Site pages** for the remaining page heroes and the homepage's search title/description. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
 
 ## Editing homepage text
 
@@ -30,6 +30,20 @@ Fields start with the current site wording. Clear a field to restore its origina
 For an existing **local SQLite** database, run `npm run setup:homepage-cms` once before starting the updated app. It creates a dated backup, adds the homepage tables and document-lock column, and initializes missing locales without replacing existing edits. Existing homepage hero overrides are carried forward. The command can be rerun safely. Initialize a new database with `npm run db:init` first. Managed/remote databases need the equivalent reviewed additive migration from `src/migrations/homepage-schema.ts` and a database backup; the setup script intentionally handles local files only.
 
 `npm run test:homepage-cms` checks the additive schema, localized saves, partial updates, blank fallbacks, access control, and version restoration in an isolated in-memory SQLite database. It uses the test runner's force-exit option because Payload dependencies retain background handles after database cleanup.
+
+## About, Pricing, and Métiers text
+
+The **Website** group also has three plain-text editors:
+
+- **About / À propos** (`/admin/globals/about-page`): hero, approach, principles, and closing invitation.
+- **Pricing / Tarifs** (`/admin/globals/pricing-page`): hero, section labels, plan names, displayed prices, descriptions, features (one per line), pricing note, default FAQs, and closing invitation. Custom FAQ records still take priority and are edited under **FAQs**; the four default answers apply when there are no custom records. Pricing changes affect the displayed copy, not plan IDs, contact destinations, or any billing service.
+- **Métiers / Sectors** (`/admin/globals/sectors-page`): directory and shared wording in the first tab; all 20 individual sectors in the second. Each sector has its name, directory description, introduction, daily-work paragraph, and three sample questions. Shared labels apply across sector detail pages. `{sector}` and `{count}` tokens insert the current sector name and sector count. Existing URLs, illustrations, and regulated-sector classifications stay in code.
+
+Select **FR** or **EN** and save. Empty fields fall back to their original wording. These editors keep up to 25 saved versions; restoring a version restores both languages from that snapshot. Updated hero text also supplies the corresponding page's search title and description. Existing **Site pages** values are migrated once, after which these Website editors are authoritative for About, Pricing, and the sector directory.
+
+The edited pages remain server rendered. A small hydration boundary lets their existing scroll reveals start after the page content is ready, preventing the shared animation observer from changing attributes during hydration.
+
+Run `npm run setup:content-pages-cms` on an existing local SQLite database before starting the updated app. It makes a dated database backup, adds only the new tables/required document-lock column, and seeds only missing locales while preserving prior hero edits. Re-running it keeps existing edits. Remote databases need the equivalent additive migration in `src/migrations/content-pages-schema.ts` through the deployment's normal migration process. `npm run test:content-pages-cms` verifies field editability, permissions, French/English separation, partial saves, version restoration, and unchanged sector/plan defaults.
 
 ## Publishing by API
 

@@ -77,7 +77,7 @@ export function ScrollMotion() {
     const prepare = () => {
       // A streamed route can arrive after the layout effect. Keep the new home
       // excluded here as well as at setup, so its controls never inherit reveals.
-      const candidates = [...main.querySelectorAll<HTMLElement>(revealSelector)].filter((element) => !tracked.has(element) && !element.closest('.ask-home'))
+      const candidates = [...main.querySelectorAll<HTMLElement>(revealSelector)].filter((element) => !tracked.has(element) && !element.closest('.ask-home, [data-motion-ready="false"]'))
       const measured = candidates.map((element) => ({
         element,
         top: element.getBoundingClientRect().top,
@@ -107,7 +107,7 @@ export function ScrollMotion() {
 
     prepare()
     const changes = new MutationObserver(prepare)
-    changes.observe(main, { childList: true, subtree: true })
+    changes.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-motion-ready'] })
     // IntersectionObserver can be delayed in a background tab. A passive
     // scroll/resize check prevents sections from staying hidden in that case.
     window.addEventListener('scroll', revealInViewport, { passive: true })

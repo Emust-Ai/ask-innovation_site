@@ -6,6 +6,8 @@ import type { Locale } from './i18n'
 import { validateSpecialtyPages, type SpecialtyContent } from './specialties'
 import { documentFor, type Document, type Slug } from './legal-content'
 import { resolveHomepageCopy } from './homepage-copy'
+import { contentPageDefinitions, type ContentPageSlug } from './content-page-fields'
+import { resolvePageText } from './page-text'
 
 export async function getHomepageCopy(locale: Locale) {
   try {
@@ -15,6 +17,23 @@ export async function getHomepageCopy(locale: Locale) {
   } catch (error) {
     console.error('Could not load homepage text; using the current built-in wording.', error)
     return resolveHomepageCopy(locale, undefined)
+  }
+}
+
+export async function getContentPageText(locale: Locale, slug: ContentPageSlug) {
+  const definition = contentPageDefinitions[slug]
+  try {
+    const payload = await cms()
+    const page = await payload.findGlobal({ slug, locale, fallbackLocale: false, depth: 0 })
+    // Keep old hero edits working until the one-time setup has initialized this locale.
+    const stored = page.texts && typeof page.texts === 'object' ? page.texts as Record<string, unknown> : {}
+    if (['hero_eyebrow', 'hero_title', 'hero_description'].every(key => Object.prototype.hasOwnProperty.call(stored, key))) return resolvePageText(definition.fields, locale, stored)
+    const legacy = await getPageCopy(locale, definition.legacy)
+    return resolvePageText(definition.fields, locale, { hero_eyebrow: legacy.eyebrow, hero_title: legacy.title, hero_description: legacy.description, ...stored })
+  } catch (error) {
+    console.error('Could not load page text; using original wording.', { slug, locale, error })
+    const legacy = await getPageCopy(locale, definition.legacy)
+    return resolvePageText(definition.fields, locale, { hero_eyebrow: legacy.eyebrow, hero_title: legacy.title, hero_description: legacy.description })
   }
 }
 

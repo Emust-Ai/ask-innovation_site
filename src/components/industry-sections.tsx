@@ -2,17 +2,22 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Check, HeartHandshake, MessageCircleMore, PhoneCall } from 'lucide-react'
 import { industryPath, demoUrl, type Locale } from '@/lib/i18n'
 import { featuredIndustries, industries, type Industry } from '@/lib/industries'
+import { sectorFields } from '@/lib/content-page-fields'
+import { pageTextReader, type PageText } from '@/lib/page-text'
+import { editedIndustries } from '@/lib/content-page-copy'
 import { PageHero, SectionHeading } from './sections'
 import { IndustryImage } from './industry-image'
+import { PageMotionBoundary } from './page-motion-boundary'
 
-export function IndustryCard({ industry, locale, index, heading = 'h3' }: { industry: Industry; locale: Locale; index: number; heading?: 'h2' | 'h3' }) {
+export function IndustryCard({ industry, locale, index, heading = 'h3', text }: { industry: Industry; locale: Locale; index: number; heading?: 'h2' | 'h3'; text?: PageText }) {
   const copy = industry[locale]
+  const t = pageTextReader(sectorFields, locale, text)
   const Heading = heading
   return <Link href={industryPath(locale, industry.slug)} className="industry-card">
     <div className="industry-card-top"><span>{String(index + 1).padStart(2, '0')} / {industries.length}</span><ArrowUpRight size={22} aria-hidden="true" /></div>
     <div className="industry-card-art"><IndustryImage industry={industry} locale={locale} compact /></div>
     <Heading>{copy.name}</Heading><p>{copy.teaser}</p>
-    <span className="industry-card-link">{locale === 'fr' ? 'Découvrir ce métier' : 'Explore this sector'} <ArrowRight size={16} aria-hidden="true" /></span>
+    <span className="industry-card-link">{t('directory_button')} <ArrowRight size={16} aria-hidden="true" /></span>
   </Link>
 }
 
@@ -28,36 +33,28 @@ export function IndustryPreview({ locale }: { locale: Locale }) {
   </section>
 }
 
-export function IndustryDirectory({ locale }: { locale: Locale }) {
-  const fr = locale === 'fr'
-  return <section className="section wrap industry-directory" id="industrie-list">
-    <SectionHeading number={fr ? '01 / LES MÉTIERS' : '01 / SECTORS'} eyebrow={fr ? `${industries.length} secteurs à parcourir` : `Browse ${industries.length} sectors`} title={fr ? 'Trouvez votre secteur.' : 'Find your sector.'} description={fr ? 'Chaque page propose des exemples de questions et de relais humain. Le fonctionnement réel se définit avec votre équipe.' : 'Each page shows sample questions and human handoff. The actual setup is defined with your team.'} />
-    <div className="industry-directory-grid">{industries.map((industry, index) => <IndustryCard key={industry.slug} industry={industry} locale={locale} index={index} heading="h2" />)}</div>
-  </section>
+export function IndustryDirectory({ locale, text }: { locale: Locale; text?: PageText }) {
+  const t = pageTextReader(sectorFields, locale, text)
+  return <PageMotionBoundary><section className="section wrap industry-directory" id="industrie-list">
+    <SectionHeading number={t('directory_number')} eyebrow={t('directory_eyebrow', { count: industries.length })} title={t('directory_title')} description={t('directory_description')} />
+    <div className="industry-directory-grid">{editedIndustries(locale, text).map((industry, index) => <IndustryCard key={industry.slug} industry={industry} locale={locale} index={index} heading="h2" text={text} />)}</div>
+  </section></PageMotionBoundary>
 }
 
-export function IndustryDetail({ locale, industry }: { locale: Locale; industry: Industry }) {
-  const fr = locale === 'fr'
+export function IndustryDetail({ locale, industry, text }: { locale: Locale; industry: Industry; text?: PageText }) {
+  const t = pageTextReader(sectorFields, locale, text)
   const copy = industry[locale]
-  return <>
-    <PageHero eyebrow={`${fr ? 'Métiers' : 'Sectors'} / Ask Innovation`} title={copy.name} description={copy.intro} index={fr ? 'ASK / VOTRE MÉTIER' : 'ASK / YOUR SECTOR'} />
+  return <PageMotionBoundary>
+    <PageHero eyebrow={t('detail_eyebrow')} title={copy.name} description={copy.intro} index={t('detail_index')} />
     <section className="section wrap industry-story">
-      <SectionHeading number={fr ? '01 / VOTRE QUOTIDIEN' : '01 / YOUR DAY-TO-DAY'} eyebrow={fr ? 'Les besoins de vos interlocuteurs' : 'What your customers need'} title={fr ? `L’accueil client : ${copy.name.toLowerCase()}.` : `Customer support in ${copy.name.toLowerCase()}.`} />
-      <div className="industry-story-grid"><div className="industry-story-copy"><span>✳ / {copy.name.toUpperCase()}</span><h3>{fr ? 'Ce que vos équipes rencontrent' : 'What your team encounters'}</h3><p>{copy.dayToDay}</p></div><figure className="industry-story-art"><IndustryImage industry={industry} locale={locale} /><figcaption>{fr ? 'Illustration conceptuelle générée par IA' : 'AI-generated concept illustration'}</figcaption></figure></div>
+      <SectionHeading number={t('story_number')} eyebrow={t('story_eyebrow')} title={t('story_title', { sector: copy.name.toLowerCase() })} />
+      <div className="industry-story-grid"><div className="industry-story-copy"><span>✳ / {copy.name.toUpperCase()}</span><h3>{t('story_body_title')}</h3><p>{copy.dayToDay}</p></div><figure className="industry-story-art"><IndustryImage industry={industry} locale={locale} /><figcaption>{t('image_caption')}</figcaption></figure></div>
     </section>
     <section className="section industry-questions"><div className="wrap">
-      <SectionHeading number={fr ? '02 / EN PRATIQUE' : '02 / IN PRACTICE'} eyebrow={fr ? 'Exemples illustratifs' : 'Illustrative examples'} title={fr ? 'Trois demandes, trois points de départ.' : 'Three requests. Three starting points.'} />
-      <div className="industry-question-grid">{copy.questions.map((question, index) => <div className="industry-question-card" key={question}><span>0{index + 1} / 03</span><div className="industry-question-icon">{index === 0 ? <PhoneCall size={25} /> : index === 1 ? <MessageCircleMore size={25} /> : <HeartHandshake size={25} />}</div><h3>“{question}”</h3><p>{fr ? [
-        'Cette question peut être orientée vers vos informations de référence par l’assistant vocal, selon le périmètre défini.',
-        'Par message, l’IA peut s’appuyer sur vos contenus pour proposer une première réponse, sur les canaux que vous avez activés.',
-        'Pour un accompagnement individuel, votre équipe peut reprendre avec le contexte disponible de la demande.',
-      ][index] : [
-        'The voice assistant can guide this question using your reference information, within the agreed scope.',
-        'Over messaging, AI can draw on your content for an initial response on the channels you enable.',
-        'For individual support, your team can take over with the available context of the request.',
-      ][index]}</p></div>)}</div>
-      {industry.regulated && <p className="industry-caution"><Check size={16} />{fr ? 'Exemples d’orientation générale uniquement : aucune décision médicale, financière ou administrative automatisée n’est proposée ici. Le traitement des données sensibles et les obligations sectorielles doivent être évalués pour chaque déploiement.' : 'General guidance examples only: no automated medical, financial or administrative decisions are offered here. Sensitive data and sector-specific duties must be assessed for each deployment.'}</p>}
+      <SectionHeading number={t('questions_number')} eyebrow={t('questions_eyebrow')} title={t('questions_title')} />
+      <div className="industry-question-grid">{copy.questions.map((question, index) => <div className="industry-question-card" key={index}><span>0{index + 1} / 03</span><div className="industry-question-icon">{index === 0 ? <PhoneCall size={25} /> : index === 1 ? <MessageCircleMore size={25} /> : <HeartHandshake size={25} />}</div><h3>“{question}”</h3><p>{t(`question_${index}_description`)}</p></div>)}</div>
+      {industry.regulated && <p className="industry-caution"><Check size={16} />{t('regulated_note')}</p>}
     </div></section>
-    <section className="industry-next"><div className="wrap industry-next-inner"><span className="eyebrow eyebrow-light"><span className="asterisk">✳</span> {fr ? 'ET POUR VOTRE ÉQUIPE ?' : 'WHAT ABOUT YOUR TEAM?'}</span><h2>{fr ? 'Parlons de ce qui compte dans votre métier.' : 'Let’s talk about what matters in your sector.'}</h2><div><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{fr ? 'Réserver une démo' : 'Book a demo'} <ArrowUpRight size={18} /></a><Link className="industry-back-link" href={industryPath(locale)}>{fr ? 'Voir tous les métiers' : 'See all sectors'} <ArrowRight size={17} /></Link></div></div></section>
-  </>
+    <section className="industry-next"><div className="wrap industry-next-inner"><span className="eyebrow eyebrow-light"><span className="asterisk">✳</span> {t('closing_eyebrow')}</span><h2>{t('closing_title')}</h2><div><a className="button button-lime" href={demoUrl} target="_blank" rel="noopener noreferrer">{t('closing_button')} <ArrowUpRight size={18} /></a><Link className="industry-back-link" href={industryPath(locale)}>{t('closing_back')} <ArrowRight size={17} /></Link></div></div></section>
+  </PageMotionBoundary>
 }

@@ -5,10 +5,11 @@ import { ArrowUpRight, Mail, MapPin, PhoneCall } from 'lucide-react'
 import { PageHero, ArticleCard, SectionHeading } from '@/components/sections'
 import { ContactForm } from '@/components/contact-form'
 import { RichText } from '@/components/rich-text'
-import { getCollection, getPageCopy, getPost, getPosts } from '@/lib/cms'
+import { getCollection, getContentPageText, getPageCopy, getPost, getPosts } from '@/lib/cms'
 import { getSpecialtyPage } from '@/lib/cms'
 import { SpecialtyExplorer } from '@/components/specialty-explorer'
-import { PricingPlans } from '@/components/pricing-plans'
+import { AboutPage, PricingPage } from '@/components/content-pages'
+import { editedIndustry } from '@/lib/content-page-copy'
 import { AiCallNotice } from '@/components/ai-call-notice'
 import { FeaturesPage } from '@/components/features-page'
 import { IndustryDirectory, IndustryDetail } from '@/components/industry-sections'
@@ -32,13 +33,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   if (slug[0] === (lang === 'fr' ? 'metiers' : 'sectors')) {
     if (slug.length === 1) {
-      const copy = await getPageCopy(lang, 'services')
-      return { title: copy.title, description: copy.description, alternates: { canonical: industryPath(lang), languages: Object.fromEntries(locales.map((locale) => [locale, industryPath(locale)])) } }
+      const text = await getContentPageText(lang, 'sectors-page')
+      return { title: text.hero_title, description: text.hero_description, alternates: { canonical: industryPath(lang), languages: Object.fromEntries(locales.map((locale) => [locale, industryPath(locale)])) } }
     }
     if (slug.length === 2) {
       const industry = getIndustry(decodedSlug(slug[1]))
       if (!industry) return {}
-      return { title: industry[lang].name, description: industry[lang].intro, alternates: { canonical: industryPath(lang, industry.slug), languages: Object.fromEntries(locales.map((locale) => [locale, industryPath(locale, industry.slug)])) } }
+      const copy = editedIndustry(industry, lang, await getContentPageText(lang, 'sectors-page'))[lang]
+      return { title: copy.name, description: copy.intro, alternates: { canonical: industryPath(lang, industry.slug), languages: Object.fromEntries(locales.map((locale) => [locale, industryPath(locale, industry.slug)])) } }
     }
   }
   if (slug[0] === 'specialites' && slug.length === 2) {
@@ -55,6 +57,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const key = routes[route]
   if (!key) return {}
+  if (key === 'about' || key === 'pricing') {
+    const text = await getContentPageText(lang, key === 'about' ? 'about-page' : 'pricing-page')
+    return { title: text.hero_title, description: text.hero_description, alternates: { canonical: `/${lang}/${route}`, languages: languageAlternates(route) } }
+  }
   const copy = await getPageCopy(lang, key)
   return { title: copy.title, description: copy.description, alternates: { canonical: `/${lang}/${route}`, languages: languageAlternates(route) } }
 }
@@ -66,13 +72,14 @@ export default async function InnerPage({ params }: Props) {
   if (route === 'nos-services' || ['services/ask-mee', 'services/ask-24', 'services/ev-24'].includes(route)) redirect(industryPath(lang))
   if (slug[0] === (lang === 'fr' ? 'metiers' : 'sectors')) {
     if (slug.length === 1) {
-      const copy = await getPageCopy(lang, 'services')
-      return <><PageHero {...copy} index={lang === 'fr' ? 'ASK / MÉTIERS' : 'ASK / SECTORS'} /><IndustryDirectory locale={lang} />{specialtyExplorerEnabled && <SpecialtyExplorer locale={lang} />}</>
+      const text = await getContentPageText(lang, 'sectors-page')
+      return <><PageHero eyebrow={text.hero_eyebrow} title={text.hero_title} description={text.hero_description} index={text.hero_index} /><IndustryDirectory locale={lang} text={text} />{specialtyExplorerEnabled && <SpecialtyExplorer locale={lang} />}</>
     }
     if (slug.length === 2) {
       const industry = getIndustry(decodedSlug(slug[1]))
       if (!industry) notFound()
-      return <IndustryDetail locale={lang} industry={industry} />
+      const text = await getContentPageText(lang, 'sectors-page')
+      return <IndustryDetail locale={lang} industry={editedIndustry(industry, lang, text)} text={text} />
     }
     notFound()
   }
@@ -111,33 +118,14 @@ export default async function InnerPage({ params }: Props) {
     return <><PageHero {...copy} index="ASK / BLOG" /><section className="section wrap blog-list"><div className="section-kicker"><span>{fr ? 'TOUS LES ARTICLES' : 'ALL ARTICLES'}</span><span className="kicker-rule" /></div>{posts.length ? <div className="article-grid">{posts.map((post) => <ArticleCard key={post.id} post={post} locale={lang} headingLevel="h2" />)}</div> : <div className="journal-empty"><span>✳</span><p>{t.emptyBlog}</p></div>}</section></>
   }
 
-  if (key === 'about') return <>
-    <PageHero {...copy} index={fr ? 'ASK / À PROPOS' : 'ASK / ABOUT'} />
-    <section className="section wrap about-grid">
-      <div><span className="section-kicker"><span>{fr ? '01 / NOTRE APPROCHE' : '01 / OUR APPROACH'}</span><span className="kicker-rule" /></span><h2>{fr ? <>Partir de vos usages. <em>Pas d’une promesse.</em></> : <>Start with your workflow. <em>Not a promise.</em></>}</h2></div>
-      <div className="about-body"><p>{fr ? 'Les questions qui reviennent, les informations disponibles, les moments où une personne doit intervenir : ces éléments définissent le périmètre d’un assistant utile. Automatiser n’est pas une fin en soi.' : 'Recurring questions, available information, and the moments that call for a person: these define the scope of a useful assistant. Automation is not a goal in itself.'}</p><p>{fr ? 'Notre approche consiste à préciser avec vous les contenus, les canaux et les modalités de suivi avant la mise en place. Le projet doit correspondre à votre fonctionnement, plutôt que vous imposer un scénario générique.' : 'Our approach is to agree on content, channels, and follow-up before setup. The project should fit the way you work, rather than impose a generic script.'}</p></div>
-    </section>
-    <section className="section about-values"><div className="wrap"><SectionHeading number={fr ? '02 / NOS CONVICTIONS' : '02 / OUR PRINCIPLES'} eyebrow={fr ? 'Ce qui guide nos choix' : 'What guides our decisions'} title={fr ? 'Trois principes pour avancer.' : 'Three principles to work by.'} /><div className="values-grid">
-      <div><span>✳</span><h3>{fr ? 'Un besoin précis.' : 'A specific need.'}</h3><p>{fr ? 'Commencer par une demande concrète, avec une réponse que votre entreprise peut vérifier.' : 'Start with a concrete request and an answer your business can verify.'}</p></div>
-      <div><span>↗</span><h3>{fr ? 'Des limites claires.' : 'Clear boundaries.'}</h3><p>{fr ? 'Dire ce que l’assistant peut traiter et ce qui reste du ressort d’une personne.' : 'Be clear about what the assistant can handle and what belongs with a person.'}</p></div>
-      <div><span>∞</span><h3>{fr ? 'Un suivi partagé.' : 'Shared follow-up.'}</h3><p>{fr ? 'Évaluer les échanges avec votre équipe pour identifier les contenus et les pratiques à améliorer.' : 'Review conversations with your team to identify content and practices that need improvement.'}</p></div>
-    </div></div></section><CtaBlock locale={lang} />
-  </>
+  if (key === 'about') return <AboutPage locale={lang} text={await getContentPageText(lang, 'about-page')} />
 
   if (key === 'pricing') {
-    const faqs = await getCollection<{ id: string | number; question: string; answer: string }>('faqs', lang)
-    const defaultFaqs = fr ? [
-      ['Les prix sont-ils par utilisateur ?', 'Non. Les montants affichés pour Essentials et Premium sont par compte et hors taxes, avec trois utilisateurs minimum. Le montant TTC vous sera communiqué avant tout engagement.'],
-      ['Comment sont facturées les conversations supplémentaires ?', 'Au-delà du volume inclus, le plan Essai gratuit indique 0,25 € par conversation ; Essentials et Premium indiquent 0,18 € par conversation. Le détail du décompte figure dans votre proposition.'],
-      ['Y a-t-il un engagement ?', 'L’Essai gratuit est sans engagement. Essentials et Premium prévoient un engagement annuel ; les modalités complètes sont précisées avant souscription.'],
-      ['Puis-je payer directement sur ce site ?', 'Non. Le bouton « Commencer » ouvre une demande de contact. Un devis et les conditions applicables, dont le montant TTC pour un consommateur, vous seront remis avant tout contrat.'],
-    ] : [
-      ['Are prices per user?', 'No. The displayed Essentials and Premium prices are per account, excluding VAT, with a three-user minimum. You will receive the total including tax before committing.'],
-      ['How are additional conversations billed?', 'Beyond the included allowance, the Free Trial lists €0.25 per conversation; Essentials and Premium list €0.18 per conversation. Your proposal explains how conversations are counted.'],
-      ['Is there a commitment?', 'The Free Trial has no commitment. Essentials and Premium have an annual commitment; full terms are provided before subscription.'],
-      ['Can I pay on this website?', 'No. “Get started” opens a contact request. A quote and applicable terms, including the tax-inclusive total for consumers, will be provided before any contract.'],
-    ]
-    return <><PageHero {...copy} index={fr ? 'ASK / TARIFS' : 'ASK / PRICING'} /><PricingPlans locale={lang} /><section className="section wrap faq-section"><SectionHeading number="02 / FAQ" eyebrow={fr ? 'Quelques réponses pour commencer' : 'A few answers to get started'} title={fr ? 'Vous vous posez la question ?' : 'Wondering about something?'} /><div className="faq-list">{(faqs.length ? faqs.map((f) => [f.question, f.answer]) : defaultFaqs).map(([q, a], i) => <details key={i}><summary><span>0{i + 1}</span>{q}<span className="faq-plus">+</span></summary><p>{a}</p></details>)}</div></section><CtaBlock locale={lang} /></>
+    const [text, faqs] = await Promise.all([
+      getContentPageText(lang, 'pricing-page'),
+      getCollection<{ question: string; answer: string }>('faqs', lang),
+    ])
+    return <PricingPage locale={lang} text={text} faqs={faqs} />
   }
 
   if (key === 'contact') return <><PageHero {...copy} index="ASK / CONTACT" /><section className="section wrap contact-grid">
@@ -156,9 +144,4 @@ export default async function InnerPage({ params }: Props) {
   </section></>
 
   notFound()
-}
-
-function CtaBlock({ locale }: { locale: Locale }) {
-  const fr = locale === 'fr'
-  return <section className="cta-block"><div className="wrap cta-block-inner"><span className="eyebrow eyebrow-light"><span className="asterisk">✳</span> {fr ? 'VOTRE PROCHAINE ÉTAPE' : 'YOUR NEXT STEP'}</span><h2>{fr ? <>Précisons ensemble <em>votre projet.</em></> : <>Let’s define <em>your setup.</em></>}</h2><Link className="button button-lime" href={localizedPath(locale, 'contact')}>{fr ? 'Décrire mon besoin' : 'Tell us what you need'}<ArrowUpRight size={19} /></Link><span className="cta-mark">✳</span></div></section>
 }
