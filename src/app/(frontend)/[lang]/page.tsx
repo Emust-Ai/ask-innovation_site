@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { RedesignHome } from '@/components/redesign-home'
-import { getPageCopy, getPosts } from '@/lib/cms'
-import { content } from '@/lib/content'
+import { getHomepageCopy, getPageCopy, getPosts } from '@/lib/cms'
 import { languageAlternates, type Locale } from '@/lib/i18n'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
@@ -12,6 +11,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 
 export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params
-  const [copy, posts] = await Promise.all([getPageCopy(lang, 'home'), getPosts(lang, 3)])
-  return <RedesignHome locale={lang} posts={posts} customTitle={copy.title === content[lang].home.title ? undefined : copy.title} customDescription={copy.description === content[lang].home.description ? undefined : copy.description} />
+  const [copy, posts] = await Promise.all([getHomepageCopy(lang), getPosts(lang, 3)])
+  return <RedesignHome locale={lang} posts={posts} copy={copy} />
 }

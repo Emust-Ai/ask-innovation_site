@@ -1,5 +1,7 @@
 'use client'
 
+import { useHomepageText } from './homepage-copy-provider'
+
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Check, Headset, Instagram, MessageCircle, MessageSquareText, Monitor, PhoneCall, Send, Sparkles } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
@@ -17,6 +19,7 @@ const channels = [
 ]
 
 export function RedesignHeroScene({ locale }: { locale: Locale }) {
+  const t = useHomepageText(locale)
   const fr = locale === 'fr'
   const { running } = useAskMotion()
   const [active, setActive] = useState(0)
@@ -24,7 +27,7 @@ export function RedesignHeroScene({ locale }: { locale: Locale }) {
   const [manual, setManual] = useState(false)
   const [focused, setFocused] = useState(false)
   const root = useRef<HTMLDivElement>(null)
-  const labels = fr ? ['Le message', 'La réponse IA', 'Le relais humain', 'Un seul dashboard'] : ['The message', 'The AI response', 'Human handoff', 'One workspace']
+  const labels = [t('heroScene_the_message'), t('heroScene_the_ai_response'), t('heroScene_human_handoff'), t('heroScene_one_workspace')]
 
   useEffect(() => {
     const element = root.current
@@ -53,12 +56,12 @@ export function RedesignHeroScene({ locale }: { locale: Locale }) {
       <div className="ask-scene-orbit ask-scene-orbit-a" /><div className="ask-scene-orbit ask-scene-orbit-b" />
       <div className="ask-scene-channels">{channels.map((channel, index) => <span key={channel.name} style={{ '--channel-index': index } as CSSProperties}><channel.icon size={18} /><b>{channel.name === 'Calls' && fr ? 'Appels' : channel.name}</b></span>)}</div>
       <div className="ask-scene-window"><AskDashboard locale={locale} preview stage={stages[active]} /></div>
-      <div className="ask-scene-float ask-scene-incoming"><span><MessageCircle size={16} /> WhatsApp <small>09:41</small></span><strong>{fr ? 'Bonjour, le câble de ma borne est bloqué.' : 'Hi, my charging cable is stuck.'}</strong><span className="ask-scene-float-foot">{fr ? 'Un nouveau message' : 'A new message'}<ArrowUpRight size={15} /></span></div>
-      <div className="ask-scene-float ask-scene-answer"><span><Sparkles size={16} /> {fr ? 'ASK répond' : 'ASK responds'}</span><strong>{fr ? 'La recharge est terminée ? Confirmez et je déverrouille la prise pour vous.' : 'Has charging stopped? Confirm and I’ll unlock the connector for you.'}</strong><div className="ask-scene-answer-source"><Check size={12} />{fr ? 'Action après votre confirmation' : 'Action after your confirmation'}</div></div>
-      <div className="ask-scene-float ask-scene-human"><span><Headset size={16} /> {fr ? 'Relais humain' : 'Human handoff'}</span><strong>{fr ? 'Camille, j’ai le contexte. Je prends le relais.' : 'Camille, I have the context. I’ll take it from here.'}</strong><div className="ask-scene-human-person"><i>AL</i><span>Alex L.<small>{fr ? 'Votre équipe' : 'Your team'}</small></span><Check size={16} /></div></div>
-      <div className="ask-scene-unified-label"><Check size={15} />{fr ? 'Tous vos échanges. Au même endroit.' : 'Every conversation. In one place.'}</div>
+      <div className="ask-scene-float ask-scene-incoming"><span><MessageCircle size={16} /> WhatsApp <small>09:41</small></span><strong>{t('heroScene_hi_my_charging_cable_is_stuck')}</strong><span className="ask-scene-float-foot">{t('heroScene_a_new_message')}<ArrowUpRight size={15} /></span></div>
+      <div className="ask-scene-float ask-scene-answer"><span><Sparkles size={16} /> {t('heroScene_ask_responds')}</span><strong>{t('heroScene_has_charging_stopped_confirm_and_ill')}</strong><div className="ask-scene-answer-source"><Check size={12} />{t('heroScene_action_after_your_confirmation')}</div></div>
+      <div className="ask-scene-float ask-scene-human"><span><Headset size={16} /> {t('heroScene_human_handoff_2')}</span><strong>{t('heroScene_camille_i_have_the_context_ill')}</strong><div className="ask-scene-human-person"><i>AL</i><span>Alex L.<small>{t('heroScene_your_team')}</small></span><Check size={16} /></div></div>
+      <div className="ask-scene-unified-label"><Check size={15} />{t('heroScene_every_conversation_in_one_place')}</div>
     </div>
-    <div className="ask-scene-controls" aria-label={fr ? 'Explorer la démonstration animée' : 'Explore the animated demonstration'}>{labels.map((label, index) => <button type="button" key={label} aria-pressed={active === index} onClick={() => { setActive(index); setManual(true) }}><span className="ask-scene-timer" /><span>{label}</span></button>)}</div>
-    <div className="ask-scene-caption"><span>{fr ? 'Votre interface ASK · Données fictives' : 'Illustrative interface · Sample data'}</span>{manual && <button type="button" onClick={() => { setManual(false); setFocused(false) }}>{fr ? 'Reprendre la lecture' : 'Resume playback'}</button>}</div>
+    <div className="ask-scene-controls" aria-label={t('heroScene_explore_the_animated_demonstration')}>{labels.map((label, index) => <button type="button" key={label} aria-pressed={active === index} onClick={() => { setActive(index); setManual(true) }}><span className="ask-scene-timer" /><span>{label}</span></button>)}</div>
+    <div className="ask-scene-caption"><span>{t('heroScene_illustrative_interface_sample_data')}</span>{manual && <button type="button" onClick={() => { setManual(false); setFocused(false) }}>{t('heroScene_resume_playback')}</button>}</div>
   </div>
 }

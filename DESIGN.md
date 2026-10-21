@@ -171,9 +171,9 @@ Display and headings use locally hosted Space Grotesk. Reading copy, controls, a
 
 The desktop home hero is a split stage with columns in a .92:1.08 ratio, a 3vw gap, and a 1650px maximum content width. The product scene caps at 850px and the interactive workspace at 1500px. Shared gutters are 4vw on desktop and 5vw on mobile. Major home sections use a minimum of 100svh; workspace, sector, and journal fields center their content with 6svh vertical padding. Dense mobile content may grow beyond a viewport to preserve legibility.
 
-At 900px the hero stacks and the header becomes two rows, 106px high: brand/actions above direct navigation. The desktop header is 72px high and positioned at the document top. At 700px, sector and journal cards become horizontally scrollable rows with 88%-width cards and 16px gaps. Desktop journal cards form three equal columns with 24px gaps.
+Below 1024px the hero stacks and the header stays in normal document flow. The brand and a 44px Menu control form the collapsed header. Opening Menu reveals the navigation, language selector, and demo action; Product and Sectors expand in place. The desktop header is 72px high and positioned at the document top. At 700px, sector and journal cards become horizontally scrollable rows with 88%-width cards and 16px gaps. Desktop journal cards form three equal columns with 24px gaps.
 
-The journey uses a 280svh track and 100svh sticky stage only with motion enabled, width at least 901px, and height at least 650px. At widths up to 900px and heights from 750px it uses 270svh. Other viewports and reduced motion use an unpinned section. The close and footer form one intended ending screen: at a 900px desktop height, the close is 640px and footer 260px; mobile uses a close minimum of 100svh minus 340px and a 340px footer minimum.
+The journey introduction scrolls before a dedicated 280svh track and 100svh sticky stage. Pinning depends on whether the measured content fits, without a width cutoff. All three scenes share grid cells to reserve the tallest copy and conversation. Reduced motion and viewports too short for readable content use manual steps. The close and footer form one intended ending screen: at a 900px desktop height, the close is 640px and footer 260px; mobile uses a close minimum of 100svh minus 340px and a 340px footer minimum.
 
 The full dashboard preserves workspace rail, conversation list, thread/composer, and inspector in 20.6% / 22.3% / 36% / 21.1% columns. The desktop workspace dashboard is 60svh high with a 720px maximum. Below 700px it is 720px high with a horizontal contact strip, conversation/composer, and compact inspector stacked vertically. Contact and Summary each expose useful content. The hero keeps the miniature four-column view as an inert visual artifact.
 
@@ -195,7 +195,7 @@ Mint-filled actions pair with dark text; outline actions use light text and a mu
 
 ### Navigation and footer
 
-Product and Sectors open compact lists with three real destinations and a final Discover all link. The language selector lists Français and English and marks the current language. About, Plans and Journal remain direct links. Dropdowns dismiss on outside interaction, focus leaving the header, Escape, or selecting a link; Escape restores focus to the trigger. Mobile uses the same second navigation row, with dropdown panels anchored to the header so they are not clipped by horizontal overflow. Team links and the public team route are removed. The footer retains brand, contact, navigation and legal information, with bottom space reserved for the chat launcher.
+Product and Sectors open compact lists with three real destinations and a final Discover all link. The language selector lists Français and English and marks the current language. About, Plans and Journal remain direct links. Dropdowns dismiss on outside interaction, focus leaving the header, Escape, or selecting a link; Escape restores focus to the trigger. The mobile Menu disclosure contains these links and actions. Product and Sectors expand vertically at full width; Escape closes an open submenu first, then the menu and restores its trigger focus. Team links and the public team route are removed. The footer retains brand, contact, navigation and legal information, with bottom space reserved for the chat launcher.
 
 ### Fields and dashboard controls
 
@@ -234,9 +234,21 @@ The three-step journey supports Left/Right, Home, and End. In pinned layouts a d
 - **Don’t** invent results, customer quotes, integrations, or pricing claims.
 - **Don’t** shrink the interactive mobile dashboard to the miniature hero scale.
 - **Don’t** replace image-first journal cards with text-only rows or bring back the oversized footer wordmark.
-- **Don’t** hide primary navigation behind a Menu control.
+- **Do** collapse mobile navigation into the labeled Menu control, as requested on 2026-10-20; keep desktop navigation directly visible.
 - **Don’t** trap the wheel, require autoplay for comprehension, or promote inherited glyph icons and unrelated legacy accents into the system.
 
 ### Live chat and touch targets
 
 The shared public layout loads the supplied ASK Chatwoot SDK once, after page load. A host-rendered expanded launcher uses “Discutons ensemble” in French and “Talk with us” in English; the conversation follows the selected locale and stays dark. The launcher samples the section beneath it and smoothly adopts its mint, cyan, or violet accent, with dark-on-light fallback. A cached anchor and one scheduled frame per scroll avoid repeated geometry reads. Open/close events synchronize the accessible button, restore focus, and leave the SDK in charge of conversation persistence. Unavailable chat links to Contact. The native widget is full-screen on small phones; desktop keeps a gap above the launcher. Footer bottom spacing protects legal links. Interactive dashboard controls have a 32px minimum height and 44px on touch/mobile, plus 6px gaps around the message field. Inert miniature previews preserve their proportions.
+
+## Responsive behavior — October 2026
+
+`responsive.css` is loaded after the section styles. On narrow screens the header uses 44px or larger targets and full-width Product/Sectors dropdowns with explicit close controls. Below 1024px, the Menu button reveals the navigation; desktop links remain directly visible. Browser focus loss without a new focus target does not dismiss a dropdown; outside taps, Escape and selecting a destination do.
+
+The story pins wherever its measured frame fits the small viewport height, with normal motion enabled. The introduction sits above the track, preserving space for the three-step conversation on phones and tablets. Shared scene geometry prevents height changes; the progress indicator keeps a 28px gap, reduced to 20px on phones. Short viewports and reduced motion retain selectable steps with a matching hint. Story and progress blocks cannot shrink into each other.
+
+At widths up to 900px the interactive dashboard uses a native conversation selector, readable 14px messages, 16px form fields, a scrollable message history, and a full summary below the conversation. The inert hero miniature keeps its proportional typography. The chat launcher becomes a 52px icon with its localized accessible name retained. Below 600px hero scene controls form two rows, channel choices form a three-column grid, and the channel inbox grows with its content. Main reading copy is 15–16px, controls 12–15px, and supporting labels 10–12px.
+
+## Homepage authoring
+
+Homepage headings, supporting copy, action labels, and illustrative conversations are editable in Payload under Website → Homepage / Accueil. French and English have independent saved text; blank fields restore that language's original wording. Headline fragments retain their authored line breaks and emphasis. Images, destinations, layout, and motion remain code-controlled. Articles use Posts, and shared navigation/footer wording stays in the shared components. Stable text keys and a single copy provider keep the animated hero and interactive dashboard consistent.

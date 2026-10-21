@@ -3,6 +3,7 @@ import { withPayload } from '@payloadcms/next/withPayload'
 export default withPayload({
   reactStrictMode: true,
   devIndicators: false,
+  allowedDevOrigins: ['127.0.0.1'],
   experimental: { inlineCss: true },
   distDir: process.env.ASK_PRODUCTION_PREVIEW === '1' ? '.next-production' : '.next',
   async redirects() {

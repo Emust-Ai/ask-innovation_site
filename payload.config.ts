@@ -8,6 +8,7 @@ import { locales } from './src/lib/i18n'
 import { autoTranslate } from './src/lib/translate'
 import { seedLegalDocuments } from './src/lib/seed-legal-documents'
 import { seedEditorialPosts } from './src/lib/seed-blog-posts'
+import { Homepage } from './src/cms/homepage'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const adminOnly = ({ req }: { req: { user?: unknown } }) => Boolean(req.user && (req.user as { role?: string }).role === 'admin')
@@ -74,7 +75,7 @@ const Posts: CollectionConfig = {
 const SitePages: CollectionConfig = {
   slug: 'site-pages',
   labels: { singular: 'Site page', plural: 'Site pages' },
-  admin: { useAsTitle: 'key', description: 'Edit the public page copy in each language. Blank fields use the built-in copy.' },
+  admin: { useAsTitle: 'key', description: 'Edit page heroes and search descriptions in each language. For the homepage body and animated examples, use Website → Homepage / Accueil. Blank fields use the built-in copy.' },
   access: { read: () => true, create: adminOnly, update: adminOnly, delete: adminOnly },
   hooks: { afterChange: [autoTranslate('site-pages', ['eyebrow', 'title', 'description'])] },
   fields: [
@@ -200,6 +201,7 @@ export default buildConfig({
   },
   admin: { user: Users.slug, importMap: { baseDir: path.resolve(dirname, 'src') }, meta: { titleSuffix: ' | Ask Innovation' } },
   collections: [Users, APIClients, Media, Posts, SitePages, LegalDocuments, Team, Testimonials, Faqs, Inquiries, SpecialtyPages],
+  globals: [Homepage],
   localization: { locales: locales.map((code) => ({ label: code.toUpperCase(), code })), defaultLocale: 'fr', fallback: false },
   editor: lexicalEditor(),
   // Run the one-time db:init command on a new database. Automatic push in every

@@ -5,6 +5,18 @@ import { content, type PageKey } from './content'
 import type { Locale } from './i18n'
 import { validateSpecialtyPages, type SpecialtyContent } from './specialties'
 import { documentFor, type Document, type Slug } from './legal-content'
+import { resolveHomepageCopy } from './homepage-copy'
+
+export async function getHomepageCopy(locale: Locale) {
+  try {
+    const payload = await cms()
+    const page = await payload.findGlobal({ slug: 'homepage', locale, fallbackLocale: false, depth: 0 })
+    return resolveHomepageCopy(locale, page)
+  } catch (error) {
+    console.error('Could not load homepage text; using the current built-in wording.', error)
+    return resolveHomepageCopy(locale, undefined)
+  }
+}
 
 export type BlogPost = {
   id: number | string

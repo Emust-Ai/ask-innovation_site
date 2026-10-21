@@ -19,7 +19,17 @@ Development builds include debugging tools and unminified bundles that affect sc
 Use the same viewport and throttling settings when comparing reports. Check the hero
 through all five stages and the pinned handoff section as well as the initial load.
 
-The public site has built-in French and English copy, so it works before any CMS records are created. Create a matching record in **Site pages** to override a page's hero copy. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
+The public site has built-in French and English copy, so it works before any CMS records are created. Use **Website → Homepage / Accueil** for homepage text. Use **Site pages** for other pages' hero copy and the homepage's search title/description. The admin also manages posts, images, team members, testimonials, FAQs and contact inquiries.
+
+## Editing homepage text
+
+Open `/admin/globals/homepage`, choose **FR** or **EN**, edit the relevant section, then **Save**. Saves update that language on the next page load. The editor covers section headings, paragraphs, button labels, animated examples, dashboard conversations/summaries, and tool-search wording. Text is grouped under **Page sections**, **Animated examples**, **Dashboard demo**, and **Voice notice**. Links, images, layout, and animation behavior stay in code; article content stays under **Posts**.
+
+Fields start with the current site wording. Clear a field to restore its original wording in that language. The opening headline has three separately editable lines plus an optional full-headline override. Up to 25 saved versions are retained; restoring a version restores the homepage snapshot across languages. Only admins can save or restore homepage text. French and English are edited independently, with no automatic homepage translation.
+
+For an existing **local SQLite** database, run `npm run setup:homepage-cms` once before starting the updated app. It creates a dated backup, adds the homepage tables and document-lock column, and initializes missing locales without replacing existing edits. Existing homepage hero overrides are carried forward. The command can be rerun safely. Initialize a new database with `npm run db:init` first. Managed/remote databases need the equivalent reviewed additive migration from `src/migrations/homepage-schema.ts` and a database backup; the setup script intentionally handles local files only.
+
+`npm run test:homepage-cms` checks the additive schema, localized saves, partial updates, blank fallbacks, access control, and version restoration in an isolated in-memory SQLite database. It uses the test runner's force-exit option because Payload dependencies retain background handles after database cleanup.
 
 ## Publishing by API
 

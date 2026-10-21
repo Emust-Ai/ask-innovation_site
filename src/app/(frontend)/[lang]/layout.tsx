@@ -16,6 +16,7 @@ import '../redesign-night.css'
 import '../redesign-showcases.css'
 import '../integrations.css'
 import '../chat-widget.css'
+import '../responsive.css'
 
 const bodyFont = localFont({
   src: '../../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
